@@ -1346,7 +1346,7 @@
 
             <div class="portal-quote-box">
               <div><i>“Một người thầy có thể thay đổi cả một cuộc đời.”</i> — <span style="color:#64748b;">Dan Rather</span></div>
-              <span style="font-size:11.5px;font-weight:700;color:#0d62b5;">Phiên bản QL-GDNN v1.0.1</span>
+              <span style="font-size:11.5px;font-weight:700;color:#0d62b5;">Phiên bản QL-GDNN ${APP_VERSION}</span>
             </div>
           </div>
 
