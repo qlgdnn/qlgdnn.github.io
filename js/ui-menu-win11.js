@@ -67,18 +67,18 @@ window.GDNN_UI_MENU = (function () {
         { label: "Nhật ký Ký số & Kiểm duyệt (SHA-256)", badge: "SHA-256", cls: "teal", find: "Nhật ký hành động" }
       ]
     },
-    "tuyensinh:dauvao": {
-      header: "KHỞI TẠO LỚP & ĐẦU VÀO",
+    "tuyensinh:hocvien": {
+      header: "1. KHỞI TẠO HỌC VIÊN & CHECKLIST 6/6",
       items: [
-        { label: "Khởi tạo lớp nghề mới & Chuyển đổi DS thô", badge: "Bước 1", cls: "blue", find: "Khởi tạo" },
-        { label: "Gửi danh sách đề nghị mở lớp lên Ban TS", badge: "9 Xã", cls: "ok", find: "Ban Tuyển sinh" }
+        { label: "Khởi tạo lớp mới, Nạp file thô & Mẫu 30 cột", badge: "Khởi tạo", cls: "blue", find: "Khởi tạo" },
+        { label: "Danh sách học viên & Kiểm tra Checklist 6/6", badge: "6/6", cls: "ok", find: "Checklist" }
       ]
     },
-    "tuyensinh:hocvien": {
-      header: "DANH SÁCH HỌC VIÊN & CHECKLIST",
+    "tuyensinh:dauvao": {
+      header: "2. NẠP DANH SÁCH ĐẦU VÀO (DUYỆT & GỬI BAN TS)",
       items: [
-        { label: "Danh sách học viên chính thức của lớp", badge: "Bảng HV", cls: "blue", find: "Học viên" },
-        { label: "Kiểm tra Checklist 6/6 hồ sơ tuyển sinh", badge: "6/6", cls: "ok", find: "Checklist" }
+        { label: "Rà soát thẻ lớp & Tiến độ Chỉ tiêu 9 Xã", badge: "9 Xã", cls: "blue", find: "Đầu vào" },
+        { label: "GV Duyệt & Gửi danh sách lên Ban Tuyển sinh", badge: "Gửi BTS", cls: "ok", find: "Ban Tuyển sinh" }
       ]
     },
     "tuyensinh:dangky": {
@@ -116,11 +116,18 @@ window.GDNN_UI_MENU = (function () {
         { label: "Xem toàn màn hình & Tải tài liệu giảng dạy", badge: "PDF", cls: "blue", find: "PDF" }
       ]
     },
-    "hoso:giaoan": {
-      header: "SOẠN GIÁO ÁN AI & KÝ SỐ",
+    "hoso:ppct": {
+      header: "2. TẠO PPCT / KẾ HOẠCH GIẢNG DẠY (TT 05/2026)",
       items: [
-        { label: "Soạn Giáo án tích hợp AI (Xoay vòng 3 Key)", badge: "AI", cls: "ok", find: "Giáo án" },
-        { label: "Ký số giáo viên & Trình duyệt Tổ trưởng / BGD", badge: "Ký số", cls: "blue", find: "Ký" }
+        { label: "Lập PPCT tự động (Form 1 ca 12 cột & 2 ca 15 cột)", badge: "TT 05", cls: "blue", find: "Tạo PPCT" },
+        { label: "Kho PPCT & Nạp đồng bộ sang TKB, Giáo án", badge: "Kho PPCT", cls: "ok", find: "Kho PPCT" }
+      ]
+    },
+    "hoso:giaoan": {
+      header: "3. TẠO GIÁO ÁN AI & KÝ SỐ",
+      items: [
+        { label: "Soạn Giáo án kiểu NotebookLM (Offline + Gemini AI)", badge: "AI", cls: "ok", find: "Tạo Giáo án" },
+        { label: "Kho Giáo án, Ký số miễn phí & Nộp duyệt CM", badge: "Ký số", cls: "blue", find: "Kho Giáo án" }
       ]
     },
     "hoso:sosach": {
@@ -315,21 +322,22 @@ window.GDNN_UI_MENU = (function () {
     { mod: "caidat", sub: "chuky", title: "Kho Chữ ký điện tử (PNG tách nền)", group: "Cài đặt", kw: "chu ky dien tu png tach nen ky tay" },
     { mod: "caidat", sub: "mauhoso", title: "Mẫu hồ sơ (5 loại chuẩn NĐ 30)", group: "Cài đặt", kw: "mau ho so mo lop ket thuc chuyen mon chung tu" },
     { mod: "caidat", sub: "giaodien", title: "Giao diện Cổng Đăng nhập & Banner", group: "Cài đặt", kw: "giao dien cong dang nhap banner slide" },
-    { mod: "tuyensinh", sub: "hocvien", title: "1. Danh sách Học viên & Checklist 6/6", group: "Tuyển sinh", kw: "danh sach hoc vien checklist 6/6" },
-    { mod: "tuyensinh", sub: "dauvao", title: "2. Khởi tạo Lớp & Đầu vào (9 Xã)", group: "Tuyển sinh", kw: "khoi tao lop dau vao tuyen sinh 9 xa" },
+    { mod: "tuyensinh", sub: "hocvien", title: "1. Khởi tạo học viên & Checklist 6/6", group: "Tuyển sinh", kw: "khoi tao hoc vien danh sach hoc vien nap file tho mau 30 cot checklist 6/6" },
+    { mod: "tuyensinh", sub: "dauvao", title: "2. Nạp danh sách đầu vào (9 Xã)", group: "Tuyển sinh", kw: "nap danh sach dau vao tuyen sinh 9 xa gv duyet gui ban ts" },
     { mod: "tuyensinh", sub: "dangky", title: "3. Bộ Hồ sơ Đăng ký (0 → 4)", group: "Tuyển sinh", kw: "bo ho so dang ky syll cam ket" },
     { mod: "bantuyensinh", sub: "quotas", title: "1. Chỉ tiêu 9 Xã (NN & Phi NN)", group: "Ban Tuyển sinh", kw: "chi tieu 9 xa nong nghiep phi nong nghiep" },
     { mod: "bantuyensinh", sub: "tracking", title: "2. Bảng Theo dõi & Báo cáo Tuyển sinh", group: "Ban Tuyển sinh", kw: "theo doi bao cao tuyen sinh thong ke duyet danh sach" },
     { mod: "bantuyensinh", sub: "folder", title: "3. Thư mục Lớp Ban Tuyển sinh", group: "Ban Tuyển sinh", kw: "thu muc lop ban tuyen sinh duyet ky ds trung tuyen" },
     { mod: "hoatdongcm", sub: "", title: "Hoạt động Chuyên môn (Nhóm trao đổi • Bỏ phiếu • Lịch VN)", group: "Chuyên môn", kw: "hoat dong chuyen mon nhom facebook chat bo phieu lich van nien" },
     { mod: "hoso", sub: "giaotrinh", title: "1. Kho Giáo trình (6 PDF gốc)", group: "Hồ sơ GV", kw: "kho giao trinh pdf md01 md02 md03 md04 md05" },
-    { mod: "hoso", sub: "giaoan", title: "2. Giáo án AI & Ký số", group: "Hồ sơ GV", kw: "giao an ai ky so notebooklm" },
-    { mod: "hoso", sub: "sosach", title: "3. Sổ sách GV (PPCT, 6 file + 3 Sổ)", group: "Hồ sơ GV", kw: "so sach gv ppct 60 ngay 6 file ket thuc lop" },
-    { mod: "hoso", sub: "dekt", title: "4. Ngân hàng Đề KT (Cân bằng 25%)", group: "Hồ sơ GV", kw: "ngan hang de kiem tra trac nghiem 25% qr" },
-    { mod: "hoso", sub: "bangdiem", title: "5. Bảng Điểm 5 Mô-đun", group: "Hồ sơ GV", kw: "bang diem 5 mo dun dtb xep loai" },
-    { mod: "hoso", sub: "hoigiang", title: "6. Phiếu đánh giá & Giấy đi đường", group: "Hồ sơ GV", kw: "phieu danh gia hoi giang giay di duong" },
-    { mod: "hoso", sub: "chamcong", title: "7. Chấm công 60 ngày", group: "Hồ sơ GV", kw: "cham cong 60 ngay diem danh ngay cong" },
-    { mod: "hoso", sub: "vpp", title: "8. Ký nhận VPP", group: "Hồ sơ GV", kw: "ky nhan vpp van phong pham" },
+    { mod: "hoso", sub: "ppct", title: "2. Tạo PPCT / Kế hoạch giảng dạy (TT 05)", group: "Hồ sơ GV", kw: "tao ppct ke hoach giang day 12 cot 15 cot 60 ngay khdt" },
+    { mod: "hoso", sub: "giaoan", title: "3. Tạo Giáo án AI & Ký số", group: "Hồ sơ GV", kw: "tao giao an ai ky so notebooklm" },
+    { mod: "hoso", sub: "sosach", title: "4. Sổ sách GV (6 file + 3 Sổ)", group: "Hồ sơ GV", kw: "so sach gv 6 file ket thuc lop 3 so" },
+    { mod: "hoso", sub: "dekt", title: "5. Ngân hàng Đề KT (Cân bằng 25%)", group: "Hồ sơ GV", kw: "ngan hang de kiem tra trac nghiem 25% qr" },
+    { mod: "hoso", sub: "bangdiem", title: "6. Bảng Điểm 5 Mô-đun", group: "Hồ sơ GV", kw: "bang diem 5 mo dun dtb xep loai" },
+    { mod: "hoso", sub: "hoigiang", title: "7. Phiếu đánh giá & Giấy đi đường", group: "Hồ sơ GV", kw: "phieu danh gia hoi giang giay di duong" },
+    { mod: "hoso", sub: "chamcong", title: "8. Chấm công 60 ngày", group: "Hồ sơ GV", kw: "cham cong 60 ngay diem danh ngay cong" },
+    { mod: "hoso", sub: "vpp", title: "9. Ký nhận VPP", group: "Hồ sơ GV", kw: "ky nhan vpp van phong pham" },
     { mod: "hosotrungtam", sub: "all", title: "Kho Lưu trữ Trung tâm (Mở & Kết thúc)", group: "Hồ sơ TT", kw: "kho luu tru trung tam mo lop ket thuc tt79" },
     { mod: "hosotrungtam", sub: "chuyenmon", title: "Hồ sơ Chuyên môn (Duyệt Đề & GA)", group: "Hồ sơ TT", kw: "ho so chuyen mon duyet de giao an bao do" },
     { mod: "hosotrungtam", sub: "chungtu", title: "Duyệt Hồ sơ Chứng từ lớp", group: "Hồ sơ TT", kw: "duyet ho so chung tu mo khoa in" },
@@ -541,6 +549,7 @@ window.GDNN_UI_MENU = (function () {
 
     const subDesc = subEl ? subEl.textContent.replace(/\s+/g, " ").trim() : "";
     const isActive = btn.classList.contains("active");
+    const isLocked = btn.classList.contains("is-perm-locked") || btn.getAttribute("data-perm-locked") === "1";
 
     return {
       index: idx,
@@ -553,7 +562,8 @@ window.GDNN_UI_MENU = (function () {
       badgeText,
       isAlert,
       subDesc,
-      isActive
+      isActive,
+      isLocked
     };
   }
 
@@ -748,15 +758,18 @@ window.GDNN_UI_MENU = (function () {
       const countHtml = meta.badgeText
         ? `<span class="w11-menu-count ${meta.isAlert ? "is-alert" : ""}">${escHtml(meta.badgeText)}</span>`
         : "";
+      const btnTitleStr = meta.isLocked
+        ? "🔒 Bạn không có quyền truy cập mục này"
+        : (escHtml(meta.subDesc || meta.title) + " (Alt+" + (meta.index + 1) + ")");
+      const rightAddonHtml = meta.isLocked
+        ? '<span class="w11-lock-ico" aria-hidden="true">🔒</span>'
+        : (countHtml + '<span class="w11-chev-btn" data-toggle-dd="1" title="Mở menu sổ xuống mục con"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>');
 
       slot.innerHTML = `
-        <button type="button" class="w11-menu-btn ${meta.isActive ? "is-active" : ""}" title="${escHtml(meta.subDesc || meta.title)} (Alt+${meta.index + 1})">
+        <button type="button" class="w11-menu-btn ${meta.isActive ? "is-active" : ""} ${meta.isLocked ? "is-perm-locked" : ""}" title="${btnTitleStr}">
           <span class="w11-menu-num">${escHtml(meta.num)}</span>
           <span class="w11-menu-label">${escHtml(meta.title)}</span>
-          ${countHtml}
-          <span class="w11-chev-btn" data-toggle-dd="1" title="Mở menu sổ xuống mục con">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
+          ${rightAddonHtml}
         </button>
         <div class="w11-dropdown" role="menu">
           <div class="w11-dd-header">
@@ -770,20 +783,27 @@ window.GDNN_UI_MENU = (function () {
       const mainBtn = slot.querySelector(".w11-menu-btn");
       const chevBtn = slot.querySelector(".w11-chev-btn");
 
-      chevBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const willOpen = !slot.classList.contains("is-open");
-        closeAllDropdowns(slot);
-        if (willOpen) {
-          positionDropdown(slot);
-          slot.classList.add("is-open");
-        } else {
-          slot.classList.remove("is-open");
-        }
-      });
+      if (chevBtn) {
+        chevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !slot.classList.contains("is-open");
+          closeAllDropdowns(slot);
+          if (willOpen) {
+            positionDropdown(slot);
+            slot.classList.add("is-open");
+          } else {
+            slot.classList.remove("is-open");
+          }
+        });
+      }
 
       mainBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (meta.isLocked) {
+          closeAllDropdowns();
+          meta.btn.click();
+          return;
+        }
         if (!meta.isActive) {
           closeAllDropdowns();
           meta.btn.click();

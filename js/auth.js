@@ -50,8 +50,8 @@ window.GDNN_AUTH = (function () {
   // DANH MỤC CHI TIẾT TỪNG THẺ CON (SUB-TAB) TRONG MỌI PHÂN HỆ — PHÂN QUYỀN NÂNG CAO (v1.0.1)
   const MODULE_SUBTABS = {
     tuyensinh: [
-      { key: "hocvien", label: "1. DS HV & Checklist 6/6" },
-      { key: "dauvao",  label: "2. Khởi tạo Lớp & Đầu vào" },
+      { key: "hocvien", label: "1. Khởi tạo học viên" },
+      { key: "dauvao",  label: "2. Nạp danh sách đầu vào" },
       { key: "dangky",  label: "3. Bộ Hồ sơ ĐK (0 → 4)" }
     ],
     bantuyensinh: [
@@ -60,15 +60,16 @@ window.GDNN_AUTH = (function () {
       { key: "folder",   label: "3. Thư mục Lớp Ban Tuyển sinh" }
     ],
     hoso: [
-      { key: "giaotrinh", label: "1. Kho Giáo trình" },
-      { key: "giaoan",    label: "2. Giáo án & Ký số" },
-      { key: "sosach",    label: "3. Sổ sách GV (6 file + 3 Sổ)" },
-      { key: "dekt",      label: "4. Ngân hàng Đề KT (25%)" },
-      { key: "bangdiem",  label: "5. Bảng Điểm 5 MĐ" },
-      { key: "hoigiang",  label: "6. Mẫu phiếu đánh giá & Giấy đi đường" },
-      { key: "chamcong",  label: "7. Chấm công 60 ngày" },
-      { key: "vpp",        label: "8. Ký nhận VPP (mở rộng)" },
-      { key: "thuvien_cn", label: "9. Thư viện cá nhân" }
+      { key: "giaotrinh",  label: "1. Kho Giáo trình" },
+      { key: "ppct",       label: "2. Tạo PPCT (KHGD)" },
+      { key: "giaoan",     label: "3. Tạo Giáo án & Ký số" },
+      { key: "sosach",     label: "4. Sổ sách GV (6 file + 3 Sổ)" },
+      { key: "dekt",       label: "5. Ngân hàng Đề KT (25%)" },
+      { key: "bangdiem",   label: "6. Bảng Điểm 5 MĐ" },
+      { key: "hoigiang",   label: "7. Mẫu phiếu đánh giá & Giấy đi đường" },
+      { key: "chamcong",   label: "8. Chấm công 60 ngày" },
+      { key: "vpp",        label: "9. Ký nhận VPP (mở rộng)" },
+      { key: "thuvien_cn", label: "10. Thư viện cá nhân" }
     ],
     thuvien: [
       { key: "dekt",   label: "1. Đề kiểm tra (Lớp & Ngành)" },
@@ -145,7 +146,7 @@ window.GDNN_AUTH = (function () {
     const base = {
       tuyensinh: ["dauvao", "hocvien", "dangky"],
       bantuyensinh: ["quotas", "folder", "tracking"],
-      hoso: ["giaotrinh", "giaoan", "chamcong", "dekt", "bangdiem", "sosach", "hoigiang", "thuvien_cn"],
+      hoso: ["giaotrinh", "ppct", "giaoan", "chamcong", "dekt", "bangdiem", "sosach", "hoigiang", "thuvien_cn"],
       thuvien: ["dekt", "giaoan", "tiendo", "lichsu"],
       hosotrungtam: ["all", "chuyenmon", "chungtu", "thuvien_bgd"],
       inbang: ["vpp", "chungtu", "print", "table12", "soccc", "history", "settings", "thuvien_cn"],
@@ -155,7 +156,7 @@ window.GDNN_AUTH = (function () {
     if (role === "teacher") {
       return Object.assign({}, base, {
         tuyensinh: ["dauvao", "hocvien", "dangky"],
-        hoso: ["giaotrinh", "giaoan", "chamcong", "dekt", "bangdiem", "sosach", "hoigiang", "thuvien_cn"],
+        hoso: ["giaotrinh", "ppct", "giaoan", "chamcong", "dekt", "bangdiem", "sosach", "hoigiang", "thuvien_cn"],
         hosotrungtam: ["chuyenmon"]
       });
     }
@@ -172,7 +173,7 @@ window.GDNN_AUTH = (function () {
       return Object.assign({}, base, { chiphi: ["khoitao_dt", "ketoan", "dutoan", "dm21", "thuvien_cn"] });
     }
     if (role === "to_truong" || role === "to_pho") {
-      return Object.assign({}, base, { hoso: ["giaotrinh", "giaoan"], hosotrungtam: ["chuyenmon"] });
+      return Object.assign({}, base, { hoso: ["giaotrinh", "ppct", "giaoan"], hosotrungtam: ["chuyenmon"] });
     }
     return base;
   }
@@ -302,6 +303,9 @@ window.GDNN_AUTH = (function () {
       const validKeys = MODULE_SUBTABS[mKey].map(s => s.key);
       if (perms.allowedSubTabs && Array.isArray(perms.allowedSubTabs[mKey])) {
         const cleaned = perms.allowedSubTabs[mKey].filter(k => validKeys.includes(k));
+        if (mKey === "hoso" && cleaned.includes("giaoan") && !cleaned.includes("ppct") && !perms._ppctSplitSet) {
+          cleaned.splice(cleaned.indexOf("giaoan"), 0, "ppct");
+        }
         mergedSubTabs[mKey] = cleaned.length ? cleaned : (base.allowedSubTabs[mKey] || []);
       } else {
         mergedSubTabs[mKey] = base.allowedSubTabs[mKey];

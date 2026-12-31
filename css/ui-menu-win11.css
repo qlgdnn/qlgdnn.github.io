@@ -892,3 +892,20 @@ body.ui-sb-light .sync-push-now-btn { background: #ffffff; border-color: #d97706
 @media print {
   .app-update-banner, .sync-pending-pill { display: none !important; }
 }
+
+
+/* Trạng thái thẻ con khóa truy cập trên thanh Menu Windows 11 */
+.w11-menu-btn.is-perm-locked {
+  opacity: 0.62;
+  cursor: not-allowed !important;
+  color: #64748b !important;
+}
+.w11-menu-btn.is-perm-locked:hover {
+  background: rgba(100, 116, 139, 0.08) !important;
+  opacity: 0.8;
+}
+.w11-lock-ico {
+  font-size: 11px;
+  margin-left: 3px;
+  opacity: 0.85;
+}

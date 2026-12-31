@@ -511,6 +511,7 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
         customFormHubForms: s.customFormHubForms || {},
         templateHubRecords: s.templateHubRecords || {},
         extraTemplates: s.extraTemplates || [],
+        unauthorizedMenuMode: s.unauthorizedMenuMode === "hide" ? "hide" : "lock",
         latestAppVersion: s.latestAppVersion || "",
         latestAppBuildCode: Number(s.latestAppBuildCode || 0),
         _updatedAt: s._sharedUpdatedAt || nowIso
