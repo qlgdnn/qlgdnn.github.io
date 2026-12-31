@@ -1,0 +1,16 @@
+====================================================================
+HƯỚNG DẪN TEST & ĐẨY QL-GDNN HOÀI ÂN v1.0.1.2 LÊN GITHUB PAGES
+====================================================================
+
+1. TEST TRÊN MÁY TÍNH (GIẢI NÉN RA THƯ MỤC CỐ ĐỊNH, VD: D:\QL-GDNN-HoaiAn):
+   - Giải nén QL-GDNN-HoaiAn-v1.0.1.2.zip -> mở index.html.
+   - Kiểm tra 3 nâng cấp lớn:
+       • Màn hình Đăng nhập: thông tin Hỗ trợ Admin Huỳnh Khánh Nhi — ĐT/Zalo: 0567477477.
+       • Menu trên cùng "🔍 Tra cứu toàn hệ thống": gõ tên/CCCD học viên, giáo viên, số QĐ 172, tên giáo án hoặc từ khóa ngắn tên file (MD03, PL06, VPP...).
+       • "Sổ sách GV -> 8. Kho Giáo trình": đủ 6 tệp PDF nguyên bản 100% (187 trang, 290 ảnh gốc, không cắt xén).
+
+2. ĐẨY LÊN GITHUB PAGES (TỰ KIỂM THỬ 16 NHÓM + XUẤT BẢN WEB):
+   - git add .
+   - git commit -m "Cap nhat QL-GDNN Hoai An v1.0.1.2: Tra cuu toan he thong, Ho tro Zalo 0567477477 & Tron bo 6 PDF Giao trinh goc 100% (187 trang)"
+   - git push -u origin main
+   - Truy cập Web App tại: https://huynhkhanhnhi.github.io/QL-GDNN-HoaiAn/

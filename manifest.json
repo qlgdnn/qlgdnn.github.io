@@ -1,0 +1,16 @@
+{
+  "name": "Phần mềm Quản lý Giáo dục Nghề nghiệp — TT GDNN-GDTX Hoài Ân",
+  "short_name": "QL-GDNN Hoài Ân",
+  "description": "Hệ thống tích hợp 6 phân hệ: Tuyển sinh, Hồ sơ GDNN, Giáo án NotebookLM & Ký số, In Chứng chỉ chuẩn TT34, Định mức KT-KT 21 nghề & Dự toán 2026.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0b2e52",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
