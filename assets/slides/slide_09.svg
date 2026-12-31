@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a4485"/>
+      <stop offset="55%" stop-color="#1568b5"/>
+      <stop offset="100%" stop-color="#318fd6"/>
+    </linearGradient>
+    <radialGradient id="glow9" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg9)"/>
+  <rect width="1280" height="540" fill="url(#glow9)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">HỆ LIÊN KẾT ĐÀO TẠO TRUNG CẤP • CAO ĐẲNG • ĐẠI HỌC</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">LIÊN KẾT ĐÀO TẠO ĐA TRÌNH ĐỘ</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">TRUNG CẤP NGHỀ — CAO ĐẲNG — ĐẠI HỌC VỪA LÀM VỪA HỌC</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">Hợp tác cùng các trường Cao đẳng, Đại học công lập uy tín</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">Thời gian học linh hoạt (cuối tuần / trực tuyến kết hợp trực tiếp)</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Đa dạng chuyên ngành: CNTT, Kế toán, Điện, Cơ khí, Du lịch, Luật...</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Cấp bằng chính quy / liên thông chuẩn quy định Bộ GD&amp;ĐT</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="745" y="100" width="430" height="320" rx="20" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          <g transform="translate(778,132)">
+            <rect x="0" y="0" width="364" height="68" rx="12" fill="#ffffff" fill-opacity="0.96"/>
+            <circle cx="38" cy="34" r="20" fill="#e0f2fe"/><text x="38" y="40" text-anchor="middle" fill="#0b4f94" font-size="16" font-weight="800">1</text>
+            <text x="72" y="30" fill="#0b4f94" font-size="15.5" font-weight="800">HỆ TRUNG CẤP NGHỀ</text>
+            <text x="72" y="50" fill="#475569" font-size="12.5">Miễn học phí cho học sinh tốt nghiệp THCS</text>
+
+            <rect x="0" y="84" width="364" height="68" rx="12" fill="#ffffff" fill-opacity="0.96"/>
+            <circle cx="38" cy="118" r="20" fill="#dcfce7"/><text x="38" y="124" text-anchor="middle" fill="#166534" font-size="16" font-weight="800">2</text>
+            <text x="72" y="114" fill="#166534" font-size="15.5" font-weight="800">LIÊN KẾT CAO ĐẲNG</text>
+            <text x="72" y="134" fill="#475569" font-size="12.5">Thực hành chuyên sâu, liên thông thuận lợi</text>
+
+            <rect x="0" y="168" width="364" height="68" rx="12" fill="#ffffff" fill-opacity="0.96"/>
+            <circle cx="38" cy="202" r="20" fill="#fef3c7"/><text x="38" y="208" text-anchor="middle" fill="#92400e" font-size="16" font-weight="800">3</text>
+            <text x="72" y="198" fill="#92400e" font-size="15.5" font-weight="800">LIÊN KẾT ĐẠI HỌC VLVH / TỪ XA</text>
+            <text x="72" y="218" fill="#475569" font-size="12.5">Nâng chuẩn trình độ ngay tại địa phương</text>
+          </g>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">Liên kết Đào tạo (09/10)</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e5a8a"/>
+      <stop offset="55%" stop-color="#177aa6"/>
+      <stop offset="100%" stop-color="#2c9dc2"/>
+    </linearGradient>
+    <radialGradient id="glow7" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg7)"/>
+  <rect width="1280" height="540" fill="url(#glow7)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">GDNN TRÌNH ĐỘ SƠ CẤP • CHĂN NUÔI &amp; THÚ Y</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">CHĂN NUÔI &amp; PHÒNG TRỊ BỆNH GIA SÚC</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">NUÔI LỢN RỪNG THẢ • TRÂU BÒ • GIA CẦM</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">Kỹ thuật chọn giống, làm chuồng trại &amp; phối trộn thức ăn sinh học</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">Nhận biết sớm, tiêm phòng và điều trị bệnh thường gặp cho vật nuôi</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Áp dụng mô hình chăn nuôi an toàn sinh học tăng hiệu quả kinh tế</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Đào tạo trực tiếp tại thôn, bản giúp bà con dễ học dễ áp dụng</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="750" y="102" width="420" height="315" rx="20" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          <rect x="786" y="138" width="348" height="170" rx="16" fill="#ffffff" fill-opacity="0.96"/>
+          <path d="M840 245 L960 165 L1080 245" fill="none" stroke="#0b4f94" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="874" y="232" width="172" height="60" rx="6" fill="#e0f2fe" stroke="#0d62b5" stroke-width="3"/>
+          <rect x="936" y="252" width="48" height="40" rx="4" fill="#0d62b5"/>
+          <circle cx="960" cy="204" r="14" fill="#1f8a65"/>
+          <text x="960" y="352" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">CHĂN NUÔI AN TOÀN SINH HỌC</text>
+          <text x="960" y="378" text-anchor="middle" fill="#dbeafe" font-size="13">CT MTQG Giảm nghèo &amp; Phát triển vùng DTTS</text>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">Chăn nuôi Thú y (07/10)</text>
+</svg>

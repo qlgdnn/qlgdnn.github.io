@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a569e"/>
+      <stop offset="55%" stop-color="#1182d8"/>
+      <stop offset="100%" stop-color="#36b1eb"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg2)"/>
+  <rect width="1280" height="540" fill="url(#glow2)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">TUYỂN SINH ĐÀO TẠO NGHỀ GDNN — TRÌNH ĐỘ SƠ CẤP</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">TUYỂN SINH 22+ NGHỀ SƠ CẤP</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">NÔNG NGHIỆP &amp; PHI NÔNG NGHIỆP NĂM 2026</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">Miễn học phí &amp; hỗ trợ tiền ăn theo QĐ 46 &amp; NQ 39</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">Đào tạo sát thực tế tại 4 xã: An Toàn, An Hòa, An Lão, An Vinh</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Cấp Chứng chỉ Sơ cấp chuẩn Bộ LĐ-TB&amp;XH / Bộ GD&amp;ĐT</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Học ngắn hạn dưới 3 tháng — Vững tay nghề, có việc làm ngay</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="740" y="96" width="440" height="330" rx="22" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          <g transform="translate(778,128)">
+            <rect x="0" y="0" width="174" height="122" rx="14" fill="#ffffff" fill-opacity="0.95"/>
+            <text x="87" y="48" text-anchor="middle" fill="#0b4f94" font-size="34" font-weight="800">22+</text>
+            <text x="87" y="78" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">Ngành nghề đào tạo</text>
+            <text x="87" y="100" text-anchor="middle" fill="#64748b" font-size="12">Theo QĐ 3966</text>
+
+            <rect x="190" y="0" width="174" height="122" rx="14" fill="#ffffff" fill-opacity="0.95"/>
+            <text x="277" y="48" text-anchor="middle" fill="#1f7a5c" font-size="34" font-weight="800">4 Xã</text>
+            <text x="277" y="78" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">Mở lớp tận địa bàn</text>
+            <text x="277" y="100" text-anchor="middle" fill="#64748b" font-size="12">An Toàn • Hòa • Lão • Vinh</text>
+
+            <rect x="0" y="138" width="364" height="118" rx="14" fill="#ffffff" fill-opacity="0.95"/>
+            <text x="24" y="172" fill="#0b4f94" font-size="16" font-weight="800">QUYỀN LỢI HỌC VIÊN SƠ CẤP NGHỀ</text>
+            <rect x="24" y="188" width="150" height="24" rx="6" fill="#e0f2fe"/><text x="34" y="205" fill="#0b4f94" font-size="12.5" font-weight="700">✓ Hỗ trợ học phí</text>
+            <rect x="186" y="188" width="154" height="24" rx="6" fill="#dcfce7"/><text x="196" y="205" fill="#166534" font-size="12.5" font-weight="700">✓ Trợ cấp tiền ăn</text>
+            <rect x="24" y="220" width="316" height="24" rx="6" fill="#fef3c7"/><text x="34" y="237" fill="#92400e" font-size="12.5" font-weight="700">✓ Cấp Chứng chỉ Sơ cấp quốc gia chuẩn TT 34</text>
+          </g>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">GDNN Sơ cấp (02/10)</text>
+</svg>

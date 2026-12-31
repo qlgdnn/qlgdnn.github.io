@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b589c"/>
+      <stop offset="55%" stop-color="#187ec7"/>
+      <stop offset="100%" stop-color="#3aa7e6"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg5)"/>
+  <rect width="1280" height="540" fill="url(#glow5)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">GDNN TRÌNH ĐỘ SƠ CẤP • DỊCH VỤ &amp; ẨM THỰC</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">KỸ THUẬT CHẾ BIẾN MÓN ĂN</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">KHỞI NGHIỆP DỊCH VỤ ẨM THỰC ĐỊA PHƯƠNG</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">Đào tạo kỹ thuật sơ chế, tẩm ướp, chế biến món Á – Âu – đặc sản</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">Thực hành trang trí món ăn, xây dựng thực đơn &amp; tính định lượng</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Đảm bảo kiến thức vệ sinh an toàn thực phẩm theo quy định</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Mở rộng cơ hội việc làm nhà hàng, bếp ăn &amp; tự kinh doanh</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="750" y="102" width="420" height="315" rx="20" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          <circle cx="960" cy="222" r="96" fill="#ffffff" fill-opacity="0.96"/>
+          <path d="M915 215 C900 185 925 162 945 170 C955 152 985 155 990 174 C1012 172 1022 198 1005 215 Z" fill="#0d62b5"/>
+          <rect x="916" y="218" width="88" height="24" rx="5" fill="#38bdf8"/>
+          <line x1="900" y1="264" x2="1020" y2="264" stroke="#0b4f94" stroke-width="6" stroke-linecap="round"/>
+          <text x="960" y="356" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">THỰC HÀNH BẾP CHUYÊN NGHIỆP</text>
+          <text x="960" y="382" text-anchor="middle" fill="#dbeafe" font-size="13">Chứng chỉ Sơ cấp • An toàn thực phẩm</text>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">Chế biến món ăn (05/10)</text>
+</svg>

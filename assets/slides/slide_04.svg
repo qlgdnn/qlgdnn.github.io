@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4f8f"/>
+      <stop offset="55%" stop-color="#1876c4"/>
+      <stop offset="100%" stop-color="#359ee3"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg4)"/>
+  <rect width="1280" height="540" fill="url(#glow4)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">GDNN TRÌNH ĐỘ SƠ CẤP • KỸ THUẬT &amp; CÔNG NGHIỆP</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">ĐIỆN DÂN DỤNG — HÀN ĐIỆN</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">&amp; MAY CÔNG NGHIỆP CHẤT LƯỢNG CAO</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">70% thời lượng thực hành trực tiếp trên thiết bị xưởng</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">Lắp đặt, sửa chữa mạch điện dân dụng an toàn chuẩn kỹ thuật</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Vận hành thành thạo máy may công nghiệp, ra rập sản phẩm</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Kết nối giới thiệu việc làm tại doanh nghiệp &amp; cơ sở sản xuất</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="745" y="102" width="430" height="315" rx="20" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          <circle cx="855" cy="215" r="70" fill="#ffffff" fill-opacity="0.95"/>
+          <path d="M862 168 L830 220 H856 L846 262 L884 206 H857 Z" fill="#0d62b5"/>
+          <text x="855" y="315" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">ĐIỆN DÂN DỤNG</text>
+          <circle cx="1065" cy="215" r="70" fill="#ffffff" fill-opacity="0.95"/>
+          <rect x="1026" y="198" width="78" height="34" rx="8" fill="#0d62b5"/>
+          <rect x="1076" y="176" width="22" height="36" rx="5" fill="#1e4b82"/>
+          <line x1="1038" y1="232" x2="1038" y2="252" stroke="#0d62b5" stroke-width="4"/>
+          <line x1="1020" y1="252" x2="1110" y2="252" stroke="#0d62b5" stroke-width="5" stroke-linecap="round"/>
+          <text x="1065" y="315" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">MAY CÔNG NGHIỆP</text>
+          <rect x="815" y="352" width="290" height="36" rx="18" fill="rgba(255,255,255,0.22)"/>
+          <text x="960" y="375" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">THỰC HÀNH 70% • VỮNG TAY NGHỀ</text>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">Điện &amp; May CN (04/10)</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b5d8c"/>
+      <stop offset="55%" stop-color="#1482a8"/>
+      <stop offset="100%" stop-color="#27a5bd"/>
+    </linearGradient>
+    <radialGradient id="glow6" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg6)"/>
+  <rect width="1280" height="540" fill="url(#glow6)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">GDNN TRÌNH ĐỘ SƠ CẤP • NHÓM NGÀNH NÔNG NGHIỆP</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">NÔNG NGHIỆP AN TOÀN &amp; BỀN VỮNG</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">TRỒNG NẤM • RAU AN TOÀN • CÂY CÓ MÚI</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">Chuyển giao kỹ thuật nhân giống, chăm sóc nấm &amp; rau sạch VietGAP</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">Kỹ thuật chiết ghép, chăm sóc cây ăn quả &amp; phòng trừ sâu bệnh</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Gắn kết chặt chẽ kế hoạch giảm nghèo bền vững 4 xã địa bàn</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Giáo viên trực tiếp cầm tay chỉ việc tại vườn mẫu thực tế</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="750" y="102" width="420" height="315" rx="20" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+          <circle cx="960" cy="222" r="96" fill="#ffffff" fill-opacity="0.96"/>
+          <path d="M960 280 V200" stroke="#1f7a5c" stroke-width="8" stroke-linecap="round"/>
+          <path d="M960 232 C922 232 908 192 940 176 C958 188 962 212 960 232 Z" fill="#22a07a"/>
+          <path d="M960 212 C998 212 1012 172 980 156 C962 168 958 192 960 212 Z" fill="#0d7a9c"/>
+          <path d="M915 280 Q960 264 1005 280" fill="none" stroke="#b37c2e" stroke-width="6" stroke-linecap="round"/>
+          <text x="960" y="356" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">KỸ THUẬT TRỒNG TRỌT VIETGAP</text>
+          <text x="960" y="382" text-anchor="middle" fill="#e0f2fe" font-size="13">Nâng cao thu nhập cho nông dân 4 xã</text>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">Trồng trọt sạch (06/10)</text>
+</svg>

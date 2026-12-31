@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f4eb"/>
+      <stop offset="48%" stop-color="#eaf3f8"/>
+      <stop offset="100%" stop-color="#e3eff7"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f2eb" stop-opacity="0.18"/>
+      <stop offset="68%" stop-color="#f5f2eb" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#f5f2eb" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="bldg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d7e4f1"/>
+      <stop offset="100%" stop-color="#c3d6ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="280" fill="url(#sky)"/>
+  <!-- Soft highland hills -->
+  <path d="M0 190 Q240 120 520 175 T1080 155 T1600 175 L1600 280 L0 280 Z" fill="#dce9de" opacity="0.55"/>
+  <path d="M0 215 Q310 155 690 200 T1360 175 L1600 195 L1600 280 L0 280 Z" fill="#cfe2d3" opacity="0.45"/>
+  <!-- Stylized subtle academic building silhouette on right -->
+  <g opacity="0.38" transform="translate(1060, 42)">
+    <polygon points="0,48 210,12 420,48" fill="#89a9cb"/>
+    <rect x="18" y="48" width="384" height="142" rx="4" fill="url(#bldg)"/>
+    <g fill="#5c83b0" opacity="0.65">
+      <rect x="44" y="68" width="38" height="28" rx="3"/><rect x="98" y="68" width="38" height="28" rx="3"/>
+      <rect x="152" y="68" width="38" height="28" rx="3"/><rect x="230" y="68" width="38" height="28" rx="3"/>
+      <rect x="284" y="68" width="38" height="28" rx="3"/><rect x="338" y="68" width="38" height="28" rx="3"/>
+      <rect x="44" y="114" width="38" height="28" rx="3"/><rect x="98" y="114" width="38" height="28" rx="3"/>
+      <rect x="152" y="114" width="38" height="28" rx="3"/><rect x="230" y="114" width="38" height="28" rx="3"/>
+      <rect x="284" y="114" width="38" height="28" rx="3"/><rect x="338" y="114" width="38" height="28" rx="3"/>
+    </g>
+    <rect x="198" y="110" width="24" height="80" fill="#7c9fc4"/>
+  </g>
+  <!-- Soft warm golden sunlit foliage accent on left -->
+  <g opacity="0.32">
+    <circle cx="95" cy="48" r="78" fill="#8db688"/>
+    <circle cx="185" cy="72" r="56" fill="#a8c996"/>
+    <circle cx="1510" cy="70" r="84" fill="#8db688"/>
+    <circle cx="1430" cy="108" r="52" fill="#b4cf9e"/>
+  </g>
+  <!-- Delicate warm gold academic ribbon line -->
+  <path d="M0 205 Q400 185 800 205 T1600 198" fill="none" stroke="#d4a853" stroke-width="1.5" opacity="0.32"/>
+  <rect width="1600" height="280" fill="url(#fade)"/>
+</svg>

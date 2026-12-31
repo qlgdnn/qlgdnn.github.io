@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#074787"/>
+      <stop offset="55%" stop-color="#126eb8"/>
+      <stop offset="100%" stop-color="#2b9ae0"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="540" fill="url(#bg3)"/>
+  <rect width="1280" height="540" fill="url(#glow3)"/>
+  <circle cx="1180" cy="480" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="120" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <!-- Decorative dot matrix (vnEdu style) -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="56" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="88" cy="42" r="3"/><circle cx="104" cy="42" r="3"/><circle cx="120" cy="42" r="3"/>
+    <circle cx="56" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="88" cy="58" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="120" cy="58" r="3"/>
+  </g>
+  <!-- Badge -->
+  <rect x="58" y="78" width="585" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+  <text x="76" y="101" fill="#ffffff" font-size="14.5" font-weight="700" letter-spacing="0.4">GDNN TRÌNH ĐỘ SƠ CẤP • NHÓM NGÀNH PHI NÔNG NGHIỆP</text>
+  <!-- Main Headline -->
+  <text x="58" y="168" fill="#ffffff" font-size="35" font-weight="800" letter-spacing="0.3">KỸ NĂNG SỬ DỤNG CNTT CƠ BẢN</text>
+  <text x="58" y="212" fill="#e0f2fe" font-size="22.5" font-weight="700">&amp; ỨNG DỤNG TRÍ TUỆ NHÂN TẠO (AI)</text>
+  <line x1="58" y1="238" x2="290" y2="238" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bullet points -->
+  
+          <circle cx="72" cy="285" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 285 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="290" fill="#f0f9ff" font-size="18.5" font-weight="500">Thành thạo Word, Excel, PowerPoint &amp; Dịch vụ công trực tuyến</text>
+        
+          <circle cx="72" cy="323" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 323 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="328" fill="#f0f9ff" font-size="18.5" font-weight="500">An toàn thông tin mạng &amp; ứng dụng AI nâng cao hiệu suất</text>
+        
+          <circle cx="72" cy="361" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 361 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="366" fill="#f0f9ff" font-size="18.5" font-weight="500">Mỗi học viên thực hành trực tiếp trên 1 máy tính hiện đại</text>
+        
+          <circle cx="72" cy="399" r="11" fill="rgba(255,255,255,0.22)"/>
+          <path d="M67 399 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="94" y="404" fill="#f0f9ff" font-size="18.5" font-weight="500">Phù hợp cán bộ xã, thanh niên, người lao động mọi lứa tuổi</text>
+        
+  <!-- Right Visual Panel -->
+  
+          <rect x="755" y="110" width="410" height="260" rx="18" fill="#ffffff" fill-opacity="0.96"/>
+          <rect x="773" y="128" width="374" height="196" rx="10" fill="#0d3b66"/>
+          <rect x="795" y="150" width="180" height="16" rx="4" fill="#38bdf8"/>
+          <rect x="795" y="178" width="320" height="10" rx="4" fill="#93c5fd" opacity="0.7"/>
+          <rect x="795" y="198" width="270" height="10" rx="4" fill="#93c5fd" opacity="0.55"/>
+          <rect x="795" y="230" width="102" height="70" rx="8" fill="#0ea5e9"/>
+          <text x="846" y="271" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">WORD</text>
+          <rect x="909" y="230" width="102" height="70" rx="8" fill="#10b981"/>
+          <text x="960" y="271" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">EXCEL</text>
+          <rect x="1023" y="230" width="102" height="70" rx="8" fill="#f59e0b"/>
+          <text x="1074" y="271" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">AI LAB</text>
+          <rect x="920" y="370" width="80" height="24" fill="#cbd5e1"/>
+          <rect x="865" y="394" width="190" height="14" rx="7" fill="#e2e8f0"/>
+        
+  <!-- Bottom Ribbon -->
+  <rect x="0" y="484" width="1280" height="56" fill="rgba(4, 38, 78, 0.34)"/>
+  <text x="58" y="518" fill="#e0f2fe" font-size="15" font-weight="700">QL-GDNN HOÀI ÂN • Hotline hỗ trợ: 0567477477 (Admin: Huỳnh Khánh Nhi)</text>
+  <text x="1222" y="518" text-anchor="end" fill="#bae6fd" font-size="14.5" font-weight="700">CNTT &amp; AI (03/10)</text>
+</svg>
