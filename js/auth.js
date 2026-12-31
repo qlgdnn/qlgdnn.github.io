@@ -787,8 +787,12 @@ window.GDNN_AUTH = (function () {
     user.passwordHash = hashPassword(newPass, newSalt);
     user.isDefaultPassword = false;
     user.mustChangePassword = !!isAdminReset;
-    if (isAdminReset) user.adminIssuedPass = String(newPass || "");
-    else user.adminIssuedPass = "";
+    if (isAdminReset) {
+      user.adminIssuedPass = String(newPass || "");
+      user.teacherChangedPw = false;
+    } else {
+      user.teacherChangedPw = true;
+    }
     user.failedAttempts = 0;
     user.lockedUntil = 0;
     user._updatedAt = new Date().toISOString();
@@ -911,6 +915,7 @@ window.GDNN_AUTH = (function () {
       salt,
       passwordHash: hashPassword(opts.password, salt),
       adminIssuedPass: String(opts.password || ""),
+      teacherChangedPw: false,
       isDefaultPassword: false,
       mustChangePassword: opts.mustChangePassword !== false,
       active: true,
@@ -1095,6 +1100,21 @@ window.GDNN_AUTH = (function () {
   // =========================================================================
   // 8. KIỂM TRA PHÂN QUYỀN RBAC (MODULE + THAO TÁC + LỚP)
   // =========================================================================
+  function detectInitialPasswordFromHash(user) {
+    if (!user || !user.salt || !user.passwordHash) return "";
+    const u = String(user.username || "").trim();
+    const base = u.split(".")[0] || u;
+    const candidates = Array.from(new Set([
+      u, u.toLowerCase(), u + "@", u + "@2026", base, base + "@2026", base + "123",
+      DEFAULT_ADMIN_PASS, "HoaiAn@2026", "Gdnn@2026", "GDNN@2026", "gdnn@2026",
+      "Gv@2026", "GV@2026", "GiaoVien@2026", "123456", "12345678", "123456@", "admin@", "admin@2026"
+    ].filter(Boolean)));
+    for (let i = 0; i < candidates.length; i++) {
+      if (hashPassword(candidates[i], user.salt) === user.passwordHash) return candidates[i];
+    }
+    return "";
+  }
+
   function isAdmin(user) { return !user || user.role === "admin"; }
 
   function isOwnedByUser(user, record, ownerField = "ownerUsername", nameField = "giaoVienCN") {
@@ -1237,7 +1257,7 @@ window.GDNN_AUTH = (function () {
   return {
     DEFAULT_ADMIN_USER, DEFAULT_ADMIN_PASS, ROLE_META, getRoleMeta, isApproverRole, ALL_MODULES, MODULE_SUBTABS, SPECIAL_PERMISSIONS, PERMISSION_PRESETS, defaultSubTabsForRole, defaultSpecialPermsForRole,
     defaultPermissionsForRole, normalizePermissions, summarizePermissions,
-    sha256Hex, hashPassword, normalizeUsername, validatePasswordStrength, generateStrongPassword,
+    sha256Hex, hashPassword, detectInitialPasswordFromHash, normalizeUsername, validatePasswordStrength, generateStrongPassword,
     generateBase32Secret, computeTotp, verifyTotp, buildTotpUri,
     ensureAuthState, appendLoginLog,
     getSavedAccounts, saveAccountCredential, syncSavedAccountMeta, removeSavedAccount, clearAllSavedAccounts, saveRememberedCredentials, getRememberedCredentials, clearRememberedCredentials,

@@ -455,12 +455,15 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
       }
 
       // 1c. Các bảng dạng Map theo khóa (`accountingBudgets`, `classVouchers`, `personalVaults`)
+      const actorLow = String(actorUsername || "").trim().toLowerCase();
       YEAR_MAP_TABLES.forEach(def => {
         const mp = y[def.field];
         if (!mp || typeof mp !== "object") return;
         Object.keys(mp).forEach(k => {
           const val = mp[k];
           if (!val || typeof val !== "object") return;
+          // Bảo mật tuyệt đối Thư viện cá nhân: mỗi tài khoản CHỈ đẩy duy nhất thư viện của chính tài khoản mình!
+          if (def.table === "personal_vault" && actorLow && String(k).trim().toLowerCase() !== actorLow) return;
           const ts = touchTs(val);
           rows.push({
             pk: makePk(y.id, def.table, k),
@@ -545,6 +548,33 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
       });
     }
 
+    // 4b. Lưu siêu dữ liệu quản trị tài khoản (SĐT/Zalo + Mật khẩu lần đầu Admin cấp) — CHỈ tài khoản Admin đồng bộ!
+    if (String(actorUsername || "").trim().toLowerCase() === "admin" && state.auth && Array.isArray(state.auth.users)) {
+      state.auth.users.forEach(u => {
+        if (!u || !u.id) return;
+        if (!u.zaloPhone && !u.adminIssuedPass && !u.teacherChangedPw) return;
+        const ts = u._updatedAt || nowIso;
+        rows.push({
+          pk: makePk("GLOBAL", "admin_user_meta", u.id),
+          year_id: "GLOBAL",
+          table_name: "admin_user_meta",
+          record_id: String(u.id),
+          owner_username: String(u.username || ""),
+          payload: {
+            userId: u.id,
+            username: u.username || "",
+            zaloPhone: String(u.zaloPhone || ""),
+            adminIssuedPass: String(u.adminIssuedPass || ""),
+            teacherChangedPw: Boolean(u.teacherChangedPw),
+            _updatedAt: ts
+          },
+          deleted: false,
+          updated_by: "admin",
+          updated_at: ts
+        });
+      });
+    }
+
     // 5. Đẩy các bản ghi xóa mềm (tombstones) để xóa dứt điểm trên 15 máy không bị kéo lại!
     if (state._deletedRecords && typeof state._deletedRecords === "object") {
       Object.values(state._deletedRecords).forEach(delRec => {
@@ -567,7 +597,7 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
   }
 
   // Gộp 2 chiều từng bản ghi từ Supabase về state cục bộ (so sánh timestamp từng dòng — bản mới hơn thắng!)
-  function mergeRemoteRowsIntoState(state, remoteRows) {
+  function mergeRemoteRowsIntoState(state, remoteRows, actorUsername = "", isAdmin = false) {
     let pulledNew = 0, pulledUpdated = 0;
     const ensureYear = (yid) => {
       let y = (state.years || []).find(x => x.id === yid);
@@ -634,6 +664,18 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
         return;
       }
 
+      if (r.year_id === "GLOBAL" && r.table_name === "admin_user_meta" && !r.deleted) {
+        if (isAdmin && state.auth && Array.isArray(state.auth.users)) {
+          const u = state.auth.users.find(x => String(x.id) === String(r.record_id) || String(x.username || "").toLowerCase() === String(rPayload.username || "").toLowerCase());
+          if (u) {
+            if (rPayload.zaloPhone && !u.zaloPhone) u.zaloPhone = String(rPayload.zaloPhone);
+            if (rPayload.adminIssuedPass && !u.adminIssuedPass) u.adminIssuedPass = String(rPayload.adminIssuedPass);
+            if (rPayload.teacherChangedPw !== undefined && u.teacherChangedPw === undefined) u.teacherChangedPw = Boolean(rPayload.teacherChangedPw);
+          }
+        }
+        return;
+      }
+
       if (r.year_id === "GLOBAL" && r.table_name === "settings_shared" && !r.deleted) {
         if (rMs > parseTsMs(state.settings && state.settings._sharedUpdatedAt)) {
           const skipKeys = new Set(["geminiApiKey", "geminiApiKey2", "geminiApiKey3", "supabaseUrl", "supabaseAnonKey", "lastSyncAt"]);
@@ -692,6 +734,11 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
 
       const mapDef = mapDefByTable.get(r.table_name);
       if (mapDef) {
+        // Bảo mật tuyệt đối Thư viện cá nhân: chỉ tải đúng kho của tài khoản đang đăng nhập!
+        if (r.table_name === "personal_vault") {
+          const actLow = String(actorUsername || "").trim().toLowerCase();
+          if (!actLow || actLow === "guest" || String(r.record_id || "").trim().toLowerCase() !== actLow) return;
+        }
         if (!y[mapDef.field] || typeof y[mapDef.field] !== "object") y[mapDef.field] = {};
         const mp = y[mapDef.field];
         if (r.deleted) { delete mp[r.record_id]; return; }
@@ -785,7 +832,12 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
             if (window.GDNN_AUTH && window.GDNN_AUTH.syncSavedAccountMeta) window.GDNN_AUTH.syncSavedAccountMeta(localU);
             usersPulled++;
           } else if (parseTsMs(ru.updated_at) > parseTsMs(state.auth.users[idx]._updatedAt)) {
-            state.auth.users[idx] = Object.assign({}, state.auth.users[idx], localU);
+            const prevU = state.auth.users[idx];
+            state.auth.users[idx] = Object.assign({}, prevU, localU, {
+              zaloPhone: prevU.zaloPhone || "",
+              adminIssuedPass: (prevU.passwordHash === localU.passwordHash) ? (prevU.adminIssuedPass || "") : (prevU.adminIssuedPass || ""),
+              teacherChangedPw: (prevU.passwordHash && prevU.passwordHash !== localU.passwordHash) ? true : Boolean(prevU.teacherChangedPw)
+            });
             if (window.GDNN_AUTH && window.GDNN_AUTH.syncSavedAccountMeta) window.GDNN_AUTH.syncSavedAccountMeta(state.auth.users[idx]);
             usersPulled++;
           }
@@ -846,7 +898,7 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
       const remoteRows = await rRes.json();
       const remoteMap = new Map((remoteRows || []).map(r => [r.pk, r]));
 
-      const { pulledNew, pulledUpdated } = mergeRemoteRowsIntoState(state, remoteRows);
+      const { pulledNew, pulledUpdated } = mergeRemoteRowsIntoState(state, remoteRows, actor, isAdmin);
 
       // 4. ĐẨY CÁC DÒNG MỚI HƠN TỪ MÁY CỤC BỘ LÊN `gdnn_records` (CHIA LÔ 50 DÒNG)
       const localRows = extractLocalRows(state, actor);

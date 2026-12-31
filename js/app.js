@@ -1,4 +1,4 @@
-// Bộ điều phối trung tâm Phần mềm QL-GDNN Hoài Ân v1.0.2 (Build 30921)
+// Bộ điều phối trung tâm Phần mềm QL-GDNN Hoài Ân v1.0 (Build 30925)
 (function () {
   function ensurePdfWorker() {
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
@@ -20,8 +20,8 @@
     admin_users: "users",
     caidat: "donvi"
   };
-  const APP_VERSION = "v1.0.2";
-  const APP_BUILD_CODE = 30924;
+  const APP_VERSION = "v1.0";
+  const APP_BUILD_CODE = 30925;
   let activeClassId = "";
   let adminTaskDeptFilter = "all";
   let centerAuditSearch = "";
@@ -2050,7 +2050,7 @@
         <div class="pv-layout">
           <div class="pv-sidebar">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <b style="font-size:12.5px;color:#0e2652;">📁 ${isBgdLib ? "Thư mục Trung tâm" : "Thư mục của tôi"}</b>
+              <b style="font-size:12.5px;color:#0e2652;">📁 Thư mục riêng (@${esc(vaultOwner.username || "admin")})</b>
               <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:11px;" onclick="GDNN_APP.pvAddFolderPrompt(${scopeArg})">+ Thư mục</button>
             </div>
             <div class="pv-folder-row">
@@ -8839,6 +8839,10 @@
                     Tài khoản: <b style="font-family:monospace;color:#1b3452;">@${esc(activeU.username)}</b>
                     ${activeU.title ? ` • ${esc(activeU.title)}` : ""}
                     ${activeU.zaloPhone ? ` • 📞 Zalo: <b>${esc(activeU.zaloPhone)}</b>` : ""}
+                    ${(() => {
+                      const initP = activeU.adminIssuedPass || (window.GDNN_AUTH.detectInitialPasswordFromHash && window.GDNN_AUTH.detectInitialPasswordFromHash(activeU)) || "";
+                      return initP ? ` • 🔑 MK lần đầu: <b style="font-family:monospace;color:#0f766e;">${esc(initP)}</b>${activeU.teacherChangedPw ? ' <span style="color:#64748b;">(GV đã đổi MK)</span>' : ""}` : "";
+                    })()}
                     ${activeU.expiryDate ? ` • Hạn: ${esc(activeU.expiryDate)}` : ""}
                   </div>
                 </div>
@@ -9440,9 +9444,10 @@
                 <h3 class="card-title">👥 Danh sách Chức vụ mở rộng (${unitPositions.length} vị trí)</h3>
                 <div style="font-size:11.5px;color:#64748b;">Quản lý nhiều Phó Giám đốc, Kế toán, Văn phòng – Giáo vụ và Giáo viên giảng dạy.</div>
               </div>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.openAddUnitPositionModal()">+ Thêm Chức vụ</button>
-                
+                <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.downloadUnitPositionsTemplate()" title="Tải file Excel mẫu chuẩn NĐ 30 danh sách chức vụ cơ quan">📥 Tải mẫu DS cơ quan</button>
+                <label class="btn btn-success btn-sm" style="cursor:pointer;" title="Tải lên file Excel (.xlsx/.xls/.csv) để cập nhật nhanh danh sách chức vụ cơ quan">⬆️ Tải lên DS cơ quan<input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="GDNN_APP.uploadUnitPositionsExcel(event)"/></label>
               </div>
             </div>
             <div class="tbl-wrap" style="max-height:390px;overflow-y:auto;">
@@ -13485,6 +13490,8 @@
           folderKey: targetFolder, note: "", hasBlob: true, html, updatedAt: today
         });
       }
+      vault._updatedAt = new Date().toISOString();
+      vault._updatedBy = (currentUser && currentUser.username) || "admin";
       await save();
       renderCurrentModule();
       notifyActionSuccess(`⬆ Đã tải lên ${files.length} tệp vào Thư viện!`, "Tài liệu đã được phân loại vào đúng thư mục và bảo mật theo tài khoản.");
@@ -13541,6 +13548,8 @@
         html: `<h2 style="text-align:center;">${esc(title.toUpperCase())}</h2><p>Nhập nội dung tài liệu của bạn tại đây...</p>`,
         updatedAt: new Date().toLocaleDateString("vi-VN")
       });
+      vault._updatedAt = new Date().toISOString();
+      vault._updatedBy = (currentUser && currentUser.username) || "admin";
       await save();
       closeModal();
       this.pvOpenDoc(id, true, scope);
@@ -13583,6 +13592,8 @@
       doc.note = (document.getElementById("pv-ed-note")?.value || "").trim();
       doc.html = window.GDNN_W2010 ? window.GDNN_W2010.getCleanHtml() : (document.getElementById("pv-word-editor-paper")?.innerHTML || doc.html);
       doc.updatedAt = new Date().toLocaleDateString("vi-VN");
+      vault._updatedAt = new Date().toISOString();
+      vault._updatedBy = (currentUser && currentUser.username) || "admin";
       pvEditMode = false;
       await save();
       renderCurrentModule();
@@ -13617,6 +13628,8 @@
       const doc = vault.files.find(x => x.id === id);
       if (!doc || !confirm(`Xóa "${doc.title}" khỏi Thư viện?`)) return;
       vault.files = vault.files.filter(x => x.id !== id);
+      vault._updatedAt = new Date().toISOString();
+      vault._updatedBy = (currentUser && currentUser.username) || "admin";
       personalFileBlobs.delete(id);
       await window.GDNN_DB.deleteBlobFile("pl:" + id);
       if (pvActiveDocId === id) { pvActiveDocId = ""; pvEditMode = false; }
@@ -18523,6 +18536,7 @@
       pending2FALogin = false;
       adminTeacherMode = false; activeLibDocId = ""; libDocEditMode = false; libOpenedClassKey = "";
       libFilterVoc = ""; libFilterClass = ""; libFilterTeacher = ""; libCategoryFilter = "";
+      pvActiveDocId = ""; pvEditMode = false; pvActiveFolder = "all"; pvSearch = ""; personalFileBlobs.clear();
       renderSidebarUserBox();
       if (state.auth && state.auth.requireLogin !== false) {
         authScreenTab = "login";
@@ -20028,12 +20042,65 @@
       scheduleSupabaseAutoSync(600);
     },
 
-    async exportAdminUsersExcel() {
+    _resolveAccountInitialPassword(u, savedAccs = []) {
+      const uLow = String((u && u.username) || "").trim().toLowerCase();
+      if (u && u.adminIssuedPass) {
+        return { found: true, text: u.teacherChangedPw ? `${u.adminIssuedPass} (GV đã đổi MK)` : u.adminIssuedPass };
+      }
+      if (u && u.isDefaultPassword && uLow === "admin") {
+        return { found: true, text: `${window.GDNN_AUTH.DEFAULT_ADMIN_PASS} (Mặc định)` };
+      }
+      const savedMatch = (savedAccs || []).find(a => String(a.username || "").trim().toLowerCase() === uLow);
+      if (savedMatch && savedMatch.password) {
+        return { found: true, text: savedMatch.password };
+      }
+      if (window.GDNN_AUTH && typeof window.GDNN_AUTH.detectInitialPasswordFromHash === "function") {
+        const detected = window.GDNN_AUTH.detectInitialPasswordFromHash(u);
+        if (detected) {
+          u.adminIssuedPass = detected;
+          return { found: true, text: detected };
+        }
+      }
+      return { found: false, text: "Chưa lưu bản rõ (Cần cấp lại MK lần đầu)" };
+    },
+
+    async exportAdminUsersExcel(forceDirect = false) {
       if (!window.GDNN_AUTH.isAdmin(currentUser)) return toast("🔒 Chỉ Quản trị viên (Admin) mới có quyền xuất danh sách tài khoản!", "err");
       const auth = window.GDNN_AUTH.ensureAuthState(state);
       const users = auth.users || [];
       if (!users.length) return toast("Chưa có tài khoản nào để xuất!", "warn");
       const savedAccs = (window.GDNN_AUTH.getSavedAccounts && window.GDNN_AUTH.getSavedAccounts()) || [];
+
+      // Tự đối chiếu tìm mật khẩu chưa lưu bản rõ ở các tài khoản tạo từ phiên bản cũ
+      const missingPwUsers = users.filter(u => !this._resolveAccountInitialPassword(u, savedAccs).found);
+      if (!forceDirect && missingPwUsers.length > 0) {
+        openModal(
+          `🔑 Cấp mật khẩu lần đầu cho ${missingPwUsers.length} tài khoản cũ trước khi xuất Excel`,
+          `<div style="font-size:12.5px;color:#334155;line-height:1.5;margin-bottom:10px;">
+             Phát hiện <b>${missingPwUsers.length} tài khoản</b> được tạo ở bản cũ trước đây (khi đó hệ thống chỉ lưu mã hóa 1 chiều SHA-256 nên không đọc ngược được mật khẩu cũ):
+             <div style="margin:6px 0;padding:7px 9px;border-radius:8px;background:#f8fafc;border:1px solid #d5e2f0;font-size:11.5px;">
+               ${missingPwUsers.map(u => `• <b>${esc(u.fullName)}</b> (<code>${esc(u.username)}</code>)`).join("<br/>")}
+             </div>
+             Admin có thể bấm <b>1 nút bên dưới</b> để tự động cấp mật khẩu đăng nhập lần đầu cho <b>${missingPwUsers.length} tài khoản</b> này (khi đăng nhập giáo viên tự đổi lại mật khẩu riêng), đồng bộ ngay lên Cloud và xuất Excel đầy đủ 100% cột Mật khẩu!
+           </div>
+           <div style="display:flex;flex-direction:column;gap:7px;padding:9px 11px;background:#f0fdf7;border:1px solid #a7f3d0;border-radius:9px;">
+             <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#065f46;cursor:pointer;">
+               <input type="radio" name="batch-pw-mode" value="username" checked/> Cấp MK lần đầu bằng đúng Tên đăng nhập (VD: <code>lethinhi.tin</code> — dễ nhớ, GV vào tự đổi)
+             </label>
+             <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#065f46;cursor:pointer;">
+               <input type="radio" name="batch-pw-mode" value="fixed"/> Cấp MK chung cho các TK thiếu:
+               <input id="batch-pw-fixed-val" class="input" style="width:155px;padding:3px 7px;font-size:12px;" value="Gdnn@2026"/>
+             </label>
+             <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#065f46;cursor:pointer;">
+               <input type="radio" name="batch-pw-mode" value="random"/> Tự sinh mật khẩu mạnh ngẫu nhiên riêng từng tài khoản
+             </label>
+           </div>`,
+          `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal();GDNN_APP.exportAdminUsersExcel(true)">📊 Giữ nguyên MK cũ &amp; Xuất luôn</button>
+           <button class="btn btn-success btn-sm" style="font-weight:700;" onclick="GDNN_APP.batchIssueInitialPasswordsAndExport()">🔑 Cấp MK lần đầu (${missingPwUsers.length} TK) &amp; Xuất Excel</button>`
+        );
+        return;
+      }
+
       const staffArr = Array.isArray(state.staffList) ? state.staffList : [];
       const y = getActiveYear();
 
@@ -20049,22 +20116,12 @@
         if (!phone && uLow === "admin") {
           phone = String((auth.admin2FA && auth.admin2FA.zaloPhone) || (state.settings && state.settings.supportPhone) || "0567477477").trim();
         }
-        const savedMatch = savedAccs.find(a => String(a.username || "").trim().toLowerCase() === uLow);
-        let pwDisp = "";
-        if (u.adminIssuedPass) {
-          pwDisp = u.adminIssuedPass;
-        } else if (u.isDefaultPassword && uLow === "admin") {
-          pwDisp = `${window.GDNN_AUTH.DEFAULT_ADMIN_PASS} (Mặc định)`;
-        } else if (savedMatch && savedMatch.password) {
-          pwDisp = savedMatch.password;
-        } else {
-          pwDisp = "Đã đổi / Mã hóa (Bấm Đặt lại MK nếu cần cấp mới)";
-        }
+        const pwRes = this._resolveAccountInitialPassword(u, savedAccs);
         return {
           fullName: u.fullName || u.username,
           roleLabel: u.title || rm.label,
           username: u.username,
-          passwordDisplay: pwDisp,
+          passwordDisplay: pwRes.text,
           zaloPhone: phone || "—",
           active: u.active !== false,
           statusText: u.active !== false ? "Đang hoạt động" : "Đang khóa"
@@ -20083,6 +20140,31 @@
       } catch (err) {
         toast("Lỗi xuất Excel danh sách tài khoản: " + (err.message || err), "err");
       }
+    },
+
+    async batchIssueInitialPasswordsAndExport() {
+      if (!window.GDNN_AUTH.isAdmin(currentUser)) return;
+      const mode = document.querySelector('input[name="batch-pw-mode"]:checked')?.value || "username";
+      const fixedPw = (document.getElementById("batch-pw-fixed-val")?.value || "Gdnn@2026").trim();
+      if (mode === "fixed" && fixedPw.length < 6) return toast("Mật khẩu chung phải từ 6 ký tự trở lên!", "warn");
+      const auth = window.GDNN_AUTH.ensureAuthState(state);
+      const savedAccs = (window.GDNN_AUTH.getSavedAccounts && window.GDNN_AUTH.getSavedAccounts()) || [];
+      let updatedCnt = 0;
+      (auth.users || []).forEach(u => {
+        if (this._resolveAccountInitialPassword(u, savedAccs).found) return;
+        let newPw = mode === "fixed" ? fixedPw : (mode === "random" ? window.GDNN_AUTH.generateStrongPassword() : String(u.username || "Gdnn@2026"));
+        if (newPw.length < 6) newPw = newPw + "@2026";
+        const res = window.GDNN_AUTH.changePassword(state, u.id, "", newPw, true);
+        if (res && res.ok) updatedCnt++;
+      });
+      await save();
+      closeModal();
+      renderCurrentModule();
+      if (updatedCnt > 0) {
+        pushAdminUsersImmediate("batch_init_pw");
+        toast(`🔑 Đã cấp mật khẩu lần đầu cho ${updatedCnt} tài khoản & đồng bộ Cloud! Đang xuất Excel...`, "ok");
+      }
+      await this.exportAdminUsersExcel(true);
     },
 
     exportLoginAuditExcel() {
@@ -20995,20 +21077,102 @@
       await save(); renderCurrentModule();
     },
 
-    downloadStaffExcelTemplate() {
+    async downloadStaffExcelTemplate() {
       try {
-        const buf = window.GDNN_STAFF.buildStaffTemplateXlsx();
-        window.GDNN_CERT.downloadBlob(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), "Mau_HoSo_VienChuc_GDNN.xlsx", ["0.5. Hồ sơ Viên chức & Nhân sự", "Danh sách & Phiếu Hồ sơ Viên chức"]);
-        toast("📥 Đã tải file mẫu Hồ sơ Viên chức (.xlsx) — điền thông tin rồi bấm Import Excel!", "ok");
-      } catch (err) { toast("Lỗi tạo mẫu Excel: " + err.message, "err"); }
+        const y = getActiveYear();
+        const curList = window.GDNN_STAFF.ensureStaffState(state);
+        const sampleRows = curList.length ? curList : [
+          window.GDNN_STAFF.makeEmptyStaff({ username: "nguyenvana", hoTen: "Nguyễn Văn A", gioiTinh: "Nam", ngaySinh: "15/05/1986", cccd: "052086001234", boPhan: "ban_giam_doc", chucVu: "Phó Giám đốc", dienThoai: "0987654321" }),
+          window.GDNN_STAFF.makeEmptyStaff({ username: "tranthib.kt", hoTen: "Trần Thị B", gioiTinh: "Nữ", ngaySinh: "20/08/1992", cccd: "052192005678", boPhan: "hanh_chinh", chucVu: "Kế toán", dienThoai: "0912345678" })
+        ];
+        const blob = await window.GDNN_OOXML.buildStyledStaffDirectoryXlsx(state.settings, y ? y.label : "2026 - 2027", sampleRows, true);
+        await window.GDNN_CERT.downloadBlob(blob, "Mau_HoSo_VienChuc_GDNN_ChuanND30.xlsx", ["0.5. Hồ sơ Viên chức & Nhân sự", "Danh sách & Phiếu Hồ sơ Viên chức"]);
+        toast("📥 Đã tải file mẫu chuẩn NĐ 30 Hồ sơ Viên chức (.xlsx) — điền thông tin rồi bấm Import Excel!", "ok");
+      } catch (err) { toast("Lỗi tạo mẫu Excel: " + (err.message || err), "err"); }
     },
 
-    exportStaffExcelDirectory() {
+    async exportStaffExcelDirectory() {
       try {
-        const buf = window.GDNN_STAFF.exportStaffDirectoryXlsx(window.GDNN_STAFF.ensureStaffState(state));
-        window.GDNN_CERT.downloadBlob(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `DS_HoSo_VienChuc_GDNN_${new Date().toISOString().slice(0,10)}.xlsx`, ["0.5. Hồ sơ Viên chức & Nhân sự", "Danh sách & Phiếu Hồ sơ Viên chức"]);
-        toast("📊 Đã xuất toàn bộ Danh sách Hồ sơ Viên chức ra Excel!", "ok");
-      } catch (err) { toast("Lỗi xuất Excel nhân sự: " + err.message, "err"); }
+        const y = getActiveYear();
+        const list = window.GDNN_STAFF.ensureStaffState(state);
+        const blob = await window.GDNN_OOXML.buildStyledStaffDirectoryXlsx(state.settings, y ? y.label : "2026 - 2027", list, false);
+        await window.GDNN_CERT.downloadBlob(blob, `DS_HoSo_VienChuc_GDNN_${new Date().toISOString().slice(0,10)}.xlsx`, ["0.5. Hồ sơ Viên chức & Nhân sự", "Danh sách & Phiếu Hồ sơ Viên chức"]);
+        toast(`📊 Đã xuất file Excel chuẩn NĐ 30 (tô màu 4 nhóm) danh sách ${list.length} viên chức!`, "ok");
+      } catch (err) { toast("Lỗi xuất Excel nhân sự: " + (err.message || err), "err"); }
+    },
+
+    async downloadUnitPositionsTemplate() {
+      try {
+        const list = window.GDNN_STAFF.ensureUnitPositions(state.settings);
+        const blob = await window.GDNN_OOXML.buildStyledUnitPositionsXlsx(state.settings, list);
+        await window.GDNN_CERT.downloadBlob(blob, `Mau_DS_CoQuan_ChucVu_${new Date().toISOString().slice(0,10)}.xlsx`, ["Quản trị & Hệ thống", "Danh sách Chức vụ cơ quan"]);
+        toast("📥 Đã tải mẫu Excel chuẩn NĐ 30 Danh sách cơ quan — sửa/thêm dòng rồi bấm Tải lên DS cơ quan!", "ok");
+      } catch (err) { toast("Lỗi tải mẫu DS cơ quan: " + (err.message || err), "err"); }
+    },
+
+    async uploadUnitPositionsExcel(e) {
+      if (!window.GDNN_AUTH.isAdmin(currentUser)) return toast("🔒 Chỉ Admin mới có quyền cập nhật Danh sách cơ quan!", "err");
+      const f = e && e.target && e.target.files && e.target.files[0];
+      if (!f) return;
+      e.target.value = "";
+      try {
+        if (!window.XLSX) throw new Error("Cần kết nối Internet để tải thư viện Excel (SheetJS).");
+        const wb = window.XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: "array" });
+        const sh = wb.SheetNames[0];
+        const matrix = window.XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "", raw: false });
+        const norm = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
+        let hdrIdx = -1;
+        for (let r = 0; r < Math.min(15, matrix.length); r++) {
+          const line = (matrix[r] || []).map(norm).join(" | ");
+          if (line.includes("chuc vu") && (line.includes("ho va ten") || line.includes("ho ten"))) { hdrIdx = r; break; }
+        }
+        if (hdrIdx < 0) return toast("⚠️ Không tìm thấy dòng tiêu đề chứa cột 'Chức vụ' và 'Họ và tên' trong file Excel!", "warn");
+        const hdrs = (matrix[hdrIdx] || []).map(norm);
+        const cGroup = hdrs.findIndex(h => h.includes("khoi") || h.includes("bo phan"));
+        const cTitle = hdrs.findIndex(h => h.includes("chuc vu"));
+        const cName  = hdrs.findIndex(h => h.includes("ho va ten") || h.includes("ho ten"));
+        const cNote  = hdrs.findIndex(h => h.includes("ghi chu") || h.includes("nhiem vu"));
+
+        const parsed = [];
+        for (let r = hdrIdx + 1; r < matrix.length; r++) {
+          const row = matrix[r] || [];
+          const chucVu = String(cTitle >= 0 ? (row[cTitle] || "") : "").trim();
+          const hoTen = String(cName >= 0 ? (row[cName] || "") : "").trim();
+          const firstN = norm(row[0]);
+          if (!chucVu && !hoTen) continue;
+          if (firstN.startsWith("tong cong") || firstN.startsWith("* huong dan") || firstN.startsWith("nguoi lap")) break;
+          if (!hoTen || norm(hoTen) === "giam doc" || norm(hoTen) === "nguoi lap bieu") continue;
+          const rawG = norm((cGroup >= 0 ? row[cGroup] : "") + " " + chucVu);
+          const group = (rawG.includes("giam doc") || rawG.includes("ban gd")) ? "ban_giam_doc"
+            : ((rawG.includes("hanh chinh") || rawG.includes("ke toan") || rawG.includes("giao vu") || rawG.includes("van phong") || rawG.includes("thu vien")) ? "hanh_chinh" : "giao_vien");
+          parsed.push({
+            id: "POS-" + Date.now() + "-" + parsed.length,
+            group,
+            chucVu: chucVu || "Giáo viên giảng dạy",
+            hoTen,
+            ghiChu: String(cNote >= 0 ? (row[cNote] || "") : "").trim()
+          });
+        }
+        if (!parsed.length) return toast("⚠️ Không đọc được vị trí chức vụ hợp lệ nào trong file Excel!", "warn");
+        state.settings.unitPositions = parsed;
+        // Đồng bộ nhanh tên lãnh đạo chính nếu có trong danh sách
+        const findByKw = (kw) => parsed.find(x => norm(x.chucVu).includes(kw));
+        const gd = parsed.find(x => norm(x.chucVu).includes("giam doc") && !norm(x.chucVu).includes("pho"));
+        const pgd = parsed.find(x => norm(x.chucVu).includes("pho giam doc"));
+        const kt = findByKw("ke toan");
+        const vpgv = parsed.find(x => norm(x.chucVu).includes("vp-gv") || norm(x.chucVu).includes("giao vu"));
+        const ttcm = parsed.find(x => norm(x.chucVu).includes("to truong") && norm(x.chucVu).includes("chuyen mon"));
+        if (gd) state.settings.giamDoc = gd.hoTen;
+        if (pgd) state.settings.phoGiamDoc = pgd.hoTen;
+        if (kt) state.settings.keToan = kt.hoTen;
+        if (vpgv) state.settings.toTruongVPGV = vpgv.hoTen;
+        if (ttcm) state.settings.toTruongChuyenMon = ttcm.hoTen;
+        state.settings._sharedUpdatedAt = new Date().toISOString();
+        await save();
+        renderCurrentModule();
+        scheduleSupabaseAutoSync(600);
+        toast(`✅ Đã nạp thành công ${parsed.length} vị trí chức vụ từ "${f.name}" & đồng bộ toàn hệ thống!`, "ok");
+      } catch (err) { toast("Lỗi tải lên DS cơ quan: " + (err.message || err), "err"); }
     },
 
     async importStaffExcelFile(e) {

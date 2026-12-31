@@ -226,6 +226,8 @@ window.GDNN_HUB = (function () {
     const v = ensurePersonalVault(yearObj, user);
     const key = "f_" + Date.now();
     v.folders.push({ key, icon: "📂", label: clean, isCustom: true });
+    v._updatedAt = new Date().toISOString();
+    v._updatedBy = getUserVaultKey(user);
     return { ok: true, folder: { key, icon: "📂", label: clean } };
   }
 
@@ -235,6 +237,8 @@ window.GDNN_HUB = (function () {
     if (!f || !f.isCustom) return { ok: false, message: "Chỉ xóa được thư mục do bạn tự tạo!" };
     v.files.forEach(doc => { if (doc.folderKey === folderKey) doc.folderKey = "khac"; });
     v.folders = v.folders.filter(x => x.key !== folderKey);
+    v._updatedAt = new Date().toISOString();
+    v._updatedBy = getUserVaultKey(user);
     return { ok: true };
   }
 

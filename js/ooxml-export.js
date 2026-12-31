@@ -2508,6 +2508,221 @@ ${wbRels}
     return await packMultiSheetXlsx([{ name: "DS_TaiKhoan", xml: sheetXml }]);
   }
 
+
+  // =========================================================================
+  // 11. XUẤT EXCEL DANH SÁCH HỒ SƠ VIÊN CHỨC, NHÂN SỰ (CHUẨN NĐ 30 • TÔ MÀU 4 NHÓM NHẸ)
+  // =========================================================================
+  async function buildStyledStaffDirectoryXlsx(settings, yearLabel, staffList = [], isTemplate = false) {
+    const s = settings || {};
+    const coQuan = String(s.coQuanChuQuan || "SỞ GIÁO DỤC VÀ ĐÀO TẠO GIA LAI").toUpperCase();
+    const donVi = String(s.tenDonVi || "TRUNG TÂM GDNN-GDTX HOÀI ÂN").toUpperCase();
+    const diaDanh = s.diaDanhKy || "Hoài Ân";
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = String(now.getFullYear());
+    const dateLine = `${diaDanh}, ngày ${dd} tháng ${mm} năm ${yyyy}`;
+
+    const deptName = (k) => {
+      if (k === "ban_giam_doc") return "Ban Giám đốc";
+      if (k === "hanh_chinh") return "Hành chính – VP – GVụ – KT";
+      return "Tổ Chuyên môn – Giáo viên";
+    };
+
+    const list = Array.isArray(staffList) ? staffList : [];
+    const bgdCnt = list.filter(x => x.boPhan === "ban_giam_doc").length;
+    const hcCnt = list.filter(x => x.boPhan === "hanh_chinh").length;
+    const gvCnt = list.filter(x => x.boPhan !== "ban_giam_doc" && x.boPhan !== "hanh_chinh").length;
+    const nuCnt = list.filter(x => String(x.gioiTinh || "").toLowerCase().includes("nữ")).length;
+
+    const colSpecs = [
+      // Nhóm 1: Định danh (Xanh dương pastel s:15)
+      { title: "STT",                  w: 5,  hs: 15, cs: 8 },
+      { title: "Tài khoản",            w: 16, hs: 15, cs: 8 },
+      { title: "Họ và tên",            w: 22, hs: 15, cs: 9 },
+      { title: "Giới tính",            w: 9,  hs: 15, cs: 8 },
+      { title: "Ngày sinh",            w: 13, hs: 15, cs: 8 },
+      { title: "Số CCCD",              w: 15, hs: 15, cs: 8 },
+      { title: "Ngày cấp CCCD",        w: 13, hs: 15, cs: 8 },
+      { title: "Nơi cấp CCCD",         w: 22, hs: 15, cs: 9 },
+      // Nhóm 2: Công tác & Liên hệ (Xanh lá pastel s:16)
+      { title: "Bộ phận",              w: 24, hs: 16, cs: 9 },
+      { title: "Chức vụ",              w: 22, hs: 16, cs: 9 },
+      { title: "Cơ sở công tác",       w: 18, hs: 16, cs: 9 },
+      { title: "Trạng thái",           w: 15, hs: 16, cs: 8 },
+      { title: "SĐT / Zalo",           w: 14, hs: 16, cs: 8 },
+      { title: "Email",                w: 22, hs: 16, cs: 9 },
+      { title: "Số sổ BHXH",           w: 14, hs: 16, cs: 8 },
+      { title: "Dân tộc",              w: 10, hs: 16, cs: 8 },
+      { title: "Địa chỉ thường trú",   w: 26, hs: 16, cs: 9 },
+      // Nhóm 3: Trình độ (Tím nhạt s:17)
+      { title: "Trình độ chuyên môn",  w: 16, hs: 17, cs: 8 },
+      { title: "Chuyên ngành",         w: 18, hs: 17, cs: 9 },
+      { title: "Nghiệp vụ sư phạm / Chứng chỉ", w: 20, hs: 17, cs: 9 },
+      // Nhóm 4: Ngạch lương & Đánh giá (Vàng kem nhẹ s:18)
+      { title: "Ngạch / Hạng viên chức", w: 19, hs: 18, cs: 9 },
+      { title: "Bậc lương",            w: 10, hs: 18, cs: 8 },
+      { title: "Hệ số lương",          w: 11, hs: 18, cs: 8 },
+      { title: "Phụ cấp ưu đãi",       w: 12, hs: 18, cs: 8 },
+      { title: "Xếp loại năm gần nhất", w: 20, hs: 18, cs: 9 },
+      { title: "Nhiệm vụ kiêm nhiệm / Ghi chú", w: 22, hs: 18, cs: 9 }
+    ];
+
+    const rows = [
+      { r: 1, h: 19, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 12, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
+      { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 12, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
+      { r: 3, h: 8,  cells: [] },
+      { r: 4, h: 24, cells: [{ c: 0, v: isTemplate ? "MẪU NHẬP DANH SÁCH HỒ SƠ VIÊN CHỨC, NHÂN SỰ TRUNG TÂM" : "DANH SÁCH HỒ SƠ VIÊN CHỨC, NHÂN SỰ TRUNG TÂM", s: 4 }] },
+      { r: 5, h: 19, cells: [{ c: 0, v: `Năm học ${yearLabel || "2026 - 2027"} • Xuất ngày ${dd}/${mm}/${yyyy} (Mẫu chuẩn thể thức NĐ 30 — Hỗ trợ Import ngược lại phần mềm)`, s: 5 }] },
+      { r: 6, h: 8,  cells: [] },
+      { r: 7, h: 32, cells: colSpecs.map((cs, ci) => ({ c: ci, v: cs.title, s: cs.hs })) }
+    ];
+
+    list.forEach((st, idx) => {
+      const lastDg = (st.danhGiaList && st.danhGiaList[0]) || null;
+      const xlTxt = lastDg ? `${lastDg.nam}: ${lastDg.xepLoai}` : (st._xepLoaiGanNhat || "");
+      const vals = [
+        idx + 1,
+        st.username || "",
+        st.hoTen || "",
+        st.gioiTinh || "",
+        st.ngaySinh || "",
+        st.cccd || "",
+        st.ngayCapCCCD || "",
+        st.noiCapCCCD || "",
+        deptName(st.boPhan),
+        st.chucVu || "",
+        st.coSoCongTac || "",
+        st.trangThai || "Đang làm việc",
+        st.dienThoai || "",
+        st.email || "",
+        st.soBHXH || "",
+        st.danToc || "Kinh",
+        st.diaChiThuongTru || "",
+        st.trinhDoChuyenMon || "",
+        st.chuyenNganh || "",
+        st.nghiepVuSuPham || "",
+        st.ngachHang || "",
+        st.bacLuong || "",
+        st.heSoLuong || "",
+        st.phuCapUuDai || "",
+        xlTxt,
+        st.nhiemVuKiemNhiem || ""
+      ];
+      rows.push({
+        r: 8 + idx,
+        h: 22,
+        cells: vals.map((v, ci) => ({ c: ci, v, t: ci === 0 ? "n" : undefined, s: colSpecs[ci].cs }))
+      });
+    });
+
+    const sumRow = 8 + list.length;
+    const sumCells = colSpecs.map((_, ci) => ({
+      c: ci,
+      v: ci === 0 ? `Tổng cộng: ${list.length} viên chức, nhân sự (Ban Giám đốc: ${bgdCnt} • Hành chính – VP – KT: ${hcCnt} • Giáo viên: ${gvCnt} • Nữ: ${nuCnt})` : "",
+      s: 19
+    }));
+    rows.push({ r: sumRow, h: 22, cells: sumCells });
+    rows.push({ r: sumRow + 1, h: 20, cells: [{ c: 0, v: "* Ghi chú: Có thể chỉnh sửa bổ sung trực tiếp trên file này rồi dùng nút Import Excel trong Hồ sơ Viên chức để cập nhật đồng bộ.", s: 6 }] });
+    rows.push({ r: sumRow + 3, h: 19, cells: [{ c: 0, v: "", s: 1 }, { c: 15, v: dateLine, s: 5 }] });
+    rows.push({ r: sumRow + 4, h: 20, cells: [{ c: 0, v: "NGƯỜI LẬP BIỂU", s: 2 }, { c: 15, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }] });
+    rows.push({ r: sumRow + 8, h: 20, cells: [{ c: 0, v: s.toTruongVPGV || s.supportAdminName || "Huỳnh Khánh Nhi", s: 2 }, { c: 15, v: s.giamDoc || "Nguyễn Thanh Trực", s: 2 }] });
+
+    const merges = [
+      "A1:J1", "M1:Z1",
+      "A2:J2", "M2:Z2",
+      "A4:Z4", "A5:Z5",
+      `A${sumRow}:Z${sumRow}`,
+      `A${sumRow + 1}:Z${sumRow + 1}`,
+      `A${sumRow + 3}:H${sumRow + 3}`, `P${sumRow + 3}:Z${sumRow + 3}`,
+      `A${sumRow + 4}:H${sumRow + 4}`, `P${sumRow + 4}:Z${sumRow + 4}`,
+      `A${sumRow + 8}:H${sumRow + 8}`, `P${sumRow + 8}:Z${sumRow + 8}`
+    ];
+
+    const sheetXml = buildSheetXml(rows, colSpecs.map(c => c.w), merges, { landscape: true });
+    return await packMultiSheetXlsx([{ name: "DS_HoSo_VienChuc", xml: sheetXml }]);
+  }
+
+  // =========================================================================
+  // 12. XUẤT MẪU EXCEL DANH SÁCH CƠ QUAN / CHỨC VỤ MỞ RỘNG (CÀI ĐẶT -> ĐƠN VỊ)
+  // =========================================================================
+  async function buildStyledUnitPositionsXlsx(settings, unitPositions = []) {
+    const s = settings || {};
+    const coQuan = String(s.coQuanChuQuan || "SỞ GIÁO DỤC VÀ ĐÀO TẠO GIA LAI").toUpperCase();
+    const donVi = String(s.tenDonVi || "TRUNG TÂM GDNN-GDTX HOÀI ÂN").toUpperCase();
+    const diaDanh = s.diaDanhKy || "Hoài Ân";
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = String(now.getFullYear());
+    const dateLine = `${diaDanh}, ngày ${dd} tháng ${mm} năm ${yyyy}`;
+
+    const gText = (g) => g === "ban_giam_doc" ? "Ban Giám đốc" : (g === "hanh_chinh" ? "Hành chính" : "Giáo viên");
+    const list = Array.isArray(unitPositions) ? unitPositions : [];
+
+    const rows = [
+      { r: 1, h: 19, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 3, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
+      { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 3, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
+      { r: 3, h: 8,  cells: [] },
+      { r: 4, h: 24, cells: [{ c: 0, v: "DANH SÁCH CƠ CẤU TỔ CHỨC VÀ CHỨC VỤ CƠ QUAN", s: 4 }] },
+      { r: 5, h: 19, cells: [{ c: 0, v: `Mẫu chuẩn nhập liệu Cài đặt đơn vị • Xuất ngày ${dd}/${mm}/${yyyy}`, s: 5 }] },
+      { r: 6, h: 8,  cells: [] },
+      { r: 7, h: 28, cells: [
+        { c: 0, v: "STT", s: 15 },
+        { c: 1, v: "Khối / Bộ phận", s: 15 },
+        { c: 2, v: "Chức vụ", s: 15 },
+        { c: 3, v: "Họ và tên", s: 15 },
+        { c: 4, v: "Ghi chú / Nhiệm vụ", s: 15 }
+      ] }
+    ];
+
+    list.forEach((p, idx) => {
+      rows.push({
+        r: 8 + idx,
+        h: 22,
+        cells: [
+          { c: 0, v: idx + 1, t: "n", s: 8 },
+          { c: 1, v: gText(p.group), s: 9 },
+          { c: 2, v: p.chucVu || "", s: 9 },
+          { c: 3, v: p.hoTen || "", s: 9 },
+          { c: 4, v: p.ghiChu || "", s: 9 }
+        ]
+      });
+    });
+
+    const sumRow = 8 + list.length;
+    rows.push({
+      r: sumRow,
+      h: 22,
+      cells: [
+        { c: 0, v: `Tổng cộng: ${list.length} vị trí chức vụ`, s: 19 },
+        { c: 1, v: "", s: 19 }, { c: 2, v: "", s: 19 }, { c: 3, v: "", s: 19 }, { c: 4, v: "", s: 19 }
+      ]
+    });
+    rows.push({
+      r: sumRow + 1,
+      h: 20,
+      cells: [{ c: 0, v: "* Hướng dẫn: Cột 'Khối / Bộ phận' nhập: Ban Giám đốc, Hành chính, hoặc Giáo viên. Sửa/thêm dòng rồi bấm 'Tải lên DS cơ quan' để cập nhật.", s: 6 }]
+    });
+    rows.push({ r: sumRow + 3, h: 19, cells: [{ c: 0, v: "", s: 1 }, { c: 3, v: dateLine, s: 5 }] });
+    rows.push({ r: sumRow + 4, h: 20, cells: [{ c: 0, v: "NGƯỜI LẬP BIỂU", s: 2 }, { c: 3, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }] });
+    rows.push({ r: sumRow + 8, h: 20, cells: [{ c: 0, v: s.supportAdminName || "Huỳnh Khánh Nhi", s: 2 }, { c: 3, v: s.giamDoc || "Nguyễn Thanh Trực", s: 2 }] });
+
+    const merges = [
+      "A1:C1", "D1:E1",
+      "A2:C2", "D2:E2",
+      "A4:E4", "A5:E5",
+      `A${sumRow}:E${sumRow}`,
+      `A${sumRow + 1}:E${sumRow + 1}`,
+      `A${sumRow + 3}:B${sumRow + 3}`, `D${sumRow + 3}:E${sumRow + 3}`,
+      `A${sumRow + 4}:B${sumRow + 4}`, `D${sumRow + 4}:E${sumRow + 4}`,
+      `A${sumRow + 8}:B${sumRow + 8}`, `D${sumRow + 8}:E${sumRow + 8}`
+    ];
+
+    const sheetXml = buildSheetXml(rows, [6, 20, 26, 26, 30], merges, { landscape: false });
+    return await packMultiSheetXlsx([{ name: "DS_CoQuan_ChucVu", xml: sheetXml }]);
+  }
+
   return {
     buildNativeExamDocx,
     buildNativeCertsDocx,
@@ -2521,6 +2736,8 @@ ${wbRels}
     buildStyledVppXlsx,
     buildStyledAdmittedListXlsx,
     buildStyledStudyTimeTrackingXlsx,
-    buildStyledUserAccountsXlsx
+    buildStyledUserAccountsXlsx,
+    buildStyledStaffDirectoryXlsx,
+    buildStyledUnitPositionsXlsx
   };
 })();

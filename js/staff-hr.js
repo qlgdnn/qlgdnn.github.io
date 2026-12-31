@@ -315,9 +315,9 @@ window.GDNN_STAFF = (function () {
     if (!Array.isArray(matrix) || matrix.length < 2) {
       return { ok: false, added: 0, updated: 0, message: "Tệp Excel không có dữ liệu nhân sự hợp lệ." };
     }
-    // Tìm hàng tiêu đề (chứa "họ và tên" hoặc "họ tên")
+    // Tìm hàng tiêu đề (quét tới 15 dòng đầu để đọc chuẩn cả file mẫu chuẩn thể thức NĐ 30)
     let hdrIdx = 0;
-    for (let r = 0; r < Math.min(8, matrix.length); r++) {
+    for (let r = 0; r < Math.min(15, matrix.length); r++) {
       const joined = (matrix[r] || []).map(c => normText(c)).join(" | ");
       if (joined.includes("họ và tên") || joined.includes("họ tên") || joined.includes("ho ten")) {
         hdrIdx = r; break;
@@ -368,7 +368,9 @@ window.GDNN_STAFF = (function () {
       const row = matrix[r];
       if (!row) continue;
       const hoTen = cellStr(row, cName);
-      if (!hoTen || normText(hoTen).startsWith("tổng") || normText(hoTen).startsWith("danh sách")) continue;
+      const firstCell = normText(row[0]);
+      const hNorm = normText(hoTen);
+      if (!hoTen || hNorm.startsWith("tổng") || hNorm.startsWith("danh sách") || firstCell.startsWith("tổng") || firstCell.startsWith("* ghi chú") || firstCell.startsWith("người lập") || hNorm === "giám đốc" || hNorm === "người lập biểu") continue;
       const username = cellStr(row, cUser);
       const cccd = cellStr(row, cCccd);
       const chucVu = cellStr(row, cChucVu) || "Giáo viên giảng dạy";
