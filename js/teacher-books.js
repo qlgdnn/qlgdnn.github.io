@@ -1,6 +1,14 @@
 // Mô-đun Sổ sách Giáo viên GDNN chuẩn 100% nguyên bản (KHÔNG cắt xén nội dung & đủ trang chuẩn Word Print Layout) — v2.3.0
 window.GDNN_BOOKS = (function () {
   const esc = (s) => window.GDNN_CERT.escapeHtml(s);
+  const fmtVN = (v) => (window.GDNN_DOCS && window.GDNN_DOCS.fmtDateVN) ? window.GDNN_DOCS.fmtDateVN(v) : (window.GDNN_CERT && window.GDNN_CERT.formatDateVN ? window.GDNN_CERT.formatDateVN(v) : String(v || ""));
+  const mkDateLine = (settings, lop, key, fallbackVal = "") => {
+    const dm = (lop && lop.docMeta && lop.docMeta[key]) || {};
+    const v = dm.ngayKy || fallbackVal || "";
+    const yr = ((lop && lop.ngayKhaiGiang) || "2026").slice(0, 4) || "2026";
+    if (window.GDNN_DOCS && window.GDNN_DOCS.buildDateLine) return window.GDNN_DOCS.buildDateLine(settings, v, "......", yr);
+    return `${esc((settings && settings.diaDanhKy) || "Hoài Ân")}, ngày ...... tháng ...... năm ${yr}`;
+  };
   const PB = `<div class="page-break"></div>`;
   const SIG_GAP_4 = `<p style="margin:0;line-height:1.15;">&nbsp;</p><p style="margin:0;line-height:1.15;">&nbsp;</p><p style="margin:0;line-height:1.15;">&nbsp;</p><p style="margin:0;line-height:1.15;">&nbsp;</p>`;
 
@@ -78,7 +86,7 @@ window.GDNN_BOOKS = (function () {
       ${window.GDNN_DOCS.headerND30(settings)}
       <h2 style="font-size:13.5pt;font-weight:bold;">BẢNG THEO DÕI THỜI GIAN GIẢNG DẠY TOÀN KHÓA</h2>
       <div style="text-align:center;font-weight:bold;">Nghề: ${esc(lop.tenNgheVN)}; Mã lớp: ${esc(lop.maLop)}</div>
-      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)}; Địa điểm: ${esc(lop.diaDiem)}</div>
+      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ${esc(fmtVN(lop.ngayKhaiGiang))} đến ${esc(fmtVN(lop.ngayBeGiang))}; Địa điểm: ${esc(lop.diaDiem)}</div>
       <table style="font-size:11pt;margin-bottom:14pt;">
         <thead><tr>
           <th>STT</th><th>Họ và tên giáo viên</th><th>Môn học / Mô đun</th>
@@ -108,7 +116,7 @@ window.GDNN_BOOKS = (function () {
       <h2 style="font-size:13.5pt;font-weight:bold;">BẢNG THEO DÕI THỜI GIAN GIẢNG DẠY TOÀN KHÓA</h2>
       <div style="text-align:center;font-style:italic;">(Theo số tiết lý thuyết, thực hành, ôn tập và kiểm tra)</div>
       <div style="text-align:center;font-weight:bold;">Nghề: ${esc(lop.tenNgheVN)}; Mã lớp: ${esc(lop.maLop)} - Năm 2026</div>
-      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)}; Địa điểm: ${esc(lop.diaDiem)}</div>
+      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ${esc(fmtVN(lop.ngayKhaiGiang))} đến ${esc(fmtVN(lop.ngayBeGiang))}; Địa điểm: ${esc(lop.diaDiem)}</div>
       <table style="font-size:11pt;">
         <thead><tr>
           <th>STT</th><th>Họ và tên giáo viên</th><th>Môn học / Mô đun</th>
@@ -216,7 +224,7 @@ window.GDNN_BOOKS = (function () {
       ${window.GDNN_DOCS.headerND30(settings)}
       <h2 style="font-size:13.5pt;font-weight:bold;">BẢNG TỔNG HỢP THEO DÕI THỜI GIAN HỌC TẬP TOÀN KHÓA</h2>
       <div style="text-align:center;font-weight:bold;">Nghề: ${esc(lop.tenNgheVN)} — Mã lớp: ${esc(lop.maLop)} — Năm 2026</div>
-      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)}; Địa điểm: ${esc(lop.diaDiem)}</div>
+      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ${esc(fmtVN(lop.ngayKhaiGiang))} đến ${esc(fmtVN(lop.ngayBeGiang))}; Địa điểm: ${esc(lop.diaDiem)}</div>
       <table style="font-size:10.5pt;">
         <thead>
           <tr><th rowspan="2">STT</th><th rowspan="2" colspan="2">Họ và tên</th><th colspan="2">Ngày sinh</th><th rowspan="2">Ngày KH</th><th rowspan="2">Ngày thực học</th><th rowspan="2">Nghỉ P</th><th rowspan="2">Nghỉ K</th><th rowspan="2">Tỷ lệ %</th><th rowspan="2">Ghi chú</th></tr>
@@ -392,12 +400,14 @@ window.GDNN_BOOKS = (function () {
       ? `<tr style="font-weight:bold;"><td style="text-align:center;">${esc(r.tt)}</td><td>${esc(r.ten)}</td><td style="text-align:center;">${r.tong}</td><td style="text-align:center;">${r.lt}</td><td style="text-align:center;">${r.th1}</td><td style="text-align:center;">${r.th2}</td><td style="text-align:center;">${String(r.kt).padStart(2,"0")}</td><td></td></tr>`
       : `<tr><td style="text-align:center;">${esc(r.tt)}</td><td>${esc(r.ten)}</td><td style="text-align:center;">${String(r.tong).padStart(2,"0")}</td><td style="text-align:center;">${r.lt ? String(r.lt).padStart(2,"0") : ""}</td><td style="text-align:center;">${r.th1 ? String(r.th1).padStart(2,"0") : ""}</td><td style="text-align:center;">${r.th2 ? String(r.th2).padStart(2,"0") : ""}</td><td style="text-align:center;">${r.kt ? String(r.kt).padStart(2,"0") : ""}</td><td></td></tr>`
     ).join("");
+    const dLineKh = mkDateLine(settings, lop, "kh_daotao", lop.ngayKeHoach);
+    const soKh = (lop.docMeta && lop.docMeta.kh_daotao && lop.docMeta.kh_daotao.soVB) || lop.soKeHoach || "....../KH-TTGDNN-GDTX";
     const signBlock = `<table class="no-border" style="margin-top:12pt;text-align:center;">
-      <tr><td style="width:52%;"></td><td style="width:48%;"><i>${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ..... tháng ..... năm 2026</i><br/><b>KT. GIÁM ĐỐC<br/>PHÓ GIÁM ĐỐC</b>${SIG_GAP_4}<b>${esc(settings.phoGiamDoc)}</b></td></tr>
+      <tr><td style="width:52%;"></td><td style="width:48%;"><i>${dLineKh}</i><br/><b>KT. GIÁM ĐỐC<br/>PHÓ GIÁM ĐỐC</b>${SIG_GAP_4}<b>${esc(settings.phoGiamDoc)}</b></td></tr>
     </table>`;
 
     return `
-      ${window.GDNN_DOCS.headerND30(settings, "....../KH-TTGDNN-GDTX")}
+      ${window.GDNN_DOCS.headerND30(settings, soKh, dLineKh)}
       <h2 style="font-size:14pt;font-weight:bold;">KẾ HOẠCH ĐÀO TẠO</h2>
       <div style="text-align:center;font-weight:bold;margin-bottom:8pt;">LỚP SƠ CẤP NGHỀ ${esc(String(lop.tenNgheVN || "SƠ CẤP NGHỀ").toUpperCase())}, MÃ LỚP: ${esc(lop.maLop)} – KHÓA: ${esc(lop.khoaHoc)}</div>
       <p><b>1. Nghề đào tạo:</b> ${esc(lop.tenNgheVN)} &nbsp;&nbsp; <b>Mã lớp:</b> ${esc(lop.maLop)} – <b>Khóa:</b> ${esc(lop.khoaHoc)}</p>
@@ -407,7 +417,7 @@ window.GDNN_BOOKS = (function () {
       <p style="margin-left:10pt;">- <i>Kiến thức:</i> Trang bị kiến thức chuyên môn cơ bản, an toàn lao động, bảo vệ môi trường, máy tính và mạng máy tính, xử lý văn bản, bảng tính, trình chiếu, sử dụng Internet và lập trang điện tử đơn giản.<br/>
       - <i>Kỹ năng nghề:</i> Thực hiện đúng thao tác an toàn, vận hành máy tính, soạn thảo văn bản, sử dụng bảng tính, trình chiếu, lập trang điện tử (Fanpage, Google Sites) giới thiệu sản phẩm địa phương.<br/>
       - <i>Năng lực tự chủ và trách nhiệm:</i> Rèn luyện kỹ năng thuyết trình, xử lý thông tin, làm việc độc lập với thái độ lao động chuyên nghiệp, chấp hành nghiêm Luật An ninh mạng.</p>
-      <p><b>5. Thời gian của khóa học:</b> 0${lop.soThang} tháng (từ ngày ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)}).</p>
+      <p><b>5. Thời gian của khóa học:</b> 0${lop.soThang} tháng (từ ngày ${esc(fmtVN(lop.ngayKhaiGiang))} đến ${esc(fmtVN(lop.ngayBeGiang))}).</p>
       <p><b>6. Thời gian thực học:</b> Tổng số <b>565 giờ</b>; trong đó, thời gian thực học 555 giờ; thời gian ôn, kiểm tra hết mô-đun: 10 giờ (áp dụng cho lớp 2 ca thực hành).</p>
       <p><b>7. Thời gian Khai giảng, bế giảng:</b> 02 ngày.</p>
       <p><b>8. Quyết định phê duyệt chương trình đào tạo:</b> Quyết định số 26/QĐ-TTGDNN-GDTX ngày 17/03/2026 của Giám đốc Trung tâm GDNN – GDTX Hoài Ân.</p>
@@ -463,7 +473,7 @@ window.GDNN_BOOKS = (function () {
       ${window.GDNN_DOCS.headerND30(settings)}
       <h2 style="font-size:14pt;font-weight:bold;">DANH SÁCH GIÁO VIÊN GIẢNG DẠY</h2>
       <div style="text-align:center;font-weight:bold;">LỚP SƠ CẤP NGHỀ ${esc(String(lop.tenNgheVN || "SƠ CẤP NGHỀ").toUpperCase())} — MÃ LỚP: ${esc(lop.maLop)} – KHÓA: ${esc(lop.khoaHoc)}</div>
-      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ngày ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)}; Địa điểm: ${esc(lop.diaDiem)}</div>
+      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian đào tạo: Từ ngày ${esc(fmtVN(lop.ngayKhaiGiang))} đến ${esc(fmtVN(lop.ngayBeGiang))}; Địa điểm: ${esc(lop.diaDiem)}</div>
       <table style="font-size:11pt;">
         <thead><tr><th>TT</th><th>Họ tên giáo viên, người dạy nghề</th><th>Năm sinh</th><th>Trình độ CM</th><th>Giảng dạy các mô đun / môn học</th><th>Số giờ giảng dạy</th></tr></thead>
         <tbody>
@@ -513,12 +523,13 @@ window.GDNN_BOOKS = (function () {
     ];
     const wRows = weeks.map(wk => `<tr>${wk.d.map(c => { const [nd, sg] = c ? c.split("|") : ["", ""]; return `<td style="text-align:center;">${esc(nd)}</td><td style="text-align:center;">${esc(sg)}</td>`; }).join("")}<td style="text-align:center;font-weight:bold;">${esc(wk.w)}</td></tr>`).join("");
 
+    const dLineTkb = mkDateLine(settings, lop, "tkb_lop", lop.ngayTKB);
     return `
-      ${window.GDNN_DOCS.headerND30(settings)}
+      ${window.GDNN_DOCS.headerND30(settings, "", dLineTkb)}
       <h2 style="font-size:14pt;font-weight:bold;">THỜI KHÓA BIỂU</h2>
       <div style="text-align:center;font-weight:bold;">LỚP ${esc(String(lop.trinhDo || (lop.heDaoTao === "thuong_xuyen" ? "Đào tạo thường xuyên" : "Sơ cấp")).toUpperCase())} NGHỀ ${esc(String(lop.tenNgheVN || "SƠ CẤP NGHỀ").toUpperCase())}</div>
       <div style="text-align:center;font-weight:bold;">MÃ LỚP: ${esc(lop.maLop)} – KHÓA: ${esc(lop.khoaHoc)}</div>
-      <div style="text-align:center;font-style:italic;">Thời gian: Áp dụng từ ngày: ${esc(lop.ngayKhaiGiang)} đến ngày ${esc(lop.ngayBeGiang)}</div>
+      <div style="text-align:center;font-style:italic;">Thời gian: Áp dụng từ ngày: ${esc(fmtVN(lop.ngayKhaiGiang))} đến ngày ${esc(fmtVN(lop.ngayBeGiang))}</div>
       <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Địa điểm: ${esc(lop.diaDiem)}</div>
       <table style="font-size:10pt;">
         <thead>
@@ -533,10 +544,10 @@ window.GDNN_BOOKS = (function () {
       </table>
 
       ${PB}
-      ${window.GDNN_DOCS.headerND30(settings)}
+      ${window.GDNN_DOCS.headerND30(settings, "", dLineTkb)}
       <h2 style="font-size:14pt;font-weight:bold;">THỜI KHÓA BIỂU (LƯU SỔ LÊN LỚP)</h2>
       <div style="text-align:center;font-weight:bold;">LỚP ${esc(String(lop.trinhDo || (lop.heDaoTao === "thuong_xuyen" ? "Đào tạo thường xuyên" : "Sơ cấp")).toUpperCase())} NGHỀ ${esc(String(lop.tenNgheVN || "SƠ CẤP NGHỀ").toUpperCase())} — MÃ LỚP: ${esc(lop.maLop)}</div>
-      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian: Từ ngày ${esc(lop.ngayKhaiGiang)} đến ngày ${esc(lop.ngayBeGiang)} — Địa điểm: ${esc(lop.diaDiem)}</div>
+      <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Thời gian: Từ ngày ${esc(fmtVN(lop.ngayKhaiGiang))} đến ngày ${esc(fmtVN(lop.ngayBeGiang))} — Địa điểm: ${esc(lop.diaDiem)}</div>
       <table style="font-size:10.5pt;text-align:center;">
         <thead><tr><th>Buổi</th><th>Thời gian</th><th>Thứ 2</th><th>Thứ 3</th><th>Thứ 4</th><th>Thứ 5</th><th>Thứ 6</th><th>Thứ 7</th><th>Chủ nhật</th></tr></thead>
         <tbody>
@@ -929,7 +940,7 @@ window.GDNN_BOOKS = (function () {
         <p>Địa chỉ liên lạc: ${esc(s.diaChi)} &nbsp;&nbsp; Điện thoại: ${esc(s.dienThoai)}</p>
         <p>Nơi làm việc sau khi kết thúc khóa học: ${esc(s.viecLamSauKhoa || "Tự tạo việc làm")}</p>
         <p style="font-weight:bold;margin:8pt 0 4pt 0;">II. Kết quả học tập toàn khóa</p>
-        <p>Lớp: <b>${esc(lop.maLop)}</b> &nbsp; Khóa: <b>${esc(lop.khoaHoc)}</b> &nbsp; Thời gian: 0${lop.soThang} tháng (Từ ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)})</p>
+        <p>Lớp: <b>${esc(lop.maLop)}</b> &nbsp; Khóa: <b>${esc(lop.khoaHoc)}</b> &nbsp; Thời gian: 0${lop.soThang} tháng (Từ ${esc(fmtVN(lop.ngayKhaiGiang))} đến ${esc(fmtVN(lop.ngayBeGiang))})</p>
         <table style="font-size:10.5pt;margin-top:4pt;">
           <thead><tr><th style="width:7%;">TT</th><th>Tên mô-đun</th><th style="width:13%;">Điểm MĐ</th><th style="width:38%;">Kết quả học tập cuối khóa</th></tr></thead>
           <tbody>

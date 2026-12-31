@@ -4101,3 +4101,108 @@ body { font-size: 14.8px; line-height: 1.48; }
   font-size: 11.5px;
   color: #475569;
 }
+
+
+/* =========================================================================
+   THANH THỐNG KÊ KPI SIÊU GỌN & BẢNG KHỞI TẠO HỒ SƠ TRUNG TÂM (v1.0.2-r3)
+   ========================================================================= */
+.ctr-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 980px) {
+  .ctr-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ctr-kpi-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #d7e2ef;
+  background: #ffffff;
+  border-left-width: 4px;
+  min-height: 46px;
+}
+.ctr-kpi-chip.is-clickable { cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.ctr-kpi-chip.is-clickable:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+.ctr-kpi-chip.blue    { border-left-color: #1b5fb5; background: #f4f8ff; }
+.ctr-kpi-chip.indigo  { border-left-color: #4f46e5; background: #f5f5ff; }
+.ctr-kpi-chip.amber   { border-left-color: #d97706; background: #fffbf2; }
+.ctr-kpi-chip.emerald { border-left-color: #059669; background: #f0fdf7; }
+.ctr-kpi-num {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0e2652;
+  min-width: 26px;
+  text-align: center;
+}
+.ctr-kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0e2652;
+  line-height: 1.2;
+}
+.ctr-kpi-sub {
+  font-size: 10.5px;
+  color: #52667d;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+.ctr-init-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1050px) {
+  .ctr-init-grid { grid-template-columns: 1fr; }
+}
+.ctr-init-box {
+  border: 1.5px solid #cbdcf0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #ffffff;
+}
+.ctr-init-box.is-open  { border-top: 3px solid #1b5fb5; background: #fafcff; }
+.ctr-init-box.is-close { border-top: 3px solid #0f766e; background: #f9fdfb; }
+.ctr-init-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  margin-bottom: 9px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 12.8px;
+  color: #0e2652;
+}
+.ctr-cert-range-box {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+.ctr-forward-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ctr-forward-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d5e2f0;
+  background: #f8fafd;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0e2652;
+  cursor: pointer;
+}
+.ctr-forward-item:hover { background: #eff6ff; border-color: #93c5fd; }

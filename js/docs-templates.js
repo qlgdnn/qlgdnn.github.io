@@ -142,6 +142,45 @@ window.GDNN_DOCS = (function () {
     return String(name || "TRUNG TÂM GDNN-GDTX HOÀI ÂN").replace(/\s*-\s*/g, "-").replace(/\s+/g, " ").trim();
   }
 
+  function fmtDateVN(val) {
+    const raw = String(val || "").trim();
+    if (!raw) return "....../....../2026";
+    if (window.GDNN_CERT && typeof window.GDNN_CERT.formatDateVN === "function") {
+      const f = window.GDNN_CERT.formatDateVN(raw);
+      if (f) return f;
+    }
+    const mIso = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (mIso) return `${mIso[3].padStart(2, "0")}/${mIso[2].padStart(2, "0")}/${mIso[1]}`;
+    return raw;
+  }
+
+  function parseDatePartsVN(val) {
+    const raw = String(val || "").trim();
+    if (!raw) return null;
+    if (window.GDNN_CERT && typeof window.GDNN_CERT.parseDateFlexible === "function") {
+      const p = window.GDNN_CERT.parseDateFlexible(raw);
+      if (p && p.d && p.m && p.y) return { d: String(p.d).padStart(2, "0"), m: String(p.m).padStart(2, "0"), y: String(p.y) };
+    }
+    const mIso = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (mIso) return { d: mIso[3].padStart(2, "0"), m: mIso[2].padStart(2, "0"), y: mIso[1] };
+    const mVn = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    if (mVn) return { d: mVn[1].padStart(2, "0"), m: mVn[2].padStart(2, "0"), y: mVn[3] };
+    return null;
+  }
+
+  function buildDateLine(settings, dateVal, fallbackMonth = "......", fallbackYear = "2026") {
+    const place = esc((settings && settings.diaDanhKy) || "Hoài Ân");
+    const p = parseDatePartsVN(dateVal);
+    if (p) return `${place}, ngày ${p.d} tháng ${p.m} năm ${p.y}`;
+    return `${place}, ngày ...... tháng ${esc(String(fallbackMonth || "......"))} năm ${esc(String(fallbackYear || "2026"))}`;
+  }
+
+  function getDocDateVal(lop, key, fallbackVal = "") {
+    if (!lop) return fallbackVal || "";
+    const dm = (lop.docMeta && lop.docMeta[key]) || {};
+    return dm.ngayKy || fallbackVal || "";
+  }
+
   function headerND30(settings, docNo = "", dateLine = "") {
     const dLine = dateLine || `${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ...... tháng ...... năm 2026`;
     const unitClean = compactUnitName(settings.tenDonVi);
@@ -947,7 +986,10 @@ window.GDNN_DOCS = (function () {
   function renderQDMoLop(settings, lop, students) {
     const nu = students.filter(s => s.gioiTinh === "Nữ").length;
     const sigDir = settings.signatures?.director?.imageData || "";
-    return `${headerND30(settings, lop.soQDMoLop)}
+    const yr = (lop.ngayKhaiGiang || "2026").slice(0, 4) || "2026";
+    const dLine = buildDateLine(settings, getDocDateVal(lop, "qd_molop", lop.ngayQDMoLop), "......", yr);
+    const soQD = (lop.docMeta && lop.docMeta.qd_molop && lop.docMeta.qd_molop.soVB) || lop.soQDMoLop || "....../QĐ-TTGDNN-GDTX";
+    return `${headerND30(settings, soQD, dLine)}
       <h2 style="font-size:14pt;font-weight:bold;margin-top:6pt;">QUYẾT ĐỊNH</h2>
       <div style="text-align:center;font-weight:bold;margin-bottom:2pt;">
         Về việc mở lớp và thành lập Ban quản lý lớp sơ cấp nghề “${esc(lop.tenNgheVN)}”;<br/>
@@ -967,7 +1009,7 @@ window.GDNN_DOCS = (function () {
         Tên nghề: <b>${esc(lop.tenNgheVN)}</b><br/>
         Mã lớp/Khóa: <b>${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc || "01/2026")}</b><br/>
         Số lượng: <b>${students.length} học viên (nữ: ${nu})</b><br/>
-        Thời gian đào tạo: <b>0${lop.soThang || (lop.heDaoTao === "thuong_xuyen" ? 1 : 3)} tháng (từ ngày ${esc(lop.ngayKhaiGiang)} đến ${esc(lop.ngayBeGiang)})</b><br/>
+        Thời gian đào tạo: <b>0${lop.soThang || (lop.heDaoTao === "thuong_xuyen" ? 1 : 3)} tháng (từ ngày ${esc(fmtDateVN(lop.ngayKhaiGiang))} đến ${esc(fmtDateVN(lop.ngayBeGiang))})</b><br/>
         Địa điểm đào tạo: <b>${esc(lop.diaDiem)}</b><br/>
         Hình thức đào tạo: <b>Tập trung</b>
       </p>
@@ -1027,9 +1069,12 @@ window.GDNN_DOCS = (function () {
       </tr>`;
     }).join("");
 
+    const yr172 = (lop.ngayBeGiang || "2026").slice(0, 4) || "2026";
+    const dLine172 = buildDateLine(settings, getDocDateVal(lop, "qd_cntn", lop.ngayQDCongNhanTN), "......", yr172);
+    const so172 = (lop.docMeta && lop.docMeta.qd_cntn && lop.docMeta.qd_cntn.soVB) || lop.soQDCongNhanTN || "172/QĐ-TTGDNN-GDTX";
     return `
       <!-- TRANG 1: QUYẾT ĐỊNH CÔNG NHẬN TỐT NGHIỆP (MẪU 172) -->
-      ${headerND30(settings, lop.soQDCongNhanTN)}
+      ${headerND30(settings, so172, dLine172)}
       <h2 style="font-size:14pt;font-weight:bold;margin-top:6pt;">QUYẾT ĐỊNH</h2>
       <div style="text-align:center;font-weight:bold;margin-bottom:2pt;">
         Về việc công nhận tốt nghiệp và cấp chứng chỉ sơ cấp<br/>
@@ -1113,7 +1158,8 @@ window.GDNN_DOCS = (function () {
       </tr>`;
     }).join("");
 
-    return `${headerND30(settings, "", `${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ...... tháng ${endMonth} năm ${yr}`)}
+    const dLineTa = buildDateLine(settings, getDocDateVal(lop, "tien_an", lop.ngayKyTienAn), endMonth, yr);
+    return `${headerND30(settings, "", dLineTa)}
       <h2 style="font-size:13pt;font-weight:bold;margin:4pt 0 2pt 0;">DANH SÁCH HỌC VIÊN LAO ĐỘNG NÔNG THÔN HỌC NGHỀ ĐƯỢC HỖ TRỢ TIỀN ĂN, ĐI LẠI</h2>
       <div style="text-align:center;font-weight:bold;font-size:11.5pt;">Nghề: ${esc(lop.tenNgheVN)}; Mã lớp: ${esc(lop.maLop)} - Năm ${yr}; Trình độ đào tạo: ${esc(lop.trinhDo)}</div>
       <div style="text-align:center;font-style:italic;font-size:11.5pt;margin-bottom:8pt;">Thời gian đào tạo: Từ ngày ${esc(tuNgay)} đến ngày ${esc(denNgay)}, Tại ${esc(lop.diaDiem)}</div>
@@ -1146,7 +1192,7 @@ window.GDNN_DOCS = (function () {
       <table class="no-border" style="margin-top:12pt;text-align:center;">
         <tr>
           <td style="width:50%;"><b>NGƯỜI LẬP</b>${SIG_GAP_4}<b>${esc(settings.keToan || "Lê Thị Phước")}</b></td>
-          <td style="width:50%;"><i>${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ...... tháng ${endMonth} năm ${yr}</i><br/><b>${esc(settings.chucVuGiamDoc || "GIÁM ĐỐC")}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc || "Nguyễn Thanh Trực")}</b></td>
+          <td style="width:50%;"><i>${dLineTa}</i><br/><b>${esc(settings.chucVuGiamDoc || "GIÁM ĐỐC")}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc || "Nguyễn Thanh Trực")}</b></td>
         </tr>
       </table>`;
   }
@@ -1461,13 +1507,20 @@ window.GDNN_DOCS = (function () {
   function renderBienBanXetTuyen(settings, lop, students) {
     const nu = students.filter(s => s.gioiTinh === "Nữ").length;
     const enough6 = students.filter(s => window.GDNN_WORKFLOW.countChecklistDone(s) === 6).length;
-    return `${headerND30(settings)}
+    const yr = (lop.ngayKhaiGiang || "2026").slice(0, 4) || "2026";
+    const bbMeta = (lop.docMeta && lop.docMeta.bb_xettuyen) || {};
+    const bbDateVal = bbMeta.ngayKy || lop.ngayBienBanXetTuyen || "";
+    const bbParts = parseDatePartsVN(bbDateVal);
+    const bbDateText = bbParts ? `ngày ${bbParts.d} tháng ${bbParts.m} năm ${bbParts.y}` : `ngày ..... tháng ..... năm ${yr}`;
+    const bbGio = esc(bbMeta.gioHop || lop.gioBienBanXetTuyen || "09h30");
+    const dLine = buildDateLine(settings, bbDateVal, "......", yr);
+    return `${headerND30(settings, "", dLine)}
       <h2 style="font-size:14pt;font-weight:bold;margin-top:6pt;">BIÊN BẢN XÉT TUYỂN</h2>
       <div style="text-align:center;font-weight:bold;">Lớp sơ cấp nghề: ${esc(lop.tenNgheVN)}</div>
       <div style="text-align:center;font-weight:bold;">Mã lớp/Khóa: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)}</div>
       <div style="text-align:center;font-style:italic;margin-bottom:8pt;">Địa điểm đào tạo: ${esc(lop.diaDiem)}</div>
       <p style="font-weight:bold;">I. THỜI GIAN, ĐỊA ĐIỂM, THÀNH PHẦN</p>
-      <p>1. Thời gian: Lúc 09h30 ngày ..... tháng ..... năm 2026</p>
+      <p>1. Thời gian: Lúc ${bbGio}, ${bbDateText}</p>
       <p>2. Địa điểm: ${esc(settings.tenDonVi)}</p>
       <p>3. Thành phần Hội đồng tuyển sinh:</p>
       <p style="margin-left:14pt;">- Ông: ${esc(settings.giamDoc)} — Giám đốc — Chủ tịch HĐ (Chủ trì)<br/>
@@ -1488,7 +1541,10 @@ window.GDNN_DOCS = (function () {
   }
 
   function renderQDHoiDongXetTN(settings, lop) {
-    return `${headerND30(settings, lop.soQDHoiDongTN || "171/QĐ-GDNN-GDTX")}
+    const yr = (lop.ngayBeGiang || "2026").slice(0, 4) || "2026";
+    const dLine = buildDateLine(settings, getDocDateVal(lop, "qd_hdtn", lop.ngayQDHoiDongTN), "......", yr);
+    const soQD = (lop.docMeta && lop.docMeta.qd_hdtn && lop.docMeta.qd_hdtn.soVB) || lop.soQDHoiDongTN || "171/QĐ-GDNN-GDTX";
+    return `${headerND30(settings, soQD, dLine)}
       <h2 style="font-size:14pt;font-weight:bold;margin-top:6pt;">QUYẾT ĐỊNH</h2>
       <div style="text-align:center;font-weight:bold;">Về việc thành lập Hội đồng xét công nhận tốt nghiệp<br/>nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)}</div>
       <div style="width:180px;border-bottom:1pt solid #000;margin:4pt auto 10pt auto;"></div>
@@ -1529,12 +1585,20 @@ window.GDNN_DOCS = (function () {
     const p2 = (n) => n > 0 ? String(n).padStart(2, "0") : "0";
     const unitClean = compactUnitName(settings.tenDonVi);
 
-    return `${headerND30(settings)}
+    const yr = (lop.ngayBeGiang || "2026").slice(0, 4) || "2026";
+    const bbMeta = (lop.docMeta && lop.docMeta.bb_xettn) || {};
+    const bbDateVal = bbMeta.ngayKy || lop.ngayBienBanXetTN || "";
+    const bbParts = parseDatePartsVN(bbDateVal);
+    const bbDateText = bbParts ? `ngày ${bbParts.d} tháng ${bbParts.m} năm ${bbParts.y}` : `ngày ..... tháng ..... năm ${yr}`;
+    const bbGioStart = esc(bbMeta.gioHop || lop.gioBienBanXetTN || "09h00");
+    const bbGioEnd = esc(bbMeta.gioKetThuc || lop.gioKetThucBienBanXetTN || "09h45");
+    const dLine = buildDateLine(settings, bbDateVal, "......", yr);
+    return `${headerND30(settings, "", dLine)}
       <h2 style="font-size:14pt;font-weight:bold;margin:8pt 0 2pt 0;">BIÊN BẢN</h2>
       <div style="text-align:center;font-weight:bold;font-size:13pt;">Xét công nhận tốt nghiệp</div>
-      <div style="text-align:center;font-weight:bold;font-size:12.5pt;margin-bottom:10pt;">Nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Năm 2026</div>
+      <div style="text-align:center;font-weight:bold;font-size:12.5pt;margin-bottom:10pt;">Nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Năm ${yr}</div>
 
-      <p class="indent">Hôm nay, vào lúc 09h00, ngày ..... tháng ..... năm 2026 tại ${esc(unitClean)}. Hội đồng tiến hành xét tốt nghiệp lớp ${esc(lop.trinhDo.toLowerCase())} nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)} cho <b>${total} học viên</b> là lao động nông thôn học tại ${esc(lop.diaDiem)} như sau:</p>
+      <p class="indent">Hôm nay, vào lúc ${bbGioStart}, ${bbDateText} tại ${esc(unitClean)}. Hội đồng tiến hành xét tốt nghiệp lớp ${esc(lop.trinhDo.toLowerCase())} nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)} cho <b>${total} học viên</b> là lao động nông thôn học tại ${esc(lop.diaDiem)} như sau:</p>
 
       <p style="font-weight:bold;margin-top:6pt;">I. Thành phần tham dự:</p>
       <p style="margin:2pt 0 2pt 14pt;">1. Ông: ${esc(settings.giamDoc)} &nbsp;–&nbsp; Giám đốc Trung tâm &nbsp;–&nbsp; Chủ tịch Hội đồng</p>
@@ -1568,7 +1632,7 @@ window.GDNN_DOCS = (function () {
 
       <p class="indent">4. Ông: ${esc(settings.giamDoc)} – Chủ trì cuộc họp kết luận:</p>
       <p class="indent">Căn cứ vào kết quả rèn luyện, kết quả học tập toàn khóa và quy định về điều kiện để được công nhận tốt nghiệp, Hội đồng thống nhất công nhận tốt nghiệp nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)} cho <b>${dat} học viên</b> tại ${esc(lop.diaDiem)} (có danh sách kèm theo).</p>
-      <p class="indent">Biên bản được thông qua, các thành viên trong Hội đồng xét tốt nghiệp cùng nghe và đều thống nhất với nội dung trên. Cuộc họp kết thúc vào lúc 09h45 cùng ngày./.</p>
+      <p class="indent">Biên bản được thông qua, các thành viên trong Hội đồng xét tốt nghiệp cùng nghe và đều thống nhất với nội dung trên. Cuộc họp kết thúc vào lúc ${bbGioEnd} cùng ngày./.</p>
 
       <table class="no-border" style="width:100%;margin-top:14pt;text-align:center;">
         <tr>
@@ -1593,12 +1657,15 @@ window.GDNN_DOCS = (function () {
       const r = window.GDNN_WORKFLOW.calcStudentCourseResult(s);
       return `<tr><td style="text-align:center;">${i+1}</td><td>${esc(s.hoTen)}</td><td style="text-align:center;">${esc(s.ngaySinh)}</td><td style="text-align:center;">${esc(s.cccd)}</td><td>${esc(s.diaChi)}</td><td style="text-align:center;">${r.dtbDisplay}</td><td style="text-align:center;">${esc(r.xepLoai)}</td><td>${esc(s.viecLamSauKhoa || "Tự tạo việc làm")}</td></tr>`;
     }).join("");
-    return `${headerND30(settings, lop.soBaoCaoKetThuc || "239/BC-TTGDNN-GDTX")}
+    const yrBc = (lop.ngayBeGiang || "2026").slice(0, 4) || "2026";
+    const dLineBc = buildDateLine(settings, getDocDateVal(lop, "bc_ketthuc", lop.ngayBaoCaoKetThuc), "......", yrBc);
+    const soBc = (lop.docMeta && lop.docMeta.bc_ketthuc && lop.docMeta.bc_ketthuc.soVB) || lop.soBaoCaoKetThuc || "239/BC-TTGDNN-GDTX";
+    return `${headerND30(settings, soBc, dLineBc)}
       <h2 style="font-size:14pt;font-weight:bold;">BÁO CÁO KẾT THÚC KHÓA HỌC</h2>
       <div style="text-align:center;font-weight:bold;margin-bottom:8pt;">Nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)}</div>
       <p style="font-weight:bold;">I. Đặc điểm, tình hình lớp học:</p>
       <p>1. Tên nghề, trình độ: <b>${esc(lop.tenNgheVN)}</b> — ${esc(lop.trinhDo)}.</p>
-      <p>2. Thời gian, địa điểm: Từ ngày ${esc(lop.ngayKhaiGiang)} đến ngày ${esc(lop.ngayBeGiang)} tại ${esc(lop.diaDiem)}.</p>
+      <p>2. Thời gian, địa điểm: Từ ngày ${esc(fmtDateVN(lop.ngayKhaiGiang))} đến ngày ${esc(fmtDateVN(lop.ngayBeGiang))} tại ${esc(lop.diaDiem)}.</p>
       <p>3. Sĩ số: <b>${students.length} học viên</b> (Nữ: ${nu}). Tốt nghiệp &amp; cấp chứng chỉ: <b>${dat}/${students.length} học viên</b>.</p>
       <p style="font-weight:bold;margin-top:6pt;">II. Kết quả khóa học &amp; Giải quyết việc làm sau đào tạo:</p>
       <p class="indent">- Lớp học thực hiện đúng tiến độ 60 ngày học (${Number(lop.soGioLT||75)+Number(lop.soGioTH||480)+Number(lop.soGioKT||10)} giờ giảng dạy), đảm bảo an toàn tuyệt đối cho người và thiết bị. 100% học viên tốt nghiệp có việc làm / tự tạo việc làm sau khóa học.</p>
@@ -1607,7 +1674,7 @@ window.GDNN_DOCS = (function () {
         <td style="width:50%;text-align:center;"><b>${esc(settings.chucVuGiamDoc)}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc)}</b></td></tr>
       </table>
       <div class="page-break"></div>
-      ${headerND30(settings)}
+      ${headerND30(settings, "", dLineBc)}
       <h2 style="font-size:13pt;font-weight:bold;">DANH SÁCH NGƯỜI HỌC CÓ VIỆC LÀM SAU KHI HOÀN THÀNH KHÓA HỌC</h2>
       <div style="text-align:center;font-style:italic;margin-bottom:8pt;">(Kèm theo Báo cáo số ${esc(lop.soBaoCaoKetThuc || "239/BC-TTGDNN-GDTX")} — Lớp ${esc(lop.maLop)})</div>
       <table style="font-size:10.5pt;">
@@ -1845,7 +1912,8 @@ window.GDNN_DOCS = (function () {
       <td style="text-align:center;">${Math.max(0, m.tong1Ca - m.lt - m.th1Ca)}</td>
     </tr>`).join("");
 
-    return `${headerND30(settings)}
+    const dLinePl = buildDateLine(settings, getDocDateVal(lop, "pl17_ctdt", lop.ngayChuongTrinh), "......", yr);
+    return `${headerND30(settings, "", dLinePl)}
       <div style="text-align:right;font-style:italic;font-size:11.5pt;margin-bottom:4pt;">Phụ lục 17</div>
       <h2 style="font-size:14pt;font-weight:bold;margin:4pt 0;">CHƯƠNG TRÌNH ĐÀO TẠO TRÌNH ĐỘ SƠ CẤP</h2>
       <div style="text-align:center;font-weight:bold;font-size:13pt;margin-bottom:8pt;">NGHỀ: ${esc(String(lop.tenNgheVN || "SƠ CẤP NGHỀ").toUpperCase())}</div>
@@ -1887,7 +1955,7 @@ window.GDNN_DOCS = (function () {
       <table class="no-border" style="width:100%;margin-top:14pt;text-align:center;">
         <tr>
           <td style="width:50%;"><b>PHÒNG / TỔ CHUYÊN MÔN</b>${SIG_GAP_4}<b>${esc(settings.toTruongChuyenMon)}</b></td>
-          <td style="width:50%;"><i>${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ...... tháng ...... năm ${yr}</i><br/><b>${esc(settings.chucVuGiamDoc || "GIÁM ĐỐC")}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc)}</b></td>
+          <td style="width:50%;"><i>${dLinePl}</i><br/><b>${esc(settings.chucVuGiamDoc || "GIÁM ĐỐC")}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc)}</b></td>
         </tr>
       </table>`;
   }
@@ -1896,9 +1964,10 @@ window.GDNN_DOCS = (function () {
     const unitClean = compactUnitName(settings.tenDonVi);
     const yr = (lop.ngayKhaiGiang || "2026").slice(0, 4) || "2026";
     const startM = (lop.ngayKhaiGiang || "2026-08-01").slice(5, 7) || "08";
-    const soQD = lop.soQDHoiDongTS || `...../QĐ-TTGDNN-GDTX`;
+    const soQD = (lop.docMeta && lop.docMeta.qd_hdts && lop.docMeta.qd_hdts.soVB) || lop.soQDHoiDongTS || `...../QĐ-TTGDNN-GDTX`;
+    const dLineHd = buildDateLine(settings, getDocDateVal(lop, "qd_hdts", lop.ngayQDHoiDongTS), startM, yr);
 
-    return `${headerND30(settings, soQD, `${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ...... tháng ${startM} năm ${yr}`)}
+    return `${headerND30(settings, soQD, dLineHd)}
       <h2 style="font-size:14pt;font-weight:bold;margin:8pt 0 2pt 0;">QUYẾT ĐỊNH</h2>
       <div style="text-align:center;font-weight:bold;font-size:12.5pt;margin-bottom:8pt;">
         Về việc thành lập Hội đồng tuyển sinh lớp ${esc(lop.trinhDo.toLowerCase())} nghề “${esc(lop.tenNgheVN)}”,<br/>
@@ -1963,7 +2032,8 @@ window.GDNN_DOCS = (function () {
       <td></td>
     </tr>`).join("");
 
-    return `${headerND30(settings)}
+    const dLineDstt = buildDateLine(settings, getDocDateVal(lop, "ds_trungtuyen", lop.ngayDSTrungTuyen), String(startMonth).padStart(2, "0"), yr);
+    return `${headerND30(settings, "", dLineDstt)}
       <h2 style="font-size:13.5pt;font-weight:bold;margin:4pt 0 2pt 0;">DANH SÁCH HỌC VIÊN TRÚNG TUYỂN<br/>LỚP ${esc(String(lop.trinhDo || (lop.heDaoTao === "thuong_xuyen" ? "Đào tạo thường xuyên" : "Sơ cấp")).toUpperCase())} NGHỀ “${esc(String(lop.tenNgheVN || "SƠ CẤP NGHỀ").toUpperCase())}”</h2>
       <div style="text-align:center;font-weight:bold;margin-bottom:8pt;">MÃ LỚP: ${esc(lop.maLop)}, KHÓA ${esc(lop.khoaHoc || "1/2026")}, TẠI ${esc(String(lop.diaDiem || "").toUpperCase())}</div>
       <table style="font-size:10pt;">
@@ -1982,7 +2052,7 @@ window.GDNN_DOCS = (function () {
       <table class="no-border" style="margin-top:10pt;text-align:center;">
         <tr>
           <td style="width:50%;"><b>NGƯỜI LẬP</b>${SIG_GAP_4}<b>${esc(settings.toTruongVPGV || "Nguyễn Diệp An")}</b></td>
-          <td style="width:50%;"><i>${esc(settings.diaDanhKy || "Hoài Ân")}, ngày ...... tháng ${startMonth} năm ${yr}</i><br/><b>${esc(settings.chucVuGiamDoc || "GIÁM ĐỐC")}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc || "Nguyễn Thanh Trực")}</b></td>
+          <td style="width:50%;"><i>${dLineDstt}</i><br/><b>${esc(settings.chucVuGiamDoc || "GIÁM ĐỐC")}</b>${SIG_GAP_4}<b>${esc(settings.giamDoc || "Nguyễn Thanh Trực")}</b></td>
         </tr>
       </table>`;
   }
@@ -1991,7 +2061,7 @@ window.GDNN_DOCS = (function () {
   const renderFullRegistrationPack = renderRegistrationPack;
 
   return {
-    wrapWordDoc, exportAsWord, printHtmlDocument, headerND30,
+    wrapWordDoc, exportAsWord, printHtmlDocument, headerND30, fmtDateVN, parseDatePartsVN, buildDateLine,
     renderModuleGradeSheetHtml, renderCourseSummaryGradeHtml, renderClassListStandardHtml, renderVppSignListHtml, renderChuongTrinhNghePL17, renderQDHoiDongTuyenSinh, renderDanhSachTrungTuyenHtml,
     renderBienBanXetTuyen, renderQDHoiDongXetTN, renderBienBanXetTN, renderBaoCaoKetThuc,
     renderRegistrationPack, renderFullRegistrationPack, renderQDMoLop, renderQDCongNhanTN,

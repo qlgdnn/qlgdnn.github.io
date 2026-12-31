@@ -198,9 +198,9 @@ window.GDNN_UI_MENU = (function () {
       ]
     },
     "hosotrungtam:thuvien_bgd": {
-      header: "THƯ VIỆN BAN GIÁM ĐỐC",
+      header: "THƯ VIỆN CÁ NHÂN THEO TÀI KHOẢN",
       items: [
-        { label: "Kho lưu trữ tài liệu đã biên tập của Ban GĐ", badge: "BGD", cls: "teal", find: "Thư viện" }
+        { label: "Kho lưu trữ riêng từng tài khoản đăng nhập", badge: "Riêng tư", cls: "teal", find: "Thư viện" }
       ]
     },
     "hosotrungtam:nhatky_kyso": {
@@ -341,7 +341,7 @@ window.GDNN_UI_MENU = (function () {
     { mod: "hosotrungtam", sub: "all", title: "Kho Lưu trữ Trung tâm (Mở & Kết thúc)", group: "Hồ sơ TT", kw: "kho luu tru trung tam mo lop ket thuc tt79" },
     { mod: "hosotrungtam", sub: "chuyenmon", title: "Hồ sơ Chuyên môn (Duyệt Đề & GA)", group: "Hồ sơ TT", kw: "ho so chuyen mon duyet de giao an bao do" },
     { mod: "hosotrungtam", sub: "chungtu", title: "Duyệt Hồ sơ Chứng từ lớp", group: "Hồ sơ TT", kw: "duyet ho so chung tu mo khoa in" },
-    { mod: "hosotrungtam", sub: "thuvien_bgd", title: "Thư viện Ban Giám đốc", group: "Hồ sơ TT", kw: "thu vien ban giam doc bgd" },
+    { mod: "hosotrungtam", sub: "thuvien_bgd", title: "Thư viện cá nhân (Theo tài khoản)", group: "Hồ sơ TT", kw: "thu vien ca nhan ban giam doc pho giam doc" },
     { mod: "hosotrungtam", sub: "nhatky_kyso", title: "Nhật ký Ký số & Kiểm duyệt (SHA-256)", group: "Hồ sơ TT", kw: "nhat ky ky so kiem duyet sha256 ban giam doc" },
     { mod: "inbang", sub: "print", title: "In Chứng chỉ Sơ cấp (TT 34/2018)", group: "Giáo vụ & In Bằng", kw: "in chung chi in bang phoi tt34 epson canon" },
     { mod: "inbang", sub: "table12", title: "Bảng 12 cột & Kiểm toán QA", group: "Giáo vụ & In Bằng", kw: "bang 12 cot qa" },
