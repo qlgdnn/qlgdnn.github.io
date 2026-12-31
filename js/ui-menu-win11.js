@@ -1,0 +1,1003 @@
+// Mô-đun Giao diện Menu Sổ Xuống Chuẩn Windows 11 (Phương án 10 + Cột trái 10C Accordion) — QL-GDNN Hoài Ân v1.0
+// Thuần HTML/CSS/JS tĩnh, không can thiệp logic nghiệp vụ, giữ nguyên 100% quyền phân hệ & chuẩn GitHub Pages / .MSI.
+window.GDNN_UI_MENU = (function () {
+  const LS_SB_THEME = "ql_gdnn_ui_sb_theme_v3917";
+  const LS_SB_COLLAPSED = "ql_gdnn_ui_sb_collapsed_v3917";
+  const MODULE_LABELS = {
+    thongbaocq: "Thông báo cơ quan",
+    dashboard: "Tổng quan",
+    tracuu: "Tra cứu",
+    tuyensinh: "Tuyển sinh",
+    bantuyensinh: "Ban Tuyển sinh",
+    hoso: "Hồ sơ GV",
+    thuvien: "Chuyên môn",
+    hosotrungtam: "Hồ sơ Trung tâm",
+    hoatdongcm: "Hoạt động chuyên môn",
+    inbang: "Giáo vụ & In Bằng",
+    chiphi: "Kế toán & Dự toán",
+    vienchuc: "Hồ sơ Viên chức",
+    thuvien_cn: "Thư viện cá nhân",
+    admin_users: "Tài khoản",
+    caidat: "Cài đặt"
+  };
+
+  const SUBMENU_SPECS = {
+    "caidat:donvi": {
+      header: "ĐƠN VỊ & BAN LÃNH ĐẠO",
+      items: [
+        { label: "Thông tin Trung tâm & Cơ quan chủ quản", badge: "NĐ 30", cls: "blue", find: "Thông tin đơn vị" },
+        { label: "Ban Giám đốc & Đầu mối hỗ trợ kỹ thuật", badge: "Zalo", cls: "ok", find: "Ban Lãnh đạo" },
+        { sep: true },
+        { label: "Danh sách Chức vụ & Nhân sự ký duyệt", badge: "Tùy chỉnh", cls: "", find: "Chức vụ" }
+      ]
+    },
+    "caidat:chuky": {
+      header: "KHO CHỮ KÝ ĐIỆN TỬ",
+      items: [
+        { label: "Tải ảnh chữ ký & Tự động tách nền PNG", badge: "PNG", cls: "blue", find: "Kho Chữ ký" },
+        { label: "Ký tay trực tiếp trên màn hình cảm ứng", badge: "Ký tay", cls: "teal", find: "Ký tay" }
+      ]
+    },
+    "caidat:mauhoso": {
+      header: "KHO 5 NHÓM MẪU HỒ SƠ CHUẨN",
+      items: [
+        { label: "Mẫu Hồ sơ Mở lớp (7 biểu mẫu NĐ 30)", badge: "Mở lớp", cls: "blue", find: "Mở lớp" },
+        { label: "Mẫu Hồ sơ Kết thúc lớp (5 biểu mẫu)", badge: "Kết thúc", cls: "ok", find: "Kết thúc" },
+        { sep: true },
+        { label: "Mẫu Chuyên môn, Chứng từ & Phiếu đánh giá", badge: "5 loại", cls: "", find: "Mẫu" }
+      ]
+    },
+    "caidat:giaodien": {
+      header: "GIAO DIỆN CỔNG ĐĂNG NHẬP",
+      items: [
+        { label: "Banner thương hiệu Trung tâm GDNN-GDTX", badge: "Banner", cls: "blue", find: "Banner" },
+        { label: "Bộ ảnh trình chiếu tự lướt 4 giây (Slides)", badge: "Slides", cls: "teal", find: "ảnh" }
+      ]
+    },
+    "caidat:hethong": {
+      header: "KẾT NỐI AI, SAO LƯU & NHẬT KÝ",
+      items: [
+        { label: "Kho 3 API Key AI tự động xoay vòng", badge: "Gemini/Groq", cls: "ok", find: "Kho 3 API Key" },
+        { label: "Đồng bộ 2 chiều Supabase (hỗ trợ khóa 2027)", badge: "Cloud", cls: "blue", find: "Supabase" },
+        { label: "Copy Link Zalo / Nhập mã Cloud (.MSI)", badge: "15 máy", cls: "", find: "Copy Link" },
+        { sep: true },
+        { label: "Sao lưu toàn bộ dữ liệu (.json)", badge: "JSON", cls: "plain", find: "Sao lưu toàn bộ" },
+        { label: "Khôi phục dữ liệu & Làm sạch nháp", badge: "An toàn", cls: "plain", find: "Khôi phục dữ liệu" },
+        { sep: true },
+        { label: "Nhật ký Ký số & Kiểm duyệt (SHA-256)", badge: "SHA-256", cls: "teal", find: "Nhật ký hành động" }
+      ]
+    },
+    "tuyensinh:dauvao": {
+      header: "KHỞI TẠO LỚP & ĐẦU VÀO",
+      items: [
+        { label: "Khởi tạo lớp nghề mới & Chuyển đổi DS thô", badge: "Bước 1", cls: "blue", find: "Khởi tạo" },
+        { label: "Gửi danh sách đề nghị mở lớp lên Ban TS", badge: "9 Xã", cls: "ok", find: "Ban Tuyển sinh" }
+      ]
+    },
+    "tuyensinh:hocvien": {
+      header: "DANH SÁCH HỌC VIÊN & CHECKLIST",
+      items: [
+        { label: "Danh sách học viên chính thức của lớp", badge: "Bảng HV", cls: "blue", find: "Học viên" },
+        { label: "Kiểm tra Checklist 6/6 hồ sơ tuyển sinh", badge: "6/6", cls: "ok", find: "Checklist" }
+      ]
+    },
+    "tuyensinh:dangky": {
+      header: "BỘ HỒ SƠ ĐĂNG KÝ (0 → 4)",
+      items: [
+        { label: "Đơn đăng ký học nghề & Sơ yếu lý lịch", badge: "0 → 4", cls: "blue", find: "Đăng ký" },
+        { label: "Cam kết học nghề & Xuất bộ in A4 đóng quyển", badge: "In A4", cls: "teal", find: "In" }
+      ]
+    },
+    "bantuyensinh:quotas": {
+      header: "CHỈ TIÊU TUYỂN SINH 9 XÃ",
+      items: [
+        { label: "Bảng phân bổ chỉ tiêu NN & Phi NN (9 Xã)", badge: "CS1 & CS2", cls: "blue", find: "Chỉ tiêu" },
+        { label: "Đối soát kế hoạch Trung tâm ↔ UBND Xã", badge: "UBND Xã", cls: "ok", find: "UBND" }
+      ]
+    },
+    "bantuyensinh:folder": {
+      header: "THƯ MỤC LỚP BAN TUYỂN SINH",
+      items: [
+        { label: "Tiếp nhận, đối soát & duyệt hồ sơ lớp mới", badge: "Duyệt ký", cls: "blue", find: "Thư mục" },
+        { label: "Ban hành Danh sách Trúng tuyển chính thức", badge: "DS TT", cls: "ok", find: "Trúng tuyển" }
+      ]
+    },
+    "bantuyensinh:tracking": {
+      header: "THEO DÕI & BÁO CÁO TUYỂN SINH",
+      items: [
+        { label: "Thống kê tiến độ theo xã & người tuyển sinh", badge: "Thống kê", cls: "blue", find: "Thống kê" },
+        { label: "Xuất bảng tổng hợp & In báo cáo A4", badge: "In A4", cls: "teal", find: "Báo cáo" }
+      ]
+    },
+    "hoso:giaotrinh": {
+      header: "KHO GIÁO TRÌNH GỐC",
+      items: [
+        { label: "6 tệp PDF Giáo trình gốc (MD01 → MD05 + Full)", badge: "187 trang", cls: "ok", find: "Giáo trình" },
+        { label: "Xem toàn màn hình & Tải tài liệu giảng dạy", badge: "PDF", cls: "blue", find: "PDF" }
+      ]
+    },
+    "hoso:giaoan": {
+      header: "SOẠN GIÁO ÁN AI & KÝ SỐ",
+      items: [
+        { label: "Soạn Giáo án tích hợp AI (Xoay vòng 3 Key)", badge: "AI", cls: "ok", find: "Giáo án" },
+        { label: "Ký số giáo viên & Trình duyệt Tổ trưởng / BGD", badge: "Ký số", cls: "blue", find: "Ký" }
+      ]
+    },
+    "hoso:sosach": {
+      header: "SỔ SÁCH GIÁO VIÊN (6 FILE + 3 SỔ)",
+      items: [
+        { label: "Phân phối chương trình (PPCT) & Lịch 60 ngày", badge: "PPCT", cls: "blue", find: "PPCT" },
+        { label: "Bộ 6 file Kết thúc lớp & 3 Sổ theo dõi", badge: "6 file", cls: "ok", find: "Sổ" }
+      ]
+    },
+    "hoso:dekt": {
+      header: "NGÂN HÀNG ĐỀ KIỂM TRA (CÂN BẰNG 25%)",
+      items: [
+        { label: "Soạn đề cương & Trộn mã đề cân bằng 25% A/B/C/D", badge: "25%", cls: "blue", find: "Đề" },
+        { label: "Tạo mã QR đáp án & Xuất Word / Excel chấm thi", badge: "QR", cls: "teal", find: "QR" }
+      ]
+    },
+    "hoso:bangdiem": {
+      header: "BẢNG ĐIỂM 5 MÔ-ĐUN",
+      items: [
+        { label: "Nhập điểm kiểm tra từng Mô-đun (MĐ01 → MĐ05)", badge: "5 MĐ", cls: "blue", find: "Điểm" },
+        { label: "Tổng hợp ĐTB, Xếp loại & Xuất Excel kết thúc", badge: "Excel", cls: "ok", find: "Tổng hợp" }
+      ]
+    },
+    "hoso:hoigiang": {
+      header: "PHIẾU ĐÁNH GIÁ & GIẤY ĐI ĐƯỜNG",
+      items: [
+        { label: "Mẫu phiếu đánh giá giờ giảng / Hội giảng", badge: "Đánh giá", cls: "blue", find: "Phiếu" },
+        { label: "Giấy đi đường công tác cơ sở (Hoài Ân ↔ An Lão)", badge: "A4", cls: "teal", find: "Giấy đi đường" }
+      ]
+    },
+    "hoso:chamcong": {
+      header: "CHẤM CÔNG 60 NGÀY THỰC HỌC",
+      items: [
+        { label: "Bảng điểm danh & Chấm công 60 ngày", badge: "60 ngày", cls: "blue", find: "Chấm công" },
+        { label: "Tổng hợp ngày công hỗ trợ học viên", badge: "Hỗ trợ", cls: "ok", find: "Ngày công" }
+      ]
+    },
+    "hoso:vpp": {
+      header: "KÝ NHẬN VĂN PHÒNG PHẨM",
+      items: [
+        { label: "Danh sách cấp phát & Ký nhận VPP học viên", badge: "VPP", cls: "blue", find: "VPP" }
+      ]
+    },
+    "hoso:thuvien_cn": {
+      header: "THƯ VIỆN CÁ NHÂN GIÁO VIÊN",
+      items: [
+        { label: "Kho tài liệu riêng theo tài khoản đăng nhập", badge: "Riêng tư", cls: "teal", find: "Thư viện" }
+      ]
+    },
+    "hosotrungtam:all": {
+      header: "KHO LƯU TRỮ TRUNG TÂM (TT 79/2026)",
+      items: [
+        { label: "Khởi tạo & Kho Lưu trữ Hồ sơ theo lớp", badge: "Mở/KT lớp", cls: "blue", find: "Kho Lưu trữ" },
+        { label: "Bộ 7 mẫu Mở lớp & 5 mẫu Kết thúc lớp", badge: "NĐ 30", cls: "ok", find: "Mẫu Hồ sơ" }
+      ]
+    },
+    "hosotrungtam:chuyenmon": {
+      header: "HỒ SƠ CHUYÊN MÔN (TỔ TRƯỞNG → BGD)",
+      items: [
+        { label: "Duyệt Đề kiểm tra & Giáo án sổ sách 2 cấp", badge: "2 cấp", cls: "blue", find: "Đề kiểm tra" },
+        { label: "Theo dõi Tiến độ báo đỏ & Lịch sử duyệt", badge: "Tiến độ", cls: "warn", find: "Tiến độ" }
+      ]
+    },
+    "hosotrungtam:chungtu": {
+      header: "DUYỆT HỒ SƠ CHỨNG TỪ LỚP",
+      items: [
+        { label: "Kiểm tra, duyệt mở khóa In hoặc phản hồi sai sót", badge: "Chứng từ", cls: "blue", find: "Chứng từ" }
+      ]
+    },
+    "hosotrungtam:thuvien_bgd": {
+      header: "THƯ VIỆN BAN GIÁM ĐỐC",
+      items: [
+        { label: "Kho lưu trữ tài liệu đã biên tập của Ban GĐ", badge: "BGD", cls: "teal", find: "Thư viện" }
+      ]
+    },
+    "hosotrungtam:nhatky_kyso": {
+      header: "NHẬT KÝ KÝ SỐ & KIỂM DUYỆT (SHA-256)",
+      items: [
+        { label: "Tra cứu toàn bộ vết ký số & kiểm duyệt hồ sơ", badge: "SHA-256", cls: "blue", find: "Nhật ký" },
+        { label: "Xuất Nhật ký ký số ra bảng tính Excel (.xlsx)", badge: "Excel", cls: "ok", find: "Xuất Nhật ký" }
+      ]
+    },
+    "inbang:vpp": {
+      header: "KÝ NHẬN VĂN PHÒNG PHẨM",
+      items: [
+        { label: "Lập danh sách & In phiếu ký nhận VPP", badge: "VPP", cls: "blue", find: "VPP" }
+      ]
+    },
+    "inbang:chungtu": {
+      header: "HỒ SƠ CHỨNG TỪ LỚP",
+      items: [
+        { label: "Hoàn thiện hồ sơ chứng từ trình Ban GĐ duyệt", badge: "Chứng từ", cls: "blue", find: "Chứng từ" }
+      ]
+    },
+    "inbang:print": {
+      header: "IN CHỨNG CHỈ SƠ CẤP (TT 34/2018)",
+      items: [
+        { label: "Xem trước phôi chứng chỉ & Xuất Word .docx", badge: "TT 34", cls: "ok", find: "Chứng chỉ" },
+        { label: "Canh tọa độ máy in EPSON L310 / Canon 2900", badge: "In phôi", cls: "blue", find: "Máy in" }
+      ]
+    },
+    "inbang:table12": {
+      header: "BẢNG 12 CỘT & KIỂM TOÁN CHÉO QA",
+      items: [
+        { label: "Bảng tổng hợp 12 cột cấp chứng chỉ", badge: "12 cột", cls: "blue", find: "12 cột" }
+      ]
+    },
+    "inbang:soccc": {
+      header: "SỔ CẤP CHỨNG CHỈ (SOCCC)",
+      items: [
+        { label: "Sổ gốc cấp phát chứng chỉ đào tạo sơ cấp", badge: "SOCCC", cls: "teal", find: "Sổ cấp" }
+      ]
+    },
+    "inbang:history": {
+      header: "LỊCH SỬ IN & CẤP PHÁT",
+      items: [
+        { label: "Tra cứu nhật ký đợt in chứng chỉ đã thực hiện", badge: "Lịch sử", cls: "", find: "Lịch sử" }
+      ]
+    },
+    "inbang:settings": {
+      header: "FORM, TT77 & CẤU HÌNH MÁY IN",
+      items: [
+        { label: "Danh mục mã nghề TT77 & Căn lề máy in riêng", badge: "TT77", cls: "blue", find: "Máy in" }
+      ]
+    },
+    "inbang:thuvien_cn": {
+      header: "THƯ VIỆN CÁ NHÂN GIÁO VỤ",
+      items: [
+        { label: "Kho lưu file chứng chỉ & tài liệu cá nhân", badge: "Riêng tư", cls: "teal", find: "Thư viện" }
+      ]
+    },
+    "chiphi:khoitao_dt": {
+      header: "KHỞI TẠO DỰ TOÁN LỚP NGHỀ",
+      items: [
+        { label: "Tự động lập dự toán theo nghề & sĩ số lớp", badge: "Tự động", cls: "ok", find: "Khởi tạo" }
+      ]
+    },
+    "chiphi:ketoan": {
+      header: "HỒ SƠ KẾ TOÁN GIẢI NGÂN 9 XÃ",
+      items: [
+        { label: "Quản lý chứng từ & hồ sơ giải ngân theo lớp", badge: "Kế toán", cls: "blue", find: "Kế toán" }
+      ]
+    },
+    "chiphi:dutoan": {
+      header: "DỰ TOÁN 3 PHẦN & QUYẾT TOÁN",
+      items: [
+        { label: "Dự toán 3 phần & Quyết toán tiền ăn (NQ 39)", badge: "NQ 39", cls: "blue", find: "Dự toán" }
+      ]
+    },
+    "chiphi:dm21": {
+      header: "ĐỊNH MỨC KT-KT 21 NGHỀ (QĐ 3966)",
+      items: [
+        { label: "Tra cứu 16 tệp PDF Định mức KT-KT gốc tỉnh", badge: "16 PDF", cls: "teal", find: "Định mức" }
+      ]
+    },
+    "chiphi:thuvien_cn": {
+      header: "THƯ VIỆN CÁ NHÂN KẾ TOÁN",
+      items: [
+        { label: "Lưu trữ biểu mẫu tài chính cá nhân", badge: "Riêng tư", cls: "", find: "Thư viện" }
+      ]
+    },
+    "admin_users:users": {
+      header: "TÀI KHOẢN & PHÂN QUYỀN (15+ MÁY)",
+      items: [
+        { label: "Tạo / Sửa / Khóa tài khoản Giáo viên & BGD", badge: "Phân quyền", cls: "blue", find: "Tài khoản" }
+      ]
+    },
+    "admin_users:security2fa": {
+      header: "BẢO MẬT 2 LỚP (2FA ADMIN)",
+      items: [
+        { label: "Cấu hình mã xác thực TOTP & Mã khôi phục", badge: "2FA", cls: "teal", find: "2FA" }
+      ]
+    },
+    "admin_users:msi": {
+      header: "MÃ BẢN QUYỀN WINDOWS (.MSI)",
+      items: [
+        { label: "Cấp & Kiểm tra mã kích hoạt máy cài .MSI", badge: ".MSI", cls: "blue", find: "MSI" }
+      ]
+    },
+    "admin_users:cloud": {
+      header: "CLOUD SUPABASE & NHẬT KÝ ĐĂNG NHẬP",
+      items: [
+        { label: "Cấu hình Supabase (sb_publishable / Anon)", badge: "2027", cls: "ok", find: "Supabase" },
+        { label: "Nhật ký Đăng nhập & Xuất Excel kiểm tra", badge: "Excel", cls: "blue", find: "Nhật ký" }
+      ]
+    }
+  };
+
+  const QUICK_JUMP_INDEX = [
+    { mod: "caidat", sub: "hethong", title: "Kho 3 API Key AI & Supabase Cloud", group: "Cài đặt", kw: "ai api key gemini groq supabase cloud sync sb_publishable sao luu json sha256" },
+    { mod: "caidat", sub: "donvi", title: "Đơn vị, Ban Lãnh đạo & Chức vụ", group: "Cài đặt", kw: "don vi ban lanh dao giam doc ho tro chuc vu" },
+    { mod: "caidat", sub: "chuky", title: "Kho Chữ ký điện tử (PNG tách nền)", group: "Cài đặt", kw: "chu ky dien tu png tach nen ky tay" },
+    { mod: "caidat", sub: "mauhoso", title: "Mẫu hồ sơ (5 loại chuẩn NĐ 30)", group: "Cài đặt", kw: "mau ho so mo lop ket thuc chuyen mon chung tu" },
+    { mod: "caidat", sub: "giaodien", title: "Giao diện Cổng Đăng nhập & Banner", group: "Cài đặt", kw: "giao dien cong dang nhap banner slide" },
+    { mod: "tuyensinh", sub: "hocvien", title: "1. Danh sách Học viên & Checklist 6/6", group: "Tuyển sinh", kw: "danh sach hoc vien checklist 6/6" },
+    { mod: "tuyensinh", sub: "dauvao", title: "2. Khởi tạo Lớp & Đầu vào (9 Xã)", group: "Tuyển sinh", kw: "khoi tao lop dau vao tuyen sinh 9 xa" },
+    { mod: "tuyensinh", sub: "dangky", title: "3. Bộ Hồ sơ Đăng ký (0 → 4)", group: "Tuyển sinh", kw: "bo ho so dang ky syll cam ket" },
+    { mod: "bantuyensinh", sub: "quotas", title: "1. Chỉ tiêu 9 Xã (NN & Phi NN)", group: "Ban Tuyển sinh", kw: "chi tieu 9 xa nong nghiep phi nong nghiep" },
+    { mod: "bantuyensinh", sub: "tracking", title: "2. Bảng Theo dõi & Báo cáo Tuyển sinh", group: "Ban Tuyển sinh", kw: "theo doi bao cao tuyen sinh thong ke duyet danh sach" },
+    { mod: "bantuyensinh", sub: "folder", title: "3. Thư mục Lớp Ban Tuyển sinh", group: "Ban Tuyển sinh", kw: "thu muc lop ban tuyen sinh duyet ky ds trung tuyen" },
+    { mod: "hoatdongcm", sub: "", title: "Hoạt động Chuyên môn (Nhóm trao đổi • Bỏ phiếu • Lịch VN)", group: "Chuyên môn", kw: "hoat dong chuyen mon nhom facebook chat bo phieu lich van nien" },
+    { mod: "hoso", sub: "giaotrinh", title: "1. Kho Giáo trình (6 PDF gốc)", group: "Hồ sơ GV", kw: "kho giao trinh pdf md01 md02 md03 md04 md05" },
+    { mod: "hoso", sub: "giaoan", title: "2. Giáo án AI & Ký số", group: "Hồ sơ GV", kw: "giao an ai ky so notebooklm" },
+    { mod: "hoso", sub: "sosach", title: "3. Sổ sách GV (PPCT, 6 file + 3 Sổ)", group: "Hồ sơ GV", kw: "so sach gv ppct 60 ngay 6 file ket thuc lop" },
+    { mod: "hoso", sub: "dekt", title: "4. Ngân hàng Đề KT (Cân bằng 25%)", group: "Hồ sơ GV", kw: "ngan hang de kiem tra trac nghiem 25% qr" },
+    { mod: "hoso", sub: "bangdiem", title: "5. Bảng Điểm 5 Mô-đun", group: "Hồ sơ GV", kw: "bang diem 5 mo dun dtb xep loai" },
+    { mod: "hoso", sub: "hoigiang", title: "6. Phiếu đánh giá & Giấy đi đường", group: "Hồ sơ GV", kw: "phieu danh gia hoi giang giay di duong" },
+    { mod: "hoso", sub: "chamcong", title: "7. Chấm công 60 ngày", group: "Hồ sơ GV", kw: "cham cong 60 ngay diem danh ngay cong" },
+    { mod: "hoso", sub: "vpp", title: "8. Ký nhận VPP", group: "Hồ sơ GV", kw: "ky nhan vpp van phong pham" },
+    { mod: "hosotrungtam", sub: "all", title: "Kho Lưu trữ Trung tâm (Mở & Kết thúc)", group: "Hồ sơ TT", kw: "kho luu tru trung tam mo lop ket thuc tt79" },
+    { mod: "hosotrungtam", sub: "chuyenmon", title: "Hồ sơ Chuyên môn (Duyệt Đề & GA)", group: "Hồ sơ TT", kw: "ho so chuyen mon duyet de giao an bao do" },
+    { mod: "hosotrungtam", sub: "chungtu", title: "Duyệt Hồ sơ Chứng từ lớp", group: "Hồ sơ TT", kw: "duyet ho so chung tu mo khoa in" },
+    { mod: "hosotrungtam", sub: "thuvien_bgd", title: "Thư viện Ban Giám đốc", group: "Hồ sơ TT", kw: "thu vien ban giam doc bgd" },
+    { mod: "hosotrungtam", sub: "nhatky_kyso", title: "Nhật ký Ký số & Kiểm duyệt (SHA-256)", group: "Hồ sơ TT", kw: "nhat ky ky so kiem duyet sha256 ban giam doc" },
+    { mod: "inbang", sub: "print", title: "In Chứng chỉ Sơ cấp (TT 34/2018)", group: "Giáo vụ & In Bằng", kw: "in chung chi in bang phoi tt34 epson canon" },
+    { mod: "inbang", sub: "table12", title: "Bảng 12 cột & Kiểm toán QA", group: "Giáo vụ & In Bằng", kw: "bang 12 cot qa" },
+    { mod: "inbang", sub: "soccc", title: "Sổ cấp Chứng chỉ (SOCCC)", group: "Giáo vụ & In Bằng", kw: "so cap chung chi soccc" },
+    { mod: "inbang", sub: "settings", title: "Form, TT77 & Cấu hình Máy in", group: "Giáo vụ & In Bằng", kw: "form tt77 may in toa do" },
+    { mod: "chiphi", sub: "khoitao_dt", title: "1. Khởi tạo Dự toán lớp", group: "Kế toán", kw: "khoi tao du toan" },
+    { mod: "chiphi", sub: "ketoan", title: "2. Hồ sơ Kế toán giải ngân", group: "Kế toán", kw: "ho so ke toan giai ngan" },
+    { mod: "chiphi", sub: "dutoan", title: "3. Dự toán 3 phần & Quyết toán", group: "Kế toán", kw: "du toan 3 phan quyet toan tien an nq39" },
+    { mod: "chiphi", sub: "dm21", title: "4. Định mức 21 nghề (QĐ 3966)", group: "Kế toán", kw: "dinh muc 21 nghe qd 3966 pdf" },
+    { mod: "admin_users", sub: "users", title: "Tài khoản & Phân quyền (15 máy)", group: "Quản trị", kw: "tai khoan phan quyen giao vien admin" },
+    { mod: "admin_users", sub: "security2fa", title: "Bảo mật 2 lớp (2FA)", group: "Quản trị", kw: "bao mat 2 lop 2fa totp" },
+    { mod: "admin_users", sub: "msi", title: "Mã bản quyền Windows (.MSI)", group: "Quản trị", kw: "ma ban quyen msi windows" },
+    { mod: "admin_users", sub: "cloud", title: "Cloud Supabase & Nhật ký đăng nhập", group: "Quản trị", kw: "cloud supabase nhat ky dang nhap" },
+    { mod: "vienchuc", sub: "", title: "Hồ sơ Viên chức & Chữ ký số cá nhân", group: "Nhân sự", kw: "ho so vien chuc nhan su luong phu cap" },
+    { mod: "tracuu", sub: "", title: "Tra cứu toàn hệ thống đa năm học", group: "Tra cứu", kw: "tra cuu tim kiem cccd hoc vien" },
+    { mod: "thongbaocq", sub: "", title: "Thông báo Cơ quan", group: "Thông báo", kw: "thong bao co quan lich hop chi dao" }
+  ];
+
+  let initialized = false;
+  let currentActiveModule = "dashboard";
+  let pendingFocusHint = "";
+  let refreshTimer = null;
+  let isEnhancing = false;
+  let bodyObserver = null;
+  let bodyElRef = null;
+
+  function normVi(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applySidebarPrefs() {
+    let theme = "navy";
+    let collapsed = false;
+    try {
+      theme = localStorage.getItem(LS_SB_THEME) || "navy";
+      collapsed = localStorage.getItem(LS_SB_COLLAPSED) === "1";
+    } catch {}
+    document.body.classList.toggle("ui-sb-light", theme === "light");
+    document.body.classList.toggle("ui-sb-collapsed", collapsed);
+    updateSidebarControlLabels();
+  }
+
+  function updateSidebarControlLabels() {
+    const isLight = document.body.classList.contains("ui-sb-light");
+    const isCol = document.body.classList.contains("ui-sb-collapsed");
+    const themeBtn = document.getElementById("btn-ui-sidebar-theme");
+    const colBtn = document.getElementById("btn-ui-sidebar-collapse");
+    if (themeBtn) {
+      themeBtn.title = isLight ? "Đang dùng tông Sáng Lụa Trắng — bấm để chuyển sang Navy Giáo dục" : "Đang dùng tông Navy Giáo dục — bấm để chuyển sang Sáng Lụa Trắng";
+      themeBtn.innerHTML = isLight
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="w11-ctrl-txt">Tông Navy</span>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="w11-ctrl-txt">Tông Sáng</span>`;
+    }
+    if (colBtn) {
+      colBtn.title = isCol ? "Mở rộng cột menu trái (262px)" : "Thu gọn cột menu trái (64px) để xem bảng biểu rộng hơn";
+      colBtn.innerHTML = isCol
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg><span class="w11-ctrl-txt">Mở rộng</span>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg><span class="w11-ctrl-txt">Thu gọn</span>`;
+    }
+  }
+
+  function initSidebarAccordion10C() {
+    const sidebar = document.querySelector(".sidebar");
+    if (!sidebar) return;
+
+    const brand = sidebar.querySelector(".sidebar-brand");
+    if (brand && !document.getElementById("w11-sb-controls")) {
+      const ctrl = document.createElement("div");
+      ctrl.id = "w11-sb-controls";
+      ctrl.className = "w11-sb-controls";
+      ctrl.innerHTML = `
+        <button id="btn-ui-sidebar-theme" type="button" class="w11-sb-ctrl-btn"></button>
+        <button id="btn-ui-sidebar-collapse" type="button" class="w11-sb-ctrl-btn"></button>
+      `;
+      brand.insertAdjacentElement("afterend", ctrl);
+
+      document.getElementById("btn-ui-sidebar-theme").addEventListener("click", () => {
+        const nextLight = !document.body.classList.contains("ui-sb-light");
+        document.body.classList.toggle("ui-sb-light", nextLight);
+        try { localStorage.setItem(LS_SB_THEME, nextLight ? "light" : "navy"); } catch {}
+        updateSidebarControlLabels();
+      });
+
+      document.getElementById("btn-ui-sidebar-collapse").addEventListener("click", () => {
+        const nextCol = !document.body.classList.contains("ui-sb-collapsed");
+        document.body.classList.toggle("ui-sb-collapsed", nextCol);
+        try { localStorage.setItem(LS_SB_COLLAPSED, nextCol ? "1" : "0"); } catch {}
+        updateSidebarControlLabels();
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+
+    const groups = Array.from(sidebar.querySelectorAll(".nav-fly-group"));
+    groups.forEach((grp) => {
+      const trigger = grp.querySelector(".nav-fly-trigger");
+      const panel = grp.querySelector(".nav-fly-panel");
+      if (!trigger || !panel) return;
+
+      if (!panel.querySelector(".w11-acc-inner")) {
+        const inner = document.createElement("div");
+        inner.className = "w11-acc-inner";
+        const children = Array.from(panel.children);
+        children.forEach((ch) => {
+          if (!ch.classList.contains("nav-fly-panel-title")) {
+            inner.appendChild(ch);
+          }
+        });
+        panel.appendChild(inner);
+      }
+
+      if (!trigger.dataset.w11Bound) {
+        trigger.dataset.w11Bound = "1";
+        trigger.setAttribute("role", "button");
+        trigger.setAttribute("tabindex", "0");
+        const toggleGrp = (e) => {
+          if (document.body.classList.contains("ui-sb-collapsed")) {
+            const firstBtn = panel.querySelector(".nav-item:not(.hidden)");
+            if (firstBtn) firstBtn.click();
+            return;
+          }
+          e.preventDefault();
+          const willOpen = !grp.classList.contains("is-open");
+          groups.forEach((other) => {
+            if (other !== grp) other.classList.remove("is-open");
+          });
+          grp.classList.toggle("is-open", willOpen);
+          trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        };
+        trigger.addEventListener("click", toggleGrp);
+        trigger.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") toggleGrp(e);
+        });
+      }
+    });
+
+    applySidebarPrefs();
+    syncAccordionActiveGroup();
+  }
+
+  function syncAccordionActiveGroup() {
+    const groups = document.querySelectorAll(".sidebar .nav-fly-group");
+    groups.forEach((g) => {
+      const hasAct = Boolean(g.querySelector(".nav-item.active"));
+      if (g.classList.contains("has-active") !== hasAct) {
+        g.classList.toggle("has-active", hasAct);
+      }
+      if (hasAct && !g.classList.contains("is-open")) {
+        g.classList.add("is-open");
+        const tr = g.querySelector(".nav-fly-trigger");
+        if (tr && tr.getAttribute("aria-expanded") !== "true") {
+          tr.setAttribute("aria-expanded", "true");
+        }
+      }
+    });
+  }
+
+  function parseButtonMeta(btn, idx) {
+    const onclickStr = btn.getAttribute("onclick") || "";
+    let modKey = "";
+    let subKey = "";
+    const mSub = onclickStr.match(/setSub\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*\)/);
+    if (mSub) {
+      modKey = mSub[1];
+      subKey = mSub[2];
+    }
+
+    const numEl = btn.querySelector(".ts-wf-num, .kho-inner-tab-num");
+    const titleEl = btn.querySelector(".ts-wf-title, b");
+    const subEl = btn.querySelector(".ts-wf-sub, .kho-inner-tab-sub");
+
+    let num = numEl ? numEl.textContent.trim() : "";
+    let rawTitle = titleEl ? titleEl.textContent.trim() : btn.textContent.trim();
+    rawTitle = rawTitle.replace(/\s+/g, " ").trim();
+
+    if (!num) {
+      const mNum = rawTitle.match(/^(\d+)\.\s*(.+)$/);
+      if (mNum) {
+        num = mNum[1];
+        rawTitle = mNum[2].trim();
+      }
+    }
+
+    let badgeText = "";
+    let isAlert = false;
+    const mParen = rawTitle.match(/\s*\(([^()]{1,18})\)\s*$/);
+    if (mParen) {
+      badgeText = mParen[1].trim();
+      if (/đỏ|chờ|lỗi/i.test(badgeText)) isAlert = true;
+      rawTitle = rawTitle.slice(0, mParen.index).trim();
+    }
+
+    const subDesc = subEl ? subEl.textContent.replace(/\s+/g, " ").trim() : "";
+    const isActive = btn.classList.contains("active");
+
+    return {
+      index: idx,
+      btn,
+      modKey,
+      subKey,
+      specKey: modKey && subKey ? `${modKey}:${subKey}` : "",
+      num: num || String(idx + 1),
+      title: rawTitle,
+      badgeText,
+      isAlert,
+      subDesc,
+      isActive
+    };
+  }
+
+  function buildDropdownItems(meta) {
+    const spec = meta.specKey ? SUBMENU_SPECS[meta.specKey] : null;
+    if (spec) {
+      return { header: spec.header, items: spec.items };
+    }
+    const items = [];
+    if (meta.subDesc) {
+      const parts = meta.subDesc.split(/\s*[•|]\s*/).filter(Boolean);
+      parts.forEach((p, pi) => {
+        items.push({
+          label: p,
+          badge: pi === 0 && meta.badgeText ? meta.badgeText : "",
+          cls: pi === 0 ? "blue" : "",
+          find: p.slice(0, 18)
+        });
+      });
+    } else {
+      items.push({
+        label: `Mở mục ${meta.title}`,
+        badge: meta.badgeText || `Alt+${meta.index + 1}`,
+        cls: meta.badgeText ? "blue" : "plain",
+        find: ""
+      });
+    }
+    return { header: meta.title.toUpperCase(), items };
+  }
+
+  function closeAllDropdowns(exceptSlot) {
+    document.querySelectorAll(".w11-menu-slot.is-open").forEach((slot) => {
+      if (slot !== exceptSlot) slot.classList.remove("is-open");
+    });
+    document.querySelectorAll(".w11-filter-pop.is-open").forEach((p) => {
+      if (!exceptSlot || !exceptSlot.contains(p)) p.classList.remove("is-open");
+    });
+  }
+
+  function positionDropdown(slot) {
+    const dd = slot.querySelector(".w11-dropdown");
+    if (!dd) return;
+    dd.classList.remove("align-right");
+    const rect = slot.getBoundingClientRect();
+    const vw = window.innerWidth || 1280;
+    if (rect.left + 330 > vw - 14) {
+      dd.classList.add("align-right");
+    }
+  }
+
+  function focusSectionHint(hint) {
+    if (!hint) return;
+    const body = document.getElementById("content-body");
+    if (!body) return;
+    const needle = normVi(hint);
+    const candidates = body.querySelectorAll(".card, .card-title, h3, h4, label.field-label, .btn");
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      if (el.closest(".w11-menubar") || el.closest(".w11-orig-tabs-hidden")) continue;
+      if (normVi(el.textContent).includes(needle)) {
+        const target = el.closest(".card") || el;
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.remove("w11-target-flash");
+        void target.offsetWidth;
+        target.classList.add("w11-target-flash");
+        return;
+      }
+    }
+  }
+
+  function renderFilterResults(pop, query, currentBarMetas) {
+    const q = normVi(query);
+    const matches = [];
+    const seen = new Set();
+
+    (currentBarMetas || []).forEach((m) => {
+      const hay = normVi(`${m.title} ${m.subDesc} ${m.badgeText}`);
+      if (!q || hay.includes(q)) {
+        const key = `cur:${m.index}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          matches.push({
+            kind: "local",
+            title: `${m.num}. ${m.title}`,
+            badge: m.isActive ? "Đang mở" : "Mục này",
+            cls: m.isActive ? "ok" : "blue",
+            action: () => m.btn.click()
+          });
+        }
+      }
+    });
+
+    if (q.length >= 1) {
+      QUICK_JUMP_INDEX.forEach((item) => {
+        const hay = normVi(`${item.title} ${item.group} ${item.kw}`);
+        if (hay.includes(q)) {
+          const key = `glob:${item.mod}:${item.sub}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            matches.push({
+              kind: "global",
+              title: item.title,
+              badge: item.group,
+              cls: "",
+              action: () => {
+                if (window.GDNN_APP && typeof window.GDNN_APP.go === "function") {
+                  window.GDNN_APP.go(item.mod, item.sub || null);
+                }
+              }
+            });
+          }
+        }
+      });
+    }
+
+    if (!matches.length) {
+      pop.innerHTML = `<div class="w11-filter-empty">Không tìm thấy mục con phù hợp với "<b>${escHtml(query)}</b>"</div>`;
+      return [];
+    }
+
+    const top = matches.slice(0, 10);
+    pop.innerHTML =
+      `<div class="w11-dd-header"><span>KẾT QUẢ LỌC NHANH (${matches.length})</span><span class="w11-dd-shortcut-top">Enter mở</span></div>` +
+      top.map((it, idx) => `
+        <button type="button" class="w11-dd-item ${idx === 0 ? "is-selected" : ""}" data-fidx="${idx}">
+          <span class="w11-dd-left">
+            <span class="w11-dd-mark">${idx === 0 ? "➜" : "<span class=\"w11-dd-dot\"></span>"}</span>
+            <span>${escHtml(it.title)}</span>
+          </span>
+          <span class="w11-dd-badge ${escHtml(it.cls)}">${escHtml(it.badge)}</span>
+        </button>
+      `).join("");
+
+    pop.querySelectorAll(".w11-dd-item").forEach((b) => {
+      b.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        const i = Number(b.getAttribute("data-fidx"));
+        if (top[i]) {
+          pop.classList.remove("is-open");
+          top[i].action();
+        }
+      });
+    });
+    return top;
+  }
+
+  function enhanceSingleStrip(strip, isPrimaryBar) {
+    if (!strip || strip.dataset.w11Enhanced === "1") return;
+    if (strip.closest(".w11-menubar") || strip.closest("#modal-root") || strip.closest("#print-stage")) return;
+
+    const origBtns = Array.from(strip.children).filter((el) => el.tagName === "BUTTON");
+    if (origBtns.length < 2) return;
+
+    const extraLinks = Array.from(strip.children).filter((el) => el.tagName === "A");
+
+    strip.dataset.w11Enhanced = "1";
+    strip.classList.add("w11-orig-tabs-hidden");
+
+    const metas = origBtns.map((b, i) => parseButtonMeta(b, i));
+    const activeMeta = metas.find((m) => m.isActive) || metas[0];
+
+    const bar = document.createElement("div");
+    bar.className = "w11-menubar no-print" +
+      (isPrimaryBar ? " is-primary" : " is-secondary") +
+      (metas.length >= 7 ? " is-compact-row" : "");
+
+    const itemsWrap = document.createElement("div");
+    itemsWrap.className = "w11-menu-items";
+
+    metas.forEach((meta) => {
+      const slot = document.createElement("div");
+      slot.className = "w11-menu-slot";
+
+      const ddData = buildDropdownItems(meta);
+      const ddItemsHtml = ddData.items.map((di, didx) => {
+        if (di.sep) return `<div class="w11-dd-sep"></div>`;
+        const isSel = meta.isActive && didx === 0;
+        const badgeHtml = di.badge
+          ? `<span class="w11-dd-badge ${escHtml(di.cls || "")}">${escHtml(di.badge)}</span>`
+          : "";
+        return `
+          <button type="button" class="w11-dd-item ${isSel ? "is-selected" : ""}" data-find="${escHtml(di.find || "")}">
+            <span class="w11-dd-left">
+              <span class="w11-dd-mark">${isSel ? "✓" : "<span class=\"w11-dd-dot\"></span>"}</span>
+              <span>${escHtml(di.label)}</span>
+            </span>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join("");
+
+      const countHtml = meta.badgeText
+        ? `<span class="w11-menu-count ${meta.isAlert ? "is-alert" : ""}">${escHtml(meta.badgeText)}</span>`
+        : "";
+
+      slot.innerHTML = `
+        <button type="button" class="w11-menu-btn ${meta.isActive ? "is-active" : ""}" title="${escHtml(meta.subDesc || meta.title)} (Alt+${meta.index + 1})">
+          <span class="w11-menu-num">${escHtml(meta.num)}</span>
+          <span class="w11-menu-label">${escHtml(meta.title)}</span>
+          ${countHtml}
+          <span class="w11-chev-btn" data-toggle-dd="1" title="Mở menu sổ xuống mục con">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="w11-dropdown" role="menu">
+          <div class="w11-dd-header">
+            <span>${escHtml(ddData.header)}</span>
+            <span class="w11-dd-shortcut-top">Alt+${meta.index + 1}</span>
+          </div>
+          ${ddItemsHtml}
+        </div>
+      `;
+
+      const mainBtn = slot.querySelector(".w11-menu-btn");
+      const chevBtn = slot.querySelector(".w11-chev-btn");
+
+      chevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !slot.classList.contains("is-open");
+        closeAllDropdowns(slot);
+        if (willOpen) {
+          positionDropdown(slot);
+          slot.classList.add("is-open");
+        } else {
+          slot.classList.remove("is-open");
+        }
+      });
+
+      mainBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!meta.isActive) {
+          closeAllDropdowns();
+          meta.btn.click();
+        } else {
+          const willOpen = !slot.classList.contains("is-open");
+          closeAllDropdowns(slot);
+          if (willOpen) {
+            positionDropdown(slot);
+            slot.classList.add("is-open");
+          } else {
+            slot.classList.remove("is-open");
+          }
+        }
+      });
+
+      slot.addEventListener("mouseenter", () => {
+        const anyOpen = bar.querySelector(".w11-menu-slot.is-open");
+        if (anyOpen && anyOpen !== slot) {
+          closeAllDropdowns(slot);
+          positionDropdown(slot);
+          slot.classList.add("is-open");
+        }
+      });
+
+      slot.querySelectorAll(".w11-dd-item").forEach((ddBtn) => {
+        ddBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const hint = ddBtn.getAttribute("data-find") || "";
+          closeAllDropdowns();
+          if (!meta.isActive) {
+            pendingFocusHint = hint;
+            meta.btn.click();
+          } else if (hint) {
+            focusSectionHint(hint);
+          }
+        });
+      });
+
+      itemsWrap.appendChild(slot);
+    });
+
+    bar.appendChild(itemsWrap);
+
+    if (isPrimaryBar || extraLinks.length) {
+      const rightWrap = document.createElement("div");
+      rightWrap.className = "w11-menu-right";
+
+      if (isPrimaryBar) {
+        const modLabel = MODULE_LABELS[currentActiveModule] || "Phân hệ";
+        const crumb = document.createElement("div");
+        crumb.className = "w11-crumb";
+        crumb.title = `${modLabel} › ${activeMeta ? activeMeta.title : ""}`;
+        crumb.innerHTML = `<span>${escHtml(modLabel)}</span><span>›</span><b>${escHtml(activeMeta ? activeMeta.title : "")}</b>`;
+        rightWrap.appendChild(crumb);
+
+        const filterWrap = document.createElement("div");
+        filterWrap.className = "w11-filter-wrap";
+        filterWrap.innerHTML = `
+          <svg class="w11-filter-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" class="w11-filter-input" placeholder="Lọc nhanh mục con..." aria-label="Lọc nhanh mục con" autocomplete="off"/>
+          <div class="w11-filter-pop"></div>
+        `;
+        const fInput = filterWrap.querySelector(".w11-filter-input");
+        const fPop = filterWrap.querySelector(".w11-filter-pop");
+        let lastResults = [];
+
+        fInput.addEventListener("focus", () => {
+          closeAllDropdowns();
+          lastResults = renderFilterResults(fPop, fInput.value, metas);
+          fPop.classList.add("is-open");
+        });
+        fInput.addEventListener("input", () => {
+          lastResults = renderFilterResults(fPop, fInput.value, metas);
+          fPop.classList.add("is-open");
+        });
+        fInput.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            fPop.classList.remove("is-open");
+            fInput.blur();
+          } else if (e.key === "Enter" && lastResults.length) {
+            e.preventDefault();
+            fPop.classList.remove("is-open");
+            fInput.value = "";
+            lastResults[0].action();
+          }
+        });
+        fInput.addEventListener("blur", () => {
+          setTimeout(() => fPop.classList.remove("is-open"), 160);
+        });
+        rightWrap.appendChild(filterWrap);
+      }
+
+      extraLinks.forEach((aEl) => {
+        const cloneA = aEl.cloneNode(true);
+        cloneA.style.marginLeft = "0";
+        rightWrap.appendChild(cloneA);
+      });
+
+      bar.appendChild(rightWrap);
+    }
+
+    strip.insertAdjacentElement("beforebegin", bar);
+  }
+
+  function enhanceAllSubMenus() {
+    if (isEnhancing) return;
+    const body = document.getElementById("content-body");
+    if (!body) return;
+
+    const strips = Array.from(body.querySelectorAll(".ts-workflow-strip, .sub-tabs.sub-tabs-tiles, .sub-tabs, .kho-inner-tabs"))
+      .filter((el) => !el.dataset.w11Enhanced && !el.closest(".w11-menubar") && !el.closest("#modal-root"));
+
+    if (!strips.length) {
+      if (pendingFocusHint) {
+        const hint = pendingFocusHint;
+        pendingFocusHint = "";
+        setTimeout(() => focusSectionHint(hint), 70);
+      }
+      return;
+    }
+
+    isEnhancing = true;
+    if (bodyObserver) bodyObserver.disconnect();
+    try {
+      let hasPrimary = Boolean(body.querySelector(".w11-menubar.is-primary"));
+      strips.forEach((strip) => {
+        const isPrimary = !hasPrimary;
+        enhanceSingleStrip(strip, isPrimary);
+        if (strip.dataset.w11Enhanced === "1" && isPrimary) hasPrimary = true;
+      });
+    } finally {
+      isEnhancing = false;
+      if (bodyObserver && bodyElRef) {
+        bodyObserver.observe(bodyElRef, { childList: true, subtree: true });
+      }
+    }
+
+    if (pendingFocusHint) {
+      const hint = pendingFocusHint;
+      pendingFocusHint = "";
+      setTimeout(() => focusSectionHint(hint), 70);
+    }
+  }
+
+  function scheduleRefresh(modName) {
+    if (modName) currentActiveModule = modName;
+    syncAccordionActiveGroup();
+    if (refreshTimer) clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => {
+      refreshTimer = null;
+      enhanceAllSubMenus();
+    }, 10);
+  }
+
+  function bindGlobalEvents() {
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".w11-menu-slot") && !e.target.closest(".w11-filter-wrap")) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllDropdowns();
+        return;
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-9]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        const primaryStrip = document.querySelector("#content-body .w11-orig-tabs-hidden");
+        if (primaryStrip) {
+          const btns = Array.from(primaryStrip.children).filter((el) => el.tagName === "BUTTON");
+          if (btns[idx]) {
+            e.preventDefault();
+            closeAllDropdowns();
+            btns[idx].click();
+          }
+        }
+      }
+    });
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    initSidebarAccordion10C();
+    bindGlobalEvents();
+
+    bodyElRef = document.getElementById("content-body");
+    if (bodyElRef && typeof MutationObserver !== "undefined") {
+      bodyObserver = new MutationObserver(() => {
+        if (isEnhancing) return;
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => {
+          refreshTimer = null;
+          enhanceAllSubMenus();
+        }, 16);
+      });
+      bodyObserver.observe(bodyElRef, { childList: true, subtree: true });
+    }
+
+    enhanceAllSubMenus();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  const refresh = scheduleRefresh;
+
+  return {
+    init,
+    refresh,
+    closeAllDropdowns
+  };
+})();

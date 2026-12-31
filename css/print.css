@@ -1,0 +1,63 @@
+/* Chuẩn in A4 Nghị định 30/2020/NĐ-CP & In phôi chứng chỉ A4 ngang — KHÔNG in tiêu đề phần mềm hay đường dẫn file:/// */
+@media print {
+  html, body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .app-shell, .no-print, .modal-backdrop, .toast { display: none !important; }
+  #print-stage { display: block !important; width: 100%; }
+
+  .print-margin-frame { width: 100%; border-collapse: collapse !important; border: none !important; }
+  .print-margin-frame > thead > tr > td,
+  .print-margin-frame > tbody > tr > td,
+  .print-margin-frame > tfoot > tr > td { border: none !important; }
+  .print-margin-frame thead { display: table-header-group; }
+  .print-margin-frame tfoot { display: table-footer-group; }
+
+  .print-doc-sheet {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 13pt !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+  }
+  .print-doc-sheet h1, .print-doc-sheet h2, .print-doc-sheet h3 {
+    text-align: center !important;
+    margin: 4pt 0 !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+  .print-doc-sheet p {
+    margin: 3pt 0 !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+  .print-doc-sheet .indent {
+    text-indent: 1.0cm !important;
+    text-align: justify !important;
+  }
+  .print-doc-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+  .print-doc-sheet table th, .print-doc-sheet table td {
+    border: 0.75pt solid #000000 !important;
+    padding: 4pt 5pt !important;
+    vertical-align: top;
+  }
+  .print-doc-sheet table.no-border,
+  .print-doc-sheet table.no-border th,
+  .print-doc-sheet table.no-border td {
+    border: none !important;
+    padding: 2pt 4pt !important;
+  }
+
+  .cert-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cert-page:last-child { page-break-after: auto; break-after: auto; }
+  .cert-guide, .cert-guide-fail-banner, .hide-bg-on-print { display: none !important; }
+  .page-break { page-break-before: always; break-before: page; }
+}
