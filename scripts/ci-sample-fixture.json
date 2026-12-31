@@ -1,0 +1,3643 @@
+{
+  "version": "3.6.0",
+  "settings": {
+    "coQuanChuQuan": "SỞ GIÁO DỤC VÀ ĐÀO TẠO GIA LAI",
+    "tenDonVi": "TRUNG TÂM GDNN - GDTX HOÀI ÂN",
+    "diaChi": "Cơ sở 1: Hoài Ân — Cơ sở 2: Xã An Lão, tỉnh Gia Lai",
+    "diaDanh": "Gia Lai",
+    "diaDanhKy": "Hoài Ân",
+    "giamDoc": "Nguyễn Thanh Trực",
+    "chucVuGiamDoc": "GIÁM ĐỐC",
+    "phoGiamDoc": "Nguyễn Văn Tương",
+    "keToan": "Lê Thị Phước",
+    "toTruongChuyenMon": "Nguyễn Dạ Quế Minh",
+    "toTruongVPGV": "Nguyễn Diệp An",
+    "vanThu": "Lê Thị Thảo",
+    "giaoVienMacDinh": "Huỳnh Khánh Nhi",
+    "geminiApiKey": "",
+    "cloudEndpoint": "",
+    "cloudApiKey": "",
+    "lastSyncAt": null,
+    "signatures": {
+      "teacher": {
+        "name": "Huỳnh Khánh Nhi",
+        "role": "Giáo viên GDNN",
+        "imageData": ""
+      },
+      "deptHead": {
+        "name": "Nguyễn Dạ Quế Minh",
+        "role": "Tổ trưởng Tổ chuyên môn",
+        "imageData": ""
+      },
+      "approver": {
+        "name": "Nguyễn Văn Tương",
+        "role": "Phó Giám đốc / Cán bộ duyệt đề",
+        "imageData": ""
+      },
+      "director": {
+        "name": "Nguyễn Thanh Trực",
+        "role": "Giám đốc Trung tâm",
+        "imageData": ""
+      },
+      "toPho": {
+        "name": "Tổ phó Tổ chuyên môn",
+        "role": "Tổ phó Tổ chuyên môn",
+        "imageData": ""
+      }
+    },
+    "printers": [
+      {
+        "id": "epson_l310",
+        "name": "EPSON L310 Series (In màu phôi A4 ngang)",
+        "offsetX": 0,
+        "offsetY": 0,
+        "marginTop": 86,
+        "marginLeft": 13,
+        "marginRight": 12,
+        "marginBottom": 10
+      },
+      {
+        "id": "canon_2900",
+        "name": "Canon LBP 2900 (Khay tay A4 ngang)",
+        "offsetX": 0,
+        "offsetY": 0,
+        "marginTop": 86,
+        "marginLeft": 13,
+        "marginRight": 12,
+        "marginBottom": 10
+      },
+      {
+        "id": "hp_laser",
+        "name": "HP LaserJet Pro",
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "brother_2321d",
+        "name": "Brother HL-L2321D",
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "epson_l805",
+        "name": "Epson L805 (In màu phôi)",
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "selectedPrinterId": "canon_2900",
+    "certConfig": {
+      "topStart": 86,
+      "marginLeft": 13,
+      "marginRight": 12,
+      "marginBottom": 10,
+      "wordSignGap": 52,
+      "fontSize": 14,
+      "colGap": 0,
+      "signGap": 84,
+      "footerGap": 105,
+      "showPhotoBox": true,
+      "dataOnlyMode": false,
+      "bgHideOnPrint": true,
+      "bgOpacity": 0.5,
+      "bgImageDataUrl": "",
+      "useOrdinaryForTB": true
+    },
+    "customVocations": null,
+    "regFormTemplates": {
+      "canCuDonDK": "Quyết định 46/QĐ-TTg, ngày 28/9/2015 của Thủ tướng Chính phủ và Thông tư 152/TT-BTC ngày 17/10/2016 của Bộ Tài chính",
+      "canCuTroCap": "Quyết định số 46/2015/QĐ-TTg ngày 28/9/2015 của Thủ tướng Chính phủ, Thông tư 152/2016/TT-BTC và Nghị quyết số 39/2025/NQ-HĐND ngày 09/12/2025 của HĐND tỉnh Gia Lai",
+      "tenTrungTam": "Trung tâm GDNN-GDTX Hoài Ân",
+      "tinh": "Gia Lai"
+    },
+    "currentUserRole": "admin",
+    "signatureStyle": "image_only",
+    "supportAdminName": "Huỳnh Khánh Nhi",
+    "supportPhone": "0567477477"
+  },
+  "activeYearId": "2026-2027",
+  "years": [
+    {
+      "id": "2026-2027",
+      "label": "2026 - 2027",
+      "status": "Đang hoạt động",
+      "createdAt": "2026-07-15",
+      "lopList": [
+        {
+          "id": "L-TIAL-12-26",
+          "maLop": "TIAL.12.26",
+          "tenLop": "Kỹ năng sử dụng CNTT cơ bản — Thôn Hưng Nhơn, An Lão",
+          "ngheId": "cntt_co_ban",
+          "tenNgheVN": "Kỹ năng sử dụng CNTT cơ bản",
+          "tenNgheEN": "Basic skills of using information technology",
+          "phuLuc3966": 6,
+          "heDaoTao": "so_cap",
+          "trinhDo": "Sơ cấp bậc 1",
+          "hinhThucToChuc": "luu_dong",
+          "khoaHoc": "01/2026",
+          "diaDiem": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "ngayKhaiGiang": "2026-08-01",
+          "ngayBeGiang": "2026-11-01",
+          "soThang": 3,
+          "soNgayKeHoach": 60,
+          "soGioLT": 75,
+          "soGioTH": 480,
+          "soGioKT": 10,
+          "soGioChuNhiem": 65,
+          "giaoVienCN": "Huỳnh Khánh Nhi",
+          "giaoVienPhu": "Lê Thị Nhi",
+          "gioGV1": 291,
+          "gioGV2": 274,
+          "soQDMoLop": "68/QĐ-TTGDNN-GDTX",
+          "ngayQDMoLop": "2026-07-28",
+          "soQDHoiDongTN": "171/QĐ-TTGDNN-GDTX",
+          "soQDCongNhanTN": "172/QĐ-TTGDNN-GDTX",
+          "ngayQDCongNhanTN": "2026-11-06",
+          "soBaoCaoKetThuc": "239/BC-TTGDNN-GDTX",
+          "trangThai": "Đã hoàn thành — Sẵn sàng In Bằng",
+          "duToanConfig": {
+            "donGiaHoTroThucTe": 2000000,
+            "tuyenSinhHV": 200000,
+            "khaiBeGiangLan": 1000000,
+            "hoiDongTNNguoi": 200000,
+            "phoiBangCai": 40000,
+            "hoSoVPPBo": 60000,
+            "donGiaGioDayThucTe": 60000,
+            "chiPhiQuanLyLop": 2500000,
+            "chiPhiThietBi": 0,
+            "chiPhiVatTu": 10500000,
+            "chiPhiDienNang": 0,
+            "thuePhongThang": 1500000,
+            "vanChuyenLan": 0,
+            "hoTroTienAnNgay": 50000,
+            "hoTroDiLaiKhoa": 0
+          }
+        },
+        {
+          "id": "L-AIHA-01-26",
+          "maLop": "AIHA.01.26",
+          "tenLop": "Ứng dụng trí tuệ nhân tạo trong công việc — Cơ sở 1 Hoài Ân",
+          "ngheId": "ung_dung_ai",
+          "tenNgheVN": "Ứng dụng trí tuệ nhân tạo trong công việc",
+          "tenNgheEN": "Applying Artificial Intelligence in Work",
+          "phuLuc3966": 6,
+          "heDaoTao": "thuong_xuyen",
+          "trinhDo": "Đào tạo thường xuyên (< 3 tháng)",
+          "hinhThucToChuc": "tai_co_so",
+          "khoaHoc": "01/2026",
+          "diaDiem": "Cơ sở 1 — Trung tâm GDNN-GDTX Hoài Ân, tỉnh Gia Lai",
+          "ngayKhaiGiang": "2026-10-05",
+          "ngayBeGiang": "2026-10-25",
+          "soThang": 1,
+          "soNgayKeHoach": 15,
+          "soGioLT": 30,
+          "soGioTH": 84,
+          "soGioKT": 6,
+          "soGioChuNhiem": 15,
+          "giaoVienCN": "Huỳnh Khánh Nhi",
+          "giaoVienPhu": "",
+          "gioGV1": 120,
+          "gioGV2": 0,
+          "soQDMoLop": "145/QĐ-TTGDNN-GDTX",
+          "ngayQDMoLop": "2026-10-01",
+          "soQDHoiDongTN": "200/QĐ-TTGDNN-GDTX",
+          "soQDCongNhanTN": "201/QĐ-TTGDNN-GDTX",
+          "ngayQDCongNhanTN": "2026-10-28",
+          "soBaoCaoKetThuc": "255/BC-TTGDNN-GDTX",
+          "trangThai": "Đang đào tạo",
+          "duToanConfig": {
+            "donGiaHoTroThucTe": 1500000,
+            "tuyenSinhHV": 150000,
+            "khaiBeGiangLan": 500000,
+            "hoiDongTNNguoi": 150000,
+            "phoiBangCai": 40000,
+            "hoSoVPPBo": 50000,
+            "donGiaGioDayThucTe": 60000,
+            "chiPhiQuanLyLop": 1000000,
+            "chiPhiThietBi": 0,
+            "chiPhiVatTu": 1500000,
+            "chiPhiDienNang": 300000,
+            "thuePhongThang": 0,
+            "vanChuyenLan": 0,
+            "hoTroTienAnNgay": 50000,
+            "hoTroDiLaiKhoa": 0
+          }
+        }
+      ],
+      "hocVienList": [
+        {
+          "id": "HV-TIAL-01",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_01",
+          "hoDem": "Nguyễn Thị",
+          "ten": "Diệu",
+          "hoTen": "Nguyễn Thị Diệu",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "20/10/1990",
+          "cccd": "052190002870",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0910123456",
+          "hoTenBo": "Nguyễn Minh Tâm",
+          "hoTenMe": "Lê Thị Hiền",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.6,
+              "tx2": 7.4,
+              "dk1": 7.4,
+              "dk2": 7.4,
+              "ktkt": 7.4,
+              "tk": 7.4
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            }
+          ],
+          "soHieuCC": "SC260000239",
+          "soVaoSo": "01/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-02",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_02",
+          "hoDem": "Phạm Thị",
+          "ten": "Giai",
+          "hoTen": "Phạm Thị Giai",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "25/09/1987",
+          "cccd": "052187002878",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0910246912",
+          "hoTenBo": "Phạm Xuân Ất",
+          "hoTenMe": "Trương Thị Ánh Tuyết",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.2,
+              "tx2": 6.0,
+              "dk1": 6.0,
+              "dk2": 6.0,
+              "ktkt": 6.0,
+              "tk": 6.0
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.8,
+              "tx2": 6.6,
+              "dk1": 6.6,
+              "dk2": 6.6,
+              "ktkt": 6.6,
+              "tk": 6.6
+            }
+          ],
+          "soHieuCC": "SC260000240",
+          "soVaoSo": "02/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-03",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_03",
+          "hoDem": "Nguyễn Nhật",
+          "ten": "Hào",
+          "hoTen": "Nguyễn Nhật Hào",
+          "gioiTinh": "Nam",
+          "ngaySinh": "03/06/2011",
+          "cccd": "052211009616",
+          "danToc": "Kinh",
+          "hocVan": "5/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0910370368",
+          "hoTenBo": "Dương Thị Thanh Hằng",
+          "hoTenMe": "",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.8,
+              "tx2": 6.6,
+              "dk1": 6.6,
+              "dk2": 6.6,
+              "ktkt": 6.6,
+              "tk": 6.6
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.6,
+              "tx2": 6.4,
+              "dk1": 6.4,
+              "dk2": 6.4,
+              "ktkt": 6.4,
+              "tk": 6.4
+            }
+          ],
+          "soHieuCC": "SC260000241",
+          "soVaoSo": "03/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-04",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_04",
+          "hoDem": "Đinh Thị",
+          "ten": "Hằng",
+          "hoTen": "Đinh Thị Hằng",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "28/02/1997",
+          "cccd": "064197000359",
+          "danToc": "Bana",
+          "hocVan": "9/13",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0910493824",
+          "hoTenBo": "Đinh Văn Lương",
+          "hoTenMe": "Võ Thị An",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            }
+          ],
+          "soHieuCC": "SC260000242",
+          "soVaoSo": "04/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-05",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_05",
+          "hoDem": "Dương Thị Thanh",
+          "ten": "Hằng",
+          "hoTen": "Dương Thị Thanh Hằng",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "01/01/1975",
+          "cccd": "052175000659",
+          "danToc": "Kinh",
+          "hocVan": "5/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0910617280",
+          "hoTenBo": "Dương Thanh Tùng",
+          "hoTenMe": "Lê Thị Sáu",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 8.1,
+              "tx2": 7.9,
+              "dk1": 7.9,
+              "dk2": 7.9,
+              "ktkt": 7.9,
+              "tk": 7.9
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.8,
+              "tx2": 7.6,
+              "dk1": 7.6,
+              "dk2": 7.6,
+              "ktkt": 7.6,
+              "tk": 7.6
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.9,
+              "tx2": 7.7,
+              "dk1": 7.7,
+              "dk2": 7.7,
+              "ktkt": 7.7,
+              "tk": 7.7
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.9,
+              "tx2": 7.7,
+              "dk1": 7.7,
+              "dk2": 7.7,
+              "ktkt": 7.7,
+              "tk": 7.7
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.9,
+              "tx2": 7.7,
+              "dk1": 7.7,
+              "dk2": 7.7,
+              "ktkt": 7.7,
+              "tk": 7.7
+            }
+          ],
+          "soHieuCC": "SC260000243",
+          "soVaoSo": "05/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-06",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_06",
+          "hoDem": "Nguyễn Thị",
+          "ten": "Hệ",
+          "hoTen": "Nguyễn Thị Hệ",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "19/02/1986",
+          "cccd": "052186000941",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0910740736",
+          "hoTenBo": "Nguyễn Văn Thống",
+          "hoTenMe": "Bùi Thị Thu",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.8,
+              "tx2": 6.6,
+              "dk1": 6.6,
+              "dk2": 6.6,
+              "ktkt": 6.6,
+              "tk": 6.6
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            }
+          ],
+          "soHieuCC": "SC260000244",
+          "soVaoSo": "06/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-07",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_07",
+          "hoDem": "Lê Thị Diệu",
+          "ten": "Hiền",
+          "hoTen": "Lê Thị Diệu Hiền",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "27/07/1986",
+          "cccd": "052186015568",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0910864192",
+          "hoTenBo": "Lê Văn Mười",
+          "hoTenMe": "Nguyễn Thị Thạnh",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            }
+          ],
+          "soHieuCC": "SC260000245",
+          "soVaoSo": "07/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-08",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_08",
+          "hoDem": "Trịnh Thị",
+          "ten": "Hoà",
+          "hoTen": "Trịnh Thị Hoà",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "05/02/1990",
+          "cccd": "052190001102",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0910987648",
+          "hoTenBo": "Trịnh Hoài Phương",
+          "hoTenMe": "Nguyễn Thị Sương",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.0,
+              "tx2": 6.8,
+              "dk1": 6.8,
+              "dk2": 6.8,
+              "ktkt": 6.8,
+              "tk": 6.8
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.0,
+              "tx2": 6.8,
+              "dk1": 6.8,
+              "dk2": 6.8,
+              "ktkt": 6.8,
+              "tk": 6.8
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            }
+          ],
+          "soHieuCC": "SC260000246",
+          "soVaoSo": "08/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-09",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_09",
+          "hoDem": "Nguyễn Thị Thi",
+          "ten": "Kỷ",
+          "hoTen": "Nguyễn Thị Thi Kỷ",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "14/01/1992",
+          "cccd": "052192000990",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0911111104",
+          "hoTenBo": "Nguyễn Văn Đông",
+          "hoTenMe": "Phan Thị Quan",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.0,
+              "tx2": 6.8,
+              "dk1": 6.8,
+              "dk2": 6.8,
+              "ktkt": 6.8,
+              "tk": 6.8
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            }
+          ],
+          "soHieuCC": "SC260000247",
+          "soVaoSo": "09/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-10",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_10",
+          "hoDem": "Nguyễn Thị Bích",
+          "ten": "Lài",
+          "hoTen": "Nguyễn Thị Bích Lài",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "07/04/1992",
+          "cccd": "052192001867",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0911234560",
+          "hoTenBo": "",
+          "hoTenMe": "Nguyễn Thị Tính",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            }
+          ],
+          "soHieuCC": "SC260000248",
+          "soVaoSo": "10/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-11",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_11",
+          "hoDem": "Nguyễn Anh",
+          "ten": "Lâm",
+          "hoTen": "Nguyễn Anh Lâm",
+          "gioiTinh": "Nam",
+          "ngaySinh": "16/10/1993",
+          "cccd": "052093019532",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0911358016",
+          "hoTenBo": "Nguyễn Văn Trí",
+          "hoTenMe": "",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            }
+          ],
+          "soHieuCC": "SC260000249",
+          "soVaoSo": "11/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-12",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_12",
+          "hoDem": "Hồ Thị Mỹ",
+          "ten": "Lệ",
+          "hoTen": "Hồ Thị Mỹ Lệ",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "01/04/1989",
+          "cccd": "052189001041",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0911481472",
+          "hoTenBo": "Hồ Lý Phẩm",
+          "hoTenMe": "Trần Thị Thu",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.6,
+              "tx2": 7.4,
+              "dk1": 7.4,
+              "dk2": 7.4,
+              "ktkt": 7.4,
+              "tk": 7.4
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            }
+          ],
+          "soHieuCC": "SC260000250",
+          "soVaoSo": "12/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-13",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_13",
+          "hoDem": "Nguyễn Thị Diễm",
+          "ten": "Ly",
+          "hoTen": "Nguyễn Thị Diễm Ly",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "13/09/1993",
+          "cccd": "052193015574",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0911604928",
+          "hoTenBo": "Nguyễn Văn Tiếng",
+          "hoTenMe": "TrươngThij Mỹ Nương",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.8,
+              "tx2": 7.6,
+              "dk1": 7.6,
+              "dk2": 7.6,
+              "ktkt": 7.6,
+              "tk": 7.6
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            }
+          ],
+          "soHieuCC": "SC260000251",
+          "soVaoSo": "13/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-14",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_14",
+          "hoDem": "Lâm Oanh",
+          "ten": "Na",
+          "hoTen": "Lâm Oanh Na",
+          "gioiTinh": "Nam",
+          "ngaySinh": "01/01/1977",
+          "cccd": "084077000690",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0911728384",
+          "hoTenBo": "Lâm Rịnh",
+          "hoTenMe": "Trần Thị sát",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.0,
+              "tx2": 6.8,
+              "dk1": 6.8,
+              "dk2": 6.8,
+              "ktkt": 6.8,
+              "tk": 6.8
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.0,
+              "tx2": 5.8,
+              "dk1": 5.8,
+              "dk2": 5.8,
+              "ktkt": 5.8,
+              "tk": 5.8
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.8,
+              "tx2": 6.6,
+              "dk1": 6.6,
+              "dk2": 6.6,
+              "ktkt": 6.6,
+              "tk": 6.6
+            }
+          ],
+          "soHieuCC": "SC260000252",
+          "soVaoSo": "14/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-15",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_15",
+          "hoDem": "Nguyễn Công",
+          "ten": "Ninh",
+          "hoTen": "Nguyễn Công Ninh",
+          "gioiTinh": "Nam",
+          "ngaySinh": "01/08/1987",
+          "cccd": "052087000870",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0911851840",
+          "hoTenBo": "Nguyễn Bỗng",
+          "hoTenMe": "Vương Thị Sáu",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 8.1,
+              "tx2": 7.9,
+              "dk1": 7.9,
+              "dk2": 7.9,
+              "ktkt": 7.9,
+              "tk": 7.9
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 8.1,
+              "tx2": 7.9,
+              "dk1": 7.9,
+              "dk2": 7.9,
+              "ktkt": 7.9,
+              "tk": 7.9
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 8.2,
+              "tx2": 8.0,
+              "dk1": 8.0,
+              "dk2": 8.0,
+              "ktkt": 8.0,
+              "tk": 8.0
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.2,
+              "tx2": 7.0,
+              "dk1": 7.0,
+              "dk2": 7.0,
+              "ktkt": 7.0,
+              "tk": 7.0
+            }
+          ],
+          "soHieuCC": "SC260000253",
+          "soVaoSo": "15/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-16",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_16",
+          "hoDem": "Nguyễn Thị",
+          "ten": "Nga",
+          "hoTen": "Nguyễn Thị Nga",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "02/02/1972",
+          "cccd": "052172000721",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ cận nghèo",
+          "dienThoai": "0911975296",
+          "hoTenBo": "Nguyễn Thà",
+          "hoTenMe": "Nguyễn Thị Mẫn",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.1,
+              "tx2": 5.9,
+              "dk1": 5.9,
+              "dk2": 5.9,
+              "ktkt": 5.9,
+              "tk": 5.9
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.2,
+              "tx2": 6.0,
+              "dk1": 6.0,
+              "dk2": 6.0,
+              "ktkt": 6.0,
+              "tk": 6.0
+            }
+          ],
+          "soHieuCC": "SC260000254",
+          "soVaoSo": "16/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-17",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_17",
+          "hoDem": "Huỳnh Anh",
+          "ten": "Ngôn",
+          "hoTen": "Huỳnh Anh Ngôn",
+          "gioiTinh": "Nam",
+          "ngaySinh": "28/08/1992",
+          "cccd": "052092000547",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0912098752",
+          "hoTenBo": "Huỳnh Anh Dũng",
+          "hoTenMe": "Nguyễn Thị Lua",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.8,
+              "tx2": 7.6,
+              "dk1": 7.6,
+              "dk2": 7.6,
+              "ktkt": 7.6,
+              "tk": 7.6
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.9,
+              "tx2": 7.7,
+              "dk1": 7.7,
+              "dk2": 7.7,
+              "ktkt": 7.7,
+              "tk": 7.7
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            }
+          ],
+          "soHieuCC": "SC260000255",
+          "soVaoSo": "17/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-18",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_18",
+          "hoDem": "Nguyễn Văn",
+          "ten": "Phương",
+          "hoTen": "Nguyễn Văn Phương",
+          "gioiTinh": "Nam",
+          "ngaySinh": "10/10/1999",
+          "cccd": "052099007496",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0912222208",
+          "hoTenBo": "",
+          "hoTenMe": "Nguyễn Thị Hồng",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.8,
+              "tx2": 7.6,
+              "dk1": 7.6,
+              "dk2": 7.6,
+              "ktkt": 7.6,
+              "tk": 7.6
+            }
+          ],
+          "soHieuCC": "SC260000256",
+          "soVaoSo": "18/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-19",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_19",
+          "hoDem": "Nguyễn Trường",
+          "ten": "Quân",
+          "hoTen": "Nguyễn Trường Quân",
+          "gioiTinh": "Nam",
+          "ngaySinh": "04/08/1979",
+          "cccd": "052079000947",
+          "danToc": "Kinh",
+          "hocVan": "09/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0912345664",
+          "hoTenBo": "",
+          "hoTenMe": "Nguyễn Thị Tính",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            }
+          ],
+          "soHieuCC": "SC260000257",
+          "soVaoSo": "19/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-20",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_20",
+          "hoDem": "Nguyễn Anh",
+          "ten": "Sang",
+          "hoTen": "Nguyễn Anh Sang",
+          "gioiTinh": "Nam",
+          "ngaySinh": "16/10/1995",
+          "cccd": "052095004848",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0912469120",
+          "hoTenBo": "Nguyễn Văn Trí",
+          "hoTenMe": "",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.6,
+              "tx2": 6.4,
+              "dk1": 6.4,
+              "dk2": 6.4,
+              "ktkt": 6.4,
+              "tk": 6.4
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            }
+          ],
+          "soHieuCC": "SC260000258",
+          "soVaoSo": "20/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-21",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_21",
+          "hoDem": "Huỳnh Văn",
+          "ten": "Sáu",
+          "hoTen": "Huỳnh Văn Sáu",
+          "gioiTinh": "Nam",
+          "ngaySinh": "01/01/1970",
+          "cccd": "052070003219",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0912592576",
+          "hoTenBo": "",
+          "hoTenMe": "Nguyễn Thị Chiểu",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 8.1,
+              "tx2": 7.9,
+              "dk1": 7.9,
+              "dk2": 7.9,
+              "ktkt": 7.9,
+              "tk": 7.9
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 8.0,
+              "tx2": 7.8,
+              "dk1": 7.8,
+              "dk2": 7.8,
+              "ktkt": 7.8,
+              "tk": 7.8
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 8.2,
+              "tx2": 8.0,
+              "dk1": 8.0,
+              "dk2": 8.0,
+              "ktkt": 8.0,
+              "tk": 8.0
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.0,
+              "tx2": 6.8,
+              "dk1": 6.8,
+              "dk2": 6.8,
+              "ktkt": 6.8,
+              "tk": 6.8
+            }
+          ],
+          "soHieuCC": "SC260000259",
+          "soVaoSo": "21/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-22",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_22",
+          "hoDem": "Nguyễn Thị",
+          "ten": "Sen",
+          "hoTen": "Nguyễn Thị Sen",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "15/02/1976",
+          "cccd": "052176009293",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0912716032",
+          "hoTenBo": "",
+          "hoTenMe": "Nguyễn Thị Tư",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 60,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.0,
+              "tx2": 6.8,
+              "dk1": 6.8,
+              "dk2": 6.8,
+              "ktkt": 6.8,
+              "tk": 6.8
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.2,
+              "tx2": 6.0,
+              "dk1": 6.0,
+              "dk2": 6.0,
+              "ktkt": 6.0,
+              "tk": 6.0
+            }
+          ],
+          "soHieuCC": "SC260000260",
+          "soVaoSo": "22/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-23",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_23",
+          "hoDem": "Nguyễn Quốc",
+          "ten": "Tỉnh",
+          "hoTen": "Nguyễn Quốc Tỉnh",
+          "gioiTinh": "Nam",
+          "ngaySinh": "01/12/1998",
+          "cccd": "052098000643",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0912839488",
+          "hoTenBo": "Nguyễn Bảo Toàn",
+          "hoTenMe": "Hồ Thị Bích Trang",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 56,
+          "soGioNghiPhep": 16,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.1,
+              "tx2": 5.9,
+              "dk1": 5.9,
+              "dk2": 5.9,
+              "ktkt": 5.9,
+              "tk": 5.9
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            }
+          ],
+          "soHieuCC": "SC260000261",
+          "soVaoSo": "23/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-24",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_24",
+          "hoDem": "Nguyễn Văn",
+          "ten": "Tú",
+          "hoTen": "Nguyễn Văn Tú",
+          "gioiTinh": "Nam",
+          "ngaySinh": "10/09/1991",
+          "cccd": "052091000708",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0912962944",
+          "hoTenBo": "Nguyễn Văn Thanh",
+          "hoTenMe": "Trần Thị Thơ",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 56,
+          "soGioNghiPhep": 16,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.5,
+              "tx2": 6.3,
+              "dk1": 6.3,
+              "dk2": 6.3,
+              "ktkt": 6.3,
+              "tk": 6.3
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            }
+          ],
+          "soHieuCC": "SC260000262",
+          "soVaoSo": "24/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-25",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_25",
+          "hoDem": "Nguyễn Văn",
+          "ten": "Tuấn",
+          "hoTen": "Nguyễn Văn Tuấn",
+          "gioiTinh": "Nam",
+          "ngaySinh": "10/05/1987",
+          "cccd": "052087005806",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0913086400",
+          "hoTenBo": "Nguyễn Văn Thanh",
+          "hoTenMe": "Trần Thị Thơ",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 56,
+          "soGioNghiPhep": 16,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 6.4,
+              "tx2": 6.2,
+              "dk1": 6.2,
+              "dk2": 6.2,
+              "ktkt": 6.2,
+              "tk": 6.2
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 5.7,
+              "tx2": 5.5,
+              "dk1": 5.5,
+              "dk2": 5.5,
+              "ktkt": 5.5,
+              "tk": 5.5
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.7,
+              "tx2": 6.5,
+              "dk1": 6.5,
+              "dk2": 6.5,
+              "ktkt": 6.5,
+              "tk": 6.5
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            }
+          ],
+          "soHieuCC": "SC260000263",
+          "soVaoSo": "25/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-26",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_26",
+          "hoDem": "Nguyễn Thị Hồng",
+          "ten": "Thuỷ",
+          "hoTen": "Nguyễn Thị Hồng Thuỷ",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "16/12/1995",
+          "cccd": "052195000318",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0913209856",
+          "hoTenBo": "Nguyễn Văn Hiệp",
+          "hoTenMe": "Phan Thị Bé",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 56,
+          "soGioNghiPhep": 16,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 8.1,
+              "tx2": 7.9,
+              "dk1": 7.9,
+              "dk2": 7.9,
+              "ktkt": 7.9,
+              "tk": 7.9
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.8,
+              "tx2": 7.6,
+              "dk1": 7.6,
+              "dk2": 7.6,
+              "ktkt": 7.6,
+              "tk": 7.6
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            }
+          ],
+          "soHieuCC": "SC260000264",
+          "soVaoSo": "26/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-27",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_27",
+          "hoDem": "Nguyễn Thị Hồng",
+          "ten": "Thuý",
+          "hoTen": "Nguyễn Thị Hồng Thuý",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "25/10/2000",
+          "cccd": "052300000676",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0913333312",
+          "hoTenBo": "Nguyễn Xuân Hải",
+          "hoTenMe": "Nguyễn Thị Hồng Vi",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 56,
+          "soGioNghiPhep": 16,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 6.3,
+              "tx2": 6.1,
+              "dk1": 6.1,
+              "dk2": 6.1,
+              "ktkt": 6.1,
+              "tk": 6.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 6.2,
+              "tx2": 6.0,
+              "dk1": 6.0,
+              "dk2": 6.0,
+              "ktkt": 6.0,
+              "tk": 6.0
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 6.2,
+              "tx2": 6.0,
+              "dk1": 6.0,
+              "dk2": 6.0,
+              "ktkt": 6.0,
+              "tk": 6.0
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            }
+          ],
+          "soHieuCC": "SC260000265",
+          "soVaoSo": "27/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-28",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_28",
+          "hoDem": "Lê Văn",
+          "ten": "Trân",
+          "hoTen": "Lê Văn Trân",
+          "gioiTinh": "Nam",
+          "ngaySinh": "18/09/1981",
+          "cccd": "052081000763",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Hộ thoát nghèo 36 tháng",
+          "dienThoai": "0913456768",
+          "hoTenBo": "",
+          "hoTenMe": "Lê Thị Niềm",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 54,
+          "soGioNghiPhep": 24,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.2,
+              "tx2": 7.0,
+              "dk1": 7.0,
+              "dk2": 7.0,
+              "ktkt": 7.0,
+              "tk": 7.0
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.6,
+              "tx2": 7.4,
+              "dk1": 7.4,
+              "dk2": 7.4,
+              "ktkt": 7.4,
+              "tk": 7.4
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            }
+          ],
+          "soHieuCC": "SC260000266",
+          "soVaoSo": "28/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-29",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_29",
+          "hoDem": "Huỳnh Ngọc",
+          "ten": "Trí",
+          "hoTen": "Huỳnh Ngọc Trí",
+          "gioiTinh": "Nam",
+          "ngaySinh": "10/04/1991",
+          "cccd": "052091001541",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0913580224",
+          "hoTenBo": "Huỳnh Xuân Thứ",
+          "hoTenMe": "Đặng Thị Bình",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 54,
+          "soGioNghiPhep": 24,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            }
+          ],
+          "soHieuCC": "SC260000267",
+          "soVaoSo": "29/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-30",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_30",
+          "hoDem": "Nguyễn Minh",
+          "ten": "Trương",
+          "hoTen": "Nguyễn Minh Trương",
+          "gioiTinh": "Nam",
+          "ngaySinh": "15/12/1989",
+          "cccd": "052089004122",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0913703680",
+          "hoTenBo": "Nguyễn Bảy",
+          "hoTenMe": "Đào Thị Tiến",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 54,
+          "soGioNghiPhep": 24,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 8.0,
+              "tx2": 7.8,
+              "dk1": 7.8,
+              "dk2": 7.8,
+              "ktkt": 7.8,
+              "tk": 7.8
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 8.0,
+              "tx2": 7.8,
+              "dk1": 7.8,
+              "dk2": 7.8,
+              "ktkt": 7.8,
+              "tk": 7.8
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.2,
+              "tx2": 7.0,
+              "dk1": 7.0,
+              "dk2": 7.0,
+              "ktkt": 7.0,
+              "tk": 7.0
+            }
+          ],
+          "soHieuCC": "SC260000268",
+          "soVaoSo": "30/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-31",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_31",
+          "hoDem": "Bùi Văn",
+          "ten": "Trường",
+          "hoTen": "Bùi Văn Trường",
+          "gioiTinh": "Nam",
+          "ngaySinh": "26/07/2005",
+          "cccd": "052205001021",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0913827136",
+          "hoTenBo": "Bùi Văn Mân",
+          "hoTenMe": "Đỗ Thị Bích Cơ",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 54,
+          "soGioNghiPhep": 24,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.2,
+              "tx2": 7.0,
+              "dk1": 7.0,
+              "dk2": 7.0,
+              "ktkt": 7.0,
+              "tk": 7.0
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.3,
+              "tx2": 7.1,
+              "dk1": 7.1,
+              "dk2": 7.1,
+              "ktkt": 7.1,
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.7,
+              "tx2": 7.5,
+              "dk1": 7.5,
+              "dk2": 7.5,
+              "ktkt": 7.5,
+              "tk": 7.5
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 7.8,
+              "tx2": 7.6,
+              "dk1": 7.6,
+              "dk2": 7.6,
+              "ktkt": 7.6,
+              "tk": 7.6
+            }
+          ],
+          "soHieuCC": "SC260000269",
+          "soVaoSo": "31/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-TIAL-32",
+          "lopId": "L-TIAL-12-26",
+          "sbd": "TIAL.12.26_32",
+          "hoDem": "Phạm",
+          "ten": "Việt",
+          "hoTen": "Phạm Việt",
+          "gioiTinh": "Nam",
+          "ngaySinh": "24/01/1983",
+          "cccd": "052083001869",
+          "danToc": "Kinh",
+          "hocVan": "9/12",
+          "diaChi": "Thôn Hưng Nhơn, xã An Lão, tỉnh Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0913950592",
+          "hoTenBo": "Phạm Khiển",
+          "hoTenMe": "Nguyễn Thị Huề",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 54,
+          "soGioNghiPhep": 24,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 7.9,
+              "tx2": 7.7,
+              "dk1": 7.7,
+              "dk2": 7.7,
+              "ktkt": 7.7,
+              "tk": 7.7
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 7.4,
+              "tx2": 7.2,
+              "dk1": 7.2,
+              "dk2": 7.2,
+              "ktkt": 7.2,
+              "tk": 7.2
+            },
+            {
+              "ma": "MĐ 03",
+              "tx1": 7.5,
+              "tx2": 7.3,
+              "dk1": 7.3,
+              "dk2": 7.3,
+              "ktkt": 7.3,
+              "tk": 7.3
+            },
+            {
+              "ma": "MĐ 04",
+              "tx1": 7.1,
+              "tx2": 6.9,
+              "dk1": 6.9,
+              "dk2": 6.9,
+              "ktkt": 6.9,
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 05",
+              "tx1": 6.9,
+              "tx2": 6.7,
+              "dk1": 6.7,
+              "dk2": 6.7,
+              "ktkt": 6.7,
+              "tk": 6.7
+            }
+          ],
+          "soHieuCC": "SC260000270",
+          "soVaoSo": "32/QĐ.172.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-AI-01",
+          "lopId": "L-AIHA-01-26",
+          "sbd": "AIHA.01.26_01",
+          "hoDem": "Trần Văn",
+          "ten": "Hùng",
+          "hoTen": "Trần Văn Hùng",
+          "gioiTinh": "Nam",
+          "ngaySinh": "14/05/1995",
+          "cccd": "052095003412",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Thị trấn Tăng Bạt Hổ, xã Hoài Ân, Gia Lai",
+          "doiTuong": "Thu nhập thấp",
+          "dienThoai": "0914556781",
+          "hoTenBo": "Trần Minh",
+          "hoTenMe": "Nguyễn Lan",
+          "viecLamSauKhoa": "Ứng dụng tại đơn vị",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 15,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 8.5,
+              "tx2": 8.0,
+              "dk1": 8.5,
+              "dk2": 8.5,
+              "ktkt": 9.0,
+              "tk": 8.7
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 8.0,
+              "tx2": 8.5,
+              "dk1": 8.5,
+              "dk2": 8.0,
+              "ktkt": 8.5,
+              "tk": 8.4
+            }
+          ],
+          "soHieuCC": "DT260000001",
+          "soVaoSo": "01/QĐ.201.2026",
+          "daInBang": false
+        },
+        {
+          "id": "HV-AI-02",
+          "lopId": "L-AIHA-01-26",
+          "sbd": "AIHA.01.26_02",
+          "hoDem": "Lê Thị Kim",
+          "ten": "Oanh",
+          "hoTen": "Lê Thị Kim Oanh",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "22/09/1998",
+          "cccd": "052198007621",
+          "danToc": "Kinh",
+          "hocVan": "12/12",
+          "diaChi": "Xã Ân Tường, huyện Hoài Ân, Gia Lai",
+          "doiTuong": "Phụ nữ",
+          "dienThoai": "0983221902",
+          "hoTenBo": "Lê Thành",
+          "hoTenMe": "Võ Hương",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": false
+          },
+          "soNgayThucHoc": 15,
+          "soGioNghiPhep": 0,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tx1": 8.0,
+              "tx2": 8.0,
+              "dk1": 8.0,
+              "dk2": 8.5,
+              "ktkt": 8.5,
+              "tk": 8.3
+            },
+            {
+              "ma": "MĐ 02",
+              "tx1": 8.5,
+              "tx2": 8.0,
+              "dk1": 8.0,
+              "dk2": 8.5,
+              "ktkt": 8.5,
+              "tk": 8.4
+            }
+          ],
+          "soHieuCC": "DT260000002",
+          "soVaoSo": "02/QĐ.201.2026",
+          "daInBang": false
+        }
+      ],
+      "giaoAnList": [
+        {
+          "id": "GA-01",
+          "lopId": "L-TIAL-12-26",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 01",
+          "tenMoDun": "An toàn lao động và an ninh mạng",
+          "soGiaoAn": "01",
+          "loai": "tich_hop",
+          "tenBai": "Bài 1: An toàn lao động và bảo vệ môi trường trong sử dụng CNTT",
+          "baiHocTruoc": "Không",
+          "thoiLuongGio": 12,
+          "gioLT": 4,
+          "gioTH": 8,
+          "thoiGianOnDinh": 15,
+          "ngayThucHien": "từ ngày 01/08/2026 đến ngày 02/08/2026",
+          "ngaySoan": "2026-07-30",
+          "giaoVien": "Huỳnh Khánh Nhi",
+          "toTruong": "Nguyễn Dạ Quế Minh",
+          "mucTieuKienThuc": "Trình bày được khái niệm an toàn lao động, vệ sinh lao động; quy trình xử lý tai nạn cháy nổ, điện giật; các bệnh lý khi làm việc với máy tính và biện pháp bảo vệ môi trường (rác thải điện tử, tiết kiệm năng lượng).",
+          "mucTieuKyNang": "Thực hiện đúng tư thế ngồi làm việc với máy tính, xử lý tình huống sự cố chập điện và thiết lập các chế độ tiết kiệm năng lượng (Power Options) trên Windows.",
+          "mucTieuThaiDo": "Tuân thủ nghiêm ngặt quy định an toàn vệ sinh lao động, rèn luyện tính cẩn thận, chuyên nghiệp và trách nhiệm bảo vệ thiết bị, môi trường.",
+          "thietBi": "Giáo án, đề cương bài giảng, bảng quy trình thực hành, phiếu hướng dẫn thực hành, bảng sai hỏng thường gặp, phiếu đánh giá sản phẩm, phiếu bài tập.",
+          "bangThietBi": [
+            {
+              "stt": "01",
+              "ten": "Máy tính xách tay / Máy tính phòng thực hành",
+              "dvt": "Cái",
+              "sl": "32"
+            },
+            {
+              "stt": "02",
+              "ten": "Màn hình chiếu Tivi / Máy chiếu",
+              "dvt": "Cái",
+              "sl": "01"
+            },
+            {
+              "stt": "03",
+              "ten": "Bình chữa cháy mô hình & Bộ dụng cụ sơ cấp cứu",
+              "dvt": "Bộ",
+              "sl": "01"
+            }
+          ],
+          "hinhThuc": "Tập trung cả lớp lý thuyết & thao tác mẫu; thực hành cá nhân.",
+          "buocLenLop": [
+            {
+              "tt": "1",
+              "tieuDe": "Dẫn nhập",
+              "chiTietNoiDung": "Tạo tâm thế tích cực, dẫn dắt vào nội dung bài học mới.",
+              "gv": "- Chiếu slide tình huống sự cố điện phòng máy\n- Phát vấn & đặt vấn đề vào bài học",
+              "hs": "- Quan sát slide\n- Suy nghĩ và trả lời\n- Xác định nhiệm vụ bài học",
+              "phut": "15"
+            },
+            {
+              "tt": "2",
+              "tieuDe": "Giới thiệu chủ đề",
+              "chiTietNoiDung": "Tên bài học: Bài 1: An toàn lao động và bảo vệ môi trường trong sử dụng CNTT\nMục tiêu bài học (Kiến thức, Kỹ năng, Năng lực tự chủ và trách nhiệm)\nNội dung bài học",
+              "gv": "- Ghi tên bài học lên bảng\n- Trình chiếu Slide và phân tích mục tiêu\n- Phát bảng quy trình thực hành",
+              "hs": "- Ghi bài vào vở\n- Lắng nghe và ghi chép\n- Nhận bảng quy trình",
+              "phut": "15"
+            },
+            {
+              "tt": "3",
+              "tieuDe": "Giải quyết vấn đề",
+              "chiTietNoiDung": "",
+              "gv": "",
+              "hs": "",
+              "phut": "660"
+            },
+            {
+              "tt": "3.1",
+              "tieuDe": "Lý thuyết liên quan",
+              "chiTietNoiDung": "3.1.1. Khái niệm ATLĐ, VSLĐ, ATVSLĐ\n3.1.2. Xử lý tai nạn cháy nổ, điện giật\n3.1.3. Bệnh lý văn phòng & Bảo vệ môi trường, tiết kiệm điện (Power Options)",
+              "gv": "- Nêu vấn đề, diễn giải và đặt câu hỏi tương tác\n- Trình chiếu quy trình xử lý sự cố và thiết lập Power Options",
+              "hs": "- Quan sát, ghi chép và trả lời câu hỏi\n- Tiếp nhận thông tin quy trình thực hiện",
+              "phut": "210"
+            },
+            {
+              "tt": "3.2",
+              "tieuDe": "Trình tự thực hiện",
+              "chiTietNoiDung": "Gồm 4 bước:\n- Bước 1: Kiểm tra an toàn nguồn điện & khởi động máy\n- Bước 2: Điều chỉnh tư thế ngồi và khoảng cách mắt chuẩn (50-60 cm)\n- Bước 3: Mở Control Panel → Power Options thiết lập 3 chế độ năng lượng\n- Bước 4: Đóng ứng dụng, tắt máy (Shutdown) đúng quy trình",
+              "gv": "- Chiếu slide & video hướng dẫn từng bước\n- Diễn giải, thao tác mẫu trực tiếp\n- Mời học sinh thao tác thử và uốn nắn",
+              "hs": "- Quan sát giáo viên làm mẫu\n- Thực hiện thao tác thử và rút kinh nghiệm",
+              "phut": "90"
+            },
+            {
+              "tt": "3.3",
+              "tieuDe": "Sai hỏng thường gặp, nguyên nhân và biện pháp khắc phục",
+              "chiTietNoiDung": "- Ngồi sai tư thế, mắt quá sát màn hình\n- Chọn nhầm chế độ High Performance liên tục gây nóng máy\n- Rút điện trực tiếp khi chưa Shutdown",
+              "gv": "- Giới thiệu tình huống sai hỏng thường gặp\n- Yêu cầu học sinh nhận xét, phân tích nguyên nhân và biện pháp khắc phục",
+              "hs": "- Quan sát, thảo luận nêu lỗi sai và cách khắc phục\n- Lắng nghe và ghi chép",
+              "phut": "30"
+            },
+            {
+              "tt": "3.4",
+              "tieuDe": "Thực hành",
+              "chiTietNoiDung": "Thực hành điều chỉnh không gian làm việc, đóng vai xử lý sự cố và thiết lập Power Options trên máy tính cá nhân",
+              "gv": "- Phát phiếu hướng dẫn thực hành\n- Phân công vị trí máy tính\n- Quan sát, kịp thời uốn nắn sai hỏng",
+              "hs": "- Nhận phiếu, về vị trí máy\n- Thực hành theo bảng quy trình và hoàn thiện sản phẩm",
+              "phut": "300"
+            },
+            {
+              "tt": "3.5",
+              "tieuDe": "Đánh giá sản phẩm của người học",
+              "chiTietNoiDung": "- Học viên báo cáo kết quả thực hành trên máy tính cá nhân",
+              "gv": "- Đánh giá mẫu và tổ chức học sinh tự đánh giá theo Phiếu đánh giá\n- Nhận xét kết quả thực hiện thao tác",
+              "hs": "- Tự đánh giá thông qua phiếu đánh giá\n- Lắng nghe nhận xét và rút kinh nghiệm",
+              "phut": "30"
+            },
+            {
+              "tt": "4",
+              "tieuDe": "Kết thúc vấn đề",
+              "chiTietNoiDung": "a. Củng cố kiến thức\nb. Củng cố kỹ năng",
+              "gv": "- Phát phiếu kiểm tra trắc nghiệm củng cố (4 câu)\n- Nhấn mạnh những điểm cần lưu ý về an toàn điện và tiết kiệm năng lượng",
+              "hs": "- Nhận phiếu và hoàn thành 4 câu trắc nghiệm\n- Chú ý lắng nghe, ghi nhớ",
+              "phut": "20"
+            },
+            {
+              "tt": "5",
+              "tieuDe": "Hướng dẫn tự học",
+              "chiTietNoiDung": "Ôn tập Bài 1 và đọc trước Bài 2: An ninh mạng",
+              "gv": "- Cung cấp tài liệu tham khảo\n- Giao nhiệm vụ đọc trước Bài 2 trong Giáo trình MĐ 01",
+              "hs": "- Ghi chép nhiệm vụ tự học\n- Tắt máy, vệ sinh vị trí",
+              "phut": "10"
+            }
+          ],
+          "phuLuc1_ThucHanh": [
+            {
+              "tt": "1",
+              "buoc": "1. Kiểm tra an toàn & khởi động máy",
+              "pp": "Kiểm tra phích cắm, dây nguồn, bàn phím, chuột; bật nút nguồn Case và màn hình.",
+              "luuY": "Không dùng tay ướt chạm vào ổ cắm điện."
+            },
+            {
+              "tt": "2",
+              "buoc": "2. Điều chỉnh tư thế ngồi chuẩn",
+              "pp": "Lưng thẳng, chân chạm sàn, mắt ngang mép trên màn hình cách 50-60 cm.",
+              "luuY": "Tránh ngồi gù lưng hoặc ánh nắng chiếu thẳng màn hình."
+            },
+            {
+              "tt": "3",
+              "buoc": "3. Thiết lập chế độ tiết kiệm điện",
+              "pp": "Mở Control Panel → Power Options → chọn Balanced hoặc Power Saver phù hợp.",
+              "luuY": "Không bật High Performance khi chỉ làm văn phòng."
+            },
+            {
+              "tt": "4",
+              "buoc": "4. Tắt máy đúng quy trình",
+              "pp": "Lưu tệp tin, đóng ứng dụng → Start → Power → Shut down.",
+              "luuY": "Tuyệt đối không rút ngang phích điện khi máy đang chạy."
+            }
+          ],
+          "phuLuc2_SaiHong": [
+            {
+              "tt": "1",
+              "saiHong": "Đau mỏi vai gáy, khô mắt khi làm việc lâu",
+              "nguyenNhan": "Ngồi sai tư thế, đặt màn hình quá cao/gần, ít chớp mắt",
+              "khacPhuc": "Điều chỉnh ghế và màn hình chuẩn; nghỉ giải lao 5 phút sau mỗi 20-30 phút."
+            },
+            {
+              "tt": "2",
+              "saiHong": "Máy tính nóng nhanh, hao pin/điện năng",
+              "nguyenNhan": "Đặt chế độ High Performance liên tục",
+              "khacPhuc": "Chuyển về chế độ Balanced hoặc Power Saver trong Power Options."
+            },
+            {
+              "tt": "3",
+              "saiHong": "Lỗi hệ điều hành, mất dữ liệu đang soạn",
+              "nguyenNhan": "Tắt máy bằng cách rút dây nguồn hoặc bấm giữ nút cứng",
+              "khacPhuc": "Luôn lưu bài (Ctrl+S) và tắt bằng lệnh Shut down."
+            }
+          ],
+          "phuLuc3_TieuChi": [
+            {
+              "ten": "Kiểm tra an toàn nguồn điện và khởi động máy tính đúng quy trình",
+              "diem": "1.5"
+            },
+            {
+              "ten": "Thiết lập tư thế ngồi và khoảng cách quan sát màn hình đúng chuẩn",
+              "diem": "2.0"
+            },
+            {
+              "ten": "Thao tác mở Power Options và chuyển đổi đúng 3 chế độ năng lượng",
+              "diem": "2.5"
+            },
+            {
+              "ten": "Xác định được các sai hỏng, nguyên nhân, biện pháp khắc phục",
+              "diem": "1.0"
+            }
+          ],
+          "phuLuc4_TracNghiem": [
+            {
+              "q": "Câu 1. Khoảng cách an toàn từ mắt đến màn hình máy tính nên duy trì ở mức nào?",
+              "a": "20 - 30 cm",
+              "b": "50 - 60 cm",
+              "c": "80 - 90 cm",
+              "d": "10 - 15 cm"
+            },
+            {
+              "q": "Câu 2. Chế độ năng lượng nào trong Windows giúp tiết kiệm điện/pin tối đa?",
+              "a": "High Performance",
+              "b": "Power Saver",
+              "c": "Overclock",
+              "d": "Turbo Boost"
+            },
+            {
+              "q": "Câu 3. Khi phát hiện chập điện trong phòng máy, thao tác đầu tiên cần làm là gì?",
+              "a": "Dùng nước tạt ngay vào máy",
+              "b": "Ngắt cầu dao/Aptomat tổng và báo động",
+              "c": "Tiếp tục gõ văn bản",
+              "d": "Chạm tay trực tiếp kéo nạn nhân"
+            },
+            {
+              "q": "Câu 4. Cách xử lý rác thải điện tử đúng chuẩn bảo vệ môi trường là gì?",
+              "a": "Vứt chung với rác sinh hoạt",
+              "b": "Đốt ngoài trời",
+              "c": "Phân loại riêng và đưa tới điểm thu gom rác thải điện tử",
+              "d": "Chôn lấp tại vườn nhà"
+            }
+          ],
+          "signedByTeacher": true,
+          "signedByDeptHead": true,
+          "authHash": "GA01-SHA256-9A4CE102",
+          "nguonTaiLieu": [
+            "MD01+MD02_(ATLĐ_A-N-Mang)+TimhieuCNTT,SudungMTCB.docx"
+          ]
+        },
+        {
+          "id": "GA-02-1",
+          "lopId": "L-TIAL-12-26",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 01",
+          "tenMoDun": "An toàn lao động và an ninh mạng",
+          "soGiaoAn": "02.1",
+          "loai": "kiem_tra",
+          "tenBai": "BÀI KIỂM TRA ĐỊNH KỲ SỐ 1 (THỰC HÀNH)",
+          "baiHocTruoc": "Bài 2: An ninh mạng (tt)",
+          "thoiLuongGio": 1,
+          "gioLT": 0,
+          "gioTH": 1,
+          "ngayThucHien": "Ngày 06/08/2026",
+          "ngaySoan": "2026-08-04",
+          "giaoVien": "Huỳnh Khánh Nhi",
+          "toTruong": "Nguyễn Dạ Quế Minh",
+          "mucTieuKienThuc": "Hệ thống hóa và đánh giá mức độ tiếp thu các quy định an toàn lao động, vệ sinh công nghiệp, bảo vệ môi trường và quy trình vận hành thiết bị CNTT an toàn.",
+          "mucTieuKyNang": "Khởi động máy đúng quy trình an toàn; tạo thư mục Desktop theo SBD; thiết lập tư thế ngồi chuẩn; soạn file AnToan.docx nêu 3 nguyên tắc xử lý chập điện phòng máy và 2 biện pháp bảo vệ môi trường.",
+          "mucTieuThaiDo": "Có ý thức tự giác, nghiêm túc chấp hành quy chế kiểm tra; tuân thủ an toàn lao động và bảo vệ thiết bị phòng thực hành.",
+          "thietBi": "Giáo án, Đề kiểm tra định kỳ số 1 (bản in cho học viên), Bảng tiêu chí đánh giá (Rubric), Bảng điểm, Danh sách thi.",
+          "bangThietBi": [
+            {
+              "stt": "01",
+              "ten": "Máy tính để bàn / Laptop phòng máy",
+              "dvt": "Bộ",
+              "sl": "35",
+              "ghiChu": "Hoạt động tốt"
+            },
+            {
+              "stt": "02",
+              "ten": "Phần mềm Microsoft Word",
+              "dvt": "Bộ",
+              "sl": "35",
+              "ghiChu": "Đã cài đặt"
+            }
+          ],
+          "hinhThuc": "Tổ chức kiểm tra thực hành cá nhân trực tiếp trên máy tính tại phòng máy. Mỗi học viên thao tác độc lập trên một máy tính.",
+          "buocLenLop": [
+            {
+              "tt": "1",
+              "noiDung": "Dẫn nhập & Giới thiệu chủ đề",
+              "gv": "Nêu mục đích, yêu cầu và phạm vi đánh giá của bài kiểm tra định kỳ số 1 Mô đun 1.",
+              "hs": "Lắng nghe, nhận đề thi.",
+              "phut": 1
+            },
+            {
+              "tt": "2",
+              "noiDung": "Phổ biến quy chế",
+              "gv": "Phổ biến quy chế kiểm tra thực hành, thời gian làm bài, tiêu chí chấm điểm và quy định lưu bài vào thư mục Desktop SBD.",
+              "hs": "Điền đầy đủ thông tin Họ tên, SBD vào đề.",
+              "phut": 2
+            },
+            {
+              "tt": "3",
+              "noiDung": "Học viên làm bài thực hành",
+              "gv": "Giám sát phòng thi, quan sát thao tác, chấm tư thế ngồi và an toàn thiết bị.",
+              "hs": "Khởi động máy, tạo thư mục Desktop bằng SBD, thiết lập tư thế ngồi chuẩn, soạn thảo AnToan.docx (3 nguyên tắc chập điện + 2 giải pháp bảo vệ môi trường), tắt máy và vệ sinh vị trí.",
+              "phut": 45
+            },
+            {
+              "tt": "4",
+              "noiDung": "Thu bài và nhận xét",
+              "gv": "Nghiệm thu sản phẩm trực tiếp trên máy, thu lại đề thi có ghi nhận xét chấm điểm. Nhận xét chung tinh thần làm bài.",
+              "hs": "Nộp đề, ký tên danh sách nộp bài.",
+              "phut": 5
+            },
+            {
+              "tt": "5",
+              "noiDung": "Hướng dẫn tự học",
+              "gv": "Nhắc nhở ôn tập kiến thức bài 1 và chuẩn bị tài liệu cho các nội dung tiếp theo của Mô đun 1.",
+              "hs": "Lắng nghe và ghi chép.",
+              "phut": 2
+            }
+          ],
+          "signedByTeacher": true,
+          "signedByDeptHead": true,
+          "authHash": "GA021-SHA256-4F18B2C9",
+          "nguonTaiLieu": [
+            "Kiem_tra_modun_1.docx"
+          ]
+        }
+      ],
+      "giaoTrinhKho": [
+        {
+          "id": "GT-CNTT-01",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 01",
+          "tenFile": "MD01_ATLĐ_A-N-Mang.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD01-AnToanLaoDong-AnNinhMang.pdf",
+          "isFullOriginal": true,
+          "pages": 10,
+          "fileSizeLabel": "84 KB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD01_ATLĐ_A-N-Mang.docx (10 trang, đủ ảnh)"
+        },
+        {
+          "id": "GT-CNTT-02",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 02",
+          "tenFile": "MD02_TimhieuCNTT_SudungMTCB.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD02-TimHieuCNTT-MayTinhCoBan.pdf",
+          "isFullOriginal": true,
+          "pages": 42,
+          "fileSizeLabel": "1.81 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD02TimhieuCNTT,SudungMTCB.1.docx (42 trang, 43 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-03",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 03",
+          "tenFile": "MD03_XuLyVanBanCoBan_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD03-XuLyVanBan-BangTinh.pdf",
+          "isFullOriginal": true,
+          "pages": 49,
+          "fileSizeLabel": "2.09 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD03_XuLyVanBanCoBan_new.docx (49 trang, 96 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-04",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 04",
+          "tenFile": "MD04_SuDungTrinhChieuCoBan_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD04-SuDungTrinhChieuCoBan.pdf",
+          "isFullOriginal": true,
+          "pages": 35,
+          "fileSizeLabel": "1.38 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD04_SuDungTrinhChieuCoBan_new.docx (35 trang, 56 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-05",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 05",
+          "tenFile": "MD05_HT_SuDungInternet_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD05-SuDungInternet-TrangDienTu.pdf",
+          "isFullOriginal": true,
+          "pages": 51,
+          "fileSizeLabel": "2.50 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD05_HT_SuDungInternet_new.docx (51 trang, 93 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-FULL",
+          "ngheId": "cntt_co_ban",
+          "moDun": "Toàn khóa (MĐ 01–05)",
+          "tenFile": "GiaoTrinh_DayDu_CNTT_5Modun_2026.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/GiaoTrinh-TongHop-CNTT-5Modun-Full.pdf",
+          "isFullOriginal": true,
+          "pages": 187,
+          "fileSizeLabel": "7.76 MB",
+          "loai": "Giáo trình đầy đủ 5 MĐ",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Trọn bộ nguyên bản 5 Mô-đun (187 trang, 290 ảnh gốc — không cắt xén)"
+        }
+      ],
+      "certHistory": []
+    },
+    {
+      "id": "2025-2026",
+      "label": "2025 - 2026",
+      "status": "Đã lưu trữ",
+      "createdAt": "2025-08-10",
+      "lopList": [
+        {
+          "id": "L-CNAV-08-25",
+          "maLop": "CNAV.08.25",
+          "tenLop": "Kỹ năng sử dụng CNTT cơ bản — Thôn 1 An Trung, xã An Vinh",
+          "ngheId": "cntt_co_ban",
+          "tenNgheVN": "Kỹ năng sử dụng CNTT cơ bản",
+          "tenNgheEN": "Basic skills of using information technology",
+          "phuLuc3966": 6,
+          "heDaoTao": "so_cap",
+          "trinhDo": "Sơ cấp bậc 1",
+          "hinhThucToChuc": "luu_dong",
+          "khoaHoc": "01/2025",
+          "diaDiem": "Thôn 1 An Trung, xã An Vinh, tỉnh Gia Lai",
+          "ngayKhaiGiang": "2025-09-15",
+          "ngayBeGiang": "2025-12-25",
+          "soThang": 3,
+          "soNgayKeHoach": 60,
+          "soGioLT": 75,
+          "soGioTH": 480,
+          "soGioKT": 10,
+          "soGioChuNhiem": 65,
+          "giaoVienCN": "Huỳnh Khánh Nhi",
+          "giaoVienPhu": "",
+          "gioGV1": 565,
+          "gioGV2": 0,
+          "soQDMoLop": "52/QĐ-TTGDNN",
+          "ngayQDMoLop": "2025-09-10",
+          "soQDHoiDongTN": "84/QĐ-TTGDNN",
+          "soQDCongNhanTN": "85/QĐ-TTGDNN",
+          "ngayQDCongNhanTN": "2025-12-26",
+          "soBaoCaoKetThuc": "120/BC-TTGDNN",
+          "trangThai": "Đã cấp chứng chỉ",
+          "duToanConfig": {
+            "donGiaHoTroThucTe": 2000000,
+            "tuyenSinhHV": 200000,
+            "khaiBeGiangLan": 1000000,
+            "hoiDongTNNguoi": 200000,
+            "phoiBangCai": 40000,
+            "hoSoVPPBo": 60000,
+            "donGiaGioDayThucTe": 60000,
+            "chiPhiQuanLyLop": 2500000,
+            "chiPhiThietBi": 0,
+            "chiPhiVatTu": 10500000,
+            "chiPhiDienNang": 0,
+            "thuePhongThang": 1500000,
+            "vanChuyenLan": 0,
+            "hoTroTienAnNgay": 50000,
+            "hoTroDiLaiKhoa": 0
+          }
+        }
+      ],
+      "hocVienList": [
+        {
+          "id": "HV-25-01",
+          "lopId": "L-CNAV-08-25",
+          "sbd": "CNAV.08.25_01",
+          "hoDem": "Đinh Văn",
+          "ten": "Bác",
+          "hoTen": "Đinh Văn Bác",
+          "gioiTinh": "Nam",
+          "ngaySinh": "10/12/1997",
+          "cccd": "052097000663",
+          "danToc": "Hrê",
+          "hocVan": "9/12",
+          "diaChi": "Thôn 1 An Trung, xã An Vinh, Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0356112233",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 58,
+          "soGioNghiPhep": 8,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 03",
+              "tk": 7.2
+            },
+            {
+              "ma": "MĐ 04",
+              "tk": 7.4
+            },
+            {
+              "ma": "MĐ 05",
+              "tk": 7.2
+            }
+          ],
+          "soHieuCC": "SC250000001",
+          "soVaoSo": "01/QĐ.85.2025",
+          "daInBang": true
+        },
+        {
+          "id": "HV-25-02",
+          "lopId": "L-CNAV-08-25",
+          "sbd": "CNAV.08.25_02",
+          "hoDem": "Đinh Thị",
+          "ten": "Bô",
+          "hoTen": "Đinh Thị Bô",
+          "gioiTinh": "Nữ",
+          "ngaySinh": "01/05/1988",
+          "cccd": "052188015340",
+          "danToc": "Hrê",
+          "hocVan": "9/12",
+          "diaChi": "Thôn 1 An Trung, xã An Vinh, Gia Lai",
+          "doiTuong": "Hộ nghèo",
+          "dienThoai": "0356112244",
+          "viecLamSauKhoa": "Tự tạo việc làm",
+          "hoSoChecklist": {
+            "donDK": true,
+            "syll": true,
+            "camKet": true,
+            "donTroCap": true,
+            "cccd": true,
+            "minhChung": true
+          },
+          "soNgayThucHoc": 59,
+          "soGioNghiPhep": 4,
+          "soGioNghiKhongPhep": 0,
+          "diemModules": [
+            {
+              "ma": "MĐ 01",
+              "tk": 7.1
+            },
+            {
+              "ma": "MĐ 02",
+              "tk": 6.9
+            },
+            {
+              "ma": "MĐ 03",
+              "tk": 6.6
+            },
+            {
+              "ma": "MĐ 04",
+              "tk": 6.2
+            },
+            {
+              "ma": "MĐ 05",
+              "tk": 6.4
+            }
+          ],
+          "soHieuCC": "SC250000002",
+          "soVaoSo": "02/QĐ.85.2025",
+          "daInBang": true
+        }
+      ],
+      "giaoAnList": [],
+      "giaoTrinhKho": [
+        {
+          "id": "GT-CNTT-01",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 01",
+          "tenFile": "MD01_ATLĐ_A-N-Mang.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD01-AnToanLaoDong-AnNinhMang.pdf",
+          "isFullOriginal": true,
+          "pages": 10,
+          "fileSizeLabel": "84 KB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD01_ATLĐ_A-N-Mang.docx (10 trang, đủ ảnh)"
+        },
+        {
+          "id": "GT-CNTT-02",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 02",
+          "tenFile": "MD02_TimhieuCNTT_SudungMTCB.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD02-TimHieuCNTT-MayTinhCoBan.pdf",
+          "isFullOriginal": true,
+          "pages": 42,
+          "fileSizeLabel": "1.81 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD02TimhieuCNTT,SudungMTCB.1.docx (42 trang, 43 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-03",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 03",
+          "tenFile": "MD03_XuLyVanBanCoBan_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD03-XuLyVanBan-BangTinh.pdf",
+          "isFullOriginal": true,
+          "pages": 49,
+          "fileSizeLabel": "2.09 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD03_XuLyVanBanCoBan_new.docx (49 trang, 96 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-04",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 04",
+          "tenFile": "MD04_SuDungTrinhChieuCoBan_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD04-SuDungTrinhChieuCoBan.pdf",
+          "isFullOriginal": true,
+          "pages": 35,
+          "fileSizeLabel": "1.38 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD04_SuDungTrinhChieuCoBan_new.docx (35 trang, 56 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-05",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 05",
+          "tenFile": "MD05_HT_SuDungInternet_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD05-SuDungInternet-TrangDienTu.pdf",
+          "isFullOriginal": true,
+          "pages": 51,
+          "fileSizeLabel": "2.50 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD05_HT_SuDungInternet_new.docx (51 trang, 93 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-FULL",
+          "ngheId": "cntt_co_ban",
+          "moDun": "Toàn khóa (MĐ 01–05)",
+          "tenFile": "GiaoTrinh_DayDu_CNTT_5Modun_2026.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/GiaoTrinh-TongHop-CNTT-5Modun-Full.pdf",
+          "isFullOriginal": true,
+          "pages": 187,
+          "fileSizeLabel": "7.76 MB",
+          "loai": "Giáo trình đầy đủ 5 MĐ",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Trọn bộ nguyên bản 5 Mô-đun (187 trang, 290 ảnh gốc — không cắt xén)"
+        }
+      ],
+      "certHistory": []
+    },
+    {
+      "id": "2024-2025",
+      "label": "2024 - 2025",
+      "status": "Đã lưu trữ",
+      "createdAt": "2024-08-15",
+      "lopList": [],
+      "hocVienList": [],
+      "giaoAnList": [],
+      "giaoTrinhKho": [
+        {
+          "id": "GT-CNTT-01",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 01",
+          "tenFile": "MD01_ATLĐ_A-N-Mang.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD01-AnToanLaoDong-AnNinhMang.pdf",
+          "isFullOriginal": true,
+          "pages": 10,
+          "fileSizeLabel": "84 KB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD01_ATLĐ_A-N-Mang.docx (10 trang, đủ ảnh)"
+        },
+        {
+          "id": "GT-CNTT-02",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 02",
+          "tenFile": "MD02_TimhieuCNTT_SudungMTCB.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD02-TimHieuCNTT-MayTinhCoBan.pdf",
+          "isFullOriginal": true,
+          "pages": 42,
+          "fileSizeLabel": "1.81 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD02TimhieuCNTT,SudungMTCB.1.docx (42 trang, 43 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-03",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 03",
+          "tenFile": "MD03_XuLyVanBanCoBan_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD03-XuLyVanBan-BangTinh.pdf",
+          "isFullOriginal": true,
+          "pages": 49,
+          "fileSizeLabel": "2.09 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD03_XuLyVanBanCoBan_new.docx (49 trang, 96 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-04",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 04",
+          "tenFile": "MD04_SuDungTrinhChieuCoBan_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD04-SuDungTrinhChieuCoBan.pdf",
+          "isFullOriginal": true,
+          "pages": 35,
+          "fileSizeLabel": "1.38 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD04_SuDungTrinhChieuCoBan_new.docx (35 trang, 56 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-05",
+          "ngheId": "cntt_co_ban",
+          "moDun": "MĐ 05",
+          "tenFile": "MD05_HT_SuDungInternet_new.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/MD05-SuDungInternet-TrangDienTu.pdf",
+          "isFullOriginal": true,
+          "pages": 51,
+          "fileSizeLabel": "2.50 MB",
+          "loai": "Giáo trình gốc (PDF)",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Nguyên bản 100% từ MD05_HT_SuDungInternet_new.docx (51 trang, 93 ảnh)"
+        },
+        {
+          "id": "GT-CNTT-FULL",
+          "ngheId": "cntt_co_ban",
+          "moDun": "Toàn khóa (MĐ 01–05)",
+          "tenFile": "GiaoTrinh_DayDu_CNTT_5Modun_2026.pdf",
+          "pdfPath": "./assets/pdf-giao-trinh/GiaoTrinh-TongHop-CNTT-5Modun-Full.pdf",
+          "isFullOriginal": true,
+          "pages": 187,
+          "fileSizeLabel": "7.76 MB",
+          "loai": "Giáo trình đầy đủ 5 MĐ",
+          "capNhat": "2026-12-26",
+          "ghiChu": "Trọn bộ nguyên bản 5 Mô-đun (187 trang, 290 ảnh gốc — không cắt xén)"
+        }
+      ],
+      "certHistory": []
+    }
+  ],
+  "signingAuditLog": [
+    {
+      "id": "LOG-INIT-01",
+      "timestamp": "25/12/2026 09:15:00",
+      "actorName": "Huỳnh Khánh Nhi",
+      "actorRole": "Giáo viên",
+      "docCategory": "Giáo án",
+      "docId": "GA-01",
+      "docTitle": "GA 01 — Bài 1: An toàn lao động và bảo vệ môi trường trong sử dụng CNTT",
+      "classCode": "TIAL.12.26",
+      "yearId": "2026-2027",
+      "hash": "GA01-SHA256-9A4CE102",
+      "method": "Ký điện tử SHA-256 + PNG"
+    }
+  ],
+  "bookEdits": {},
+  "bookSignatures": {}
+}
