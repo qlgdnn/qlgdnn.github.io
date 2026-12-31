@@ -21,7 +21,7 @@
     caidat: "donvi"
   };
   const APP_VERSION = "v1.0.2";
-  const APP_BUILD_CODE = 30922;
+  const APP_BUILD_CODE = 30923;
   let activeClassId = "";
   let adminTaskDeptFilter = "all";
   let centerAuditSearch = "";
@@ -7193,78 +7193,200 @@
               </div>
 
               <!-- HÀNG THÔNG TIN CHUNG CỦA LỚP -->
-              <div class="grid grid-4" style="gap:8px;margin-bottom:11px;padding:9px 11px;background:#f8fafd;border:1px solid #d5e2f0;border-radius:9px;">
-                <div><label class="field-label">Ngày khai giảng</label><input id="ci-start" type="date" class="input" value="${esc(lop.ngayKhaiGiang || "")}"/></div>
-                <div><label class="field-label">Ngày bế giảng</label><input id="ci-end" type="date" class="input" value="${esc(lop.ngayBeGiang || "")}"/></div>
-                <div><label class="field-label">Địa điểm đào tạo</label><input id="ci-loc" class="input" value="${esc(lop.diaDiem || "")}"/></div>
-                <div><label class="field-label">Giáo viên chủ nhiệm</label><input id="ci-gv" class="input" value="${esc(lop.giaoVienCN || "")}"/></div>
+              <div class="ctr-common-bar">
+                <div class="ctr-common-bar-title">
+                  <span>📌 Thông tin chung của Lớp <b>${esc(lop.maLop)}</b></span>
+                  <span style="font-size:11px;color:#52667d;font-weight:500;">Đồng bộ tự động vào toàn bộ 7 biểu mẫu Mở lớp &amp; 5 biểu mẫu Kết thúc</span>
+                </div>
+                <div class="grid grid-4" style="gap:8px;">
+                  <div><label class="field-label">📅 Ngày khai giảng</label><input id="ci-start" type="date" class="input" value="${esc(lop.ngayKhaiGiang || "")}"/></div>
+                  <div><label class="field-label">📅 Ngày bế giảng</label><input id="ci-end" type="date" class="input" value="${esc(lop.ngayBeGiang || "")}"/></div>
+                  <div><label class="field-label">📍 Địa điểm đào tạo</label><input id="ci-loc" class="input" value="${esc(lop.diaDiem || "")}"/></div>
+                  <div><label class="field-label">👨‍🏫 Giáo viên chủ nhiệm</label><input id="ci-gv" class="input" value="${esc(lop.giaoVienCN || "")}"/></div>
+                </div>
               </div>
 
               <div class="ctr-init-grid">
-                <!-- CỘT 1: THÔNG SỐ ĐẦU VÀO HỒ SƠ MỞ LỚP (7 MẪU) -->
+                <!-- CỘT 1: TRÌNH TỰ MỞ LỚP (a → e) PHÂN NHÓM MÀU NỀN NHẸ -->
                 <div class="ctr-init-box is-open">
                   <div class="ctr-init-box-head">
-                    <b>📁 1. Thông số Hồ sơ Mở lớp (7 biểu mẫu NĐ 30)</b>
+                    <div>
+                      <b style="font-size:13.2px;color:#0e2652;">📁 1. Trình tự Hồ sơ Mở lớp (7 biểu mẫu NĐ 30)</b>
+                      <div style="font-size:11px;color:#52667d;margin-top:1px;">Xếp đúng thứ tự nghiệp vụ từ <b>a → e</b> khi mở một lớp nghề</div>
+                    </div>
                     <div style="display:flex;gap:5px;align-items:center;">
-                      <input id="ci-open-quickdate" class="input" style="width:118px;padding:3px 7px;font-size:11.5px;" placeholder="dd/mm/yyyy" title="Nhập 1 ngày chung để điền nhanh cho cả 7 biểu mẫu Mở lớp"/>
-                      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="GDNN_APP.centerQuickFillDates('opening')">⚡ Điền chung</button>
+                      <input id="ci-open-quickdate" class="input" style="width:112px;padding:3px 7px;font-size:11.5px;" placeholder="dd/mm/yyyy" title="Nhập 1 ngày chung để điền nhanh cho cả 7 biểu mẫu Mở lớp"/>
+                      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="GDNN_APP.centerQuickFillDates('opening')">⚡ Điền chung</button>
                     </div>
                   </div>
-                  <div class="grid grid-2" style="gap:7px;">
-                    <div><label class="field-label">Số QĐ Thành lập HĐ Tuyển sinh</label><input id="ci-so-hdts" class="input" value="${esc(gn("qd_hdts", lop.soQDHoiDongTS || "....../QĐ-TTGDNN-GDTX"))}"/></div>
-                    <div><label class="field-label">Ngày ký QĐ HĐ Tuyển sinh</label><input id="ci-dt-hdts" class="input" placeholder="VD: 01/10/2026" value="${esc(gd("qd_hdts", lop.ngayQDHoiDongTS))}"/></div>
-                    <div><label class="field-label">Ngày họp Biên bản xét tuyển</label><input id="ci-dt-bbxt" class="input" placeholder="VD: 03/10/2026" value="${esc(gd("bb_xettuyen", lop.ngayBienBanXetTuyen))}"/></div>
-                    <div><label class="field-label">Giờ họp Biên bản xét tuyển</label><input id="ci-gio-bbxt" class="input" placeholder="VD: 09h30" value="${esc((dm.bb_xettuyen && dm.bb_xettuyen.gioHop) || lop.gioBienBanXetTuyen || "09h30")}"/></div>
-                    <div><label class="field-label">Số QĐ Mở lớp, BQL &amp; GV</label><input id="ci-so-molop" class="input" value="${esc(gn("qd_molop", lop.soQDMoLop || "....../QĐ-TTGDNN-GDTX"))}"/></div>
-                    <div><label class="field-label">Ngày ký QĐ Mở lớp</label><input id="ci-dt-molop" class="input" placeholder="VD: 04/10/2026" value="${esc(gd("qd_molop", lop.ngayQDMoLop))}"/></div>
-                    <div><label class="field-label">Số Kế hoạch đào tạo</label><input id="ci-so-khdt" class="input" value="${esc(gn("kh_daotao", lop.soKeHoach || "....../KH-TTGDNN-GDTX"))}"/></div>
-                    <div><label class="field-label">Ngày ký Kế hoạch đào tạo</label><input id="ci-dt-khdt" class="input" placeholder="VD: 04/10/2026" value="${esc(gd("kh_daotao", lop.ngayKeHoach))}"/></div>
-                    <div><label class="field-label">Ngày ký Thời khóa biểu</label><input id="ci-dt-tkb" class="input" placeholder="VD: 05/10/2026" value="${esc(gd("tkb_lop", lop.ngayTKB))}"/></div>
-                    <div><label class="field-label">Ngày ký DS Trúng tuyển &amp; CT nghề</label><input id="ci-dt-dstt" class="input" placeholder="VD: 04/10/2026" value="${esc(gd("ds_trungtuyen", lop.ngayDSTrungTuyen))}"/></div>
+
+                  <div class="ctr-step-list">
+                    <!-- Mục a -->
+                    <div class="ctr-step-card tone-blue">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">a</span>
+                        <span class="ctr-step-title">Quyết định Thành lập Hội đồng Tuyển sinh</span>
+                        <span class="ctr-step-tag">Mẫu 1</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Số QĐ Thành lập HĐ Tuyển sinh</label><input id="ci-so-hdts" class="input" value="${esc(gn("qd_hdts", lop.soQDHoiDongTS || "....../QĐ-TTGDNN-GDTX"))}"/></div>
+                        <div><label class="field-label">Ngày ký QĐ (dd/mm/yyyy)</label><input id="ci-dt-hdts" class="input" placeholder="VD: 01/10/2026" value="${esc(gd("qd_hdts", lop.ngayQDHoiDongTS))}"/></div>
+                      </div>
+                    </div>
+
+                    <!-- Mục b -->
+                    <div class="ctr-step-card tone-teal">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">b</span>
+                        <span class="ctr-step-title">Họp Hội đồng &amp; Biên bản Xét tuyển học viên</span>
+                        <span class="ctr-step-tag">Mẫu 1b</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Ngày họp Biên bản xét tuyển</label><input id="ci-dt-bbxt" class="input" placeholder="VD: 03/10/2026" value="${esc(gd("bb_xettuyen", lop.ngayBienBanXetTuyen))}"/></div>
+                        <div><label class="field-label">Giờ họp Biên bản</label><input id="ci-gio-bbxt" class="input" placeholder="VD: 09h30" value="${esc((dm.bb_xettuyen && dm.bb_xettuyen.gioHop) || lop.gioBienBanXetTuyen || "09h30")}"/></div>
+                      </div>
+                    </div>
+
+                    <!-- Mục c -->
+                    <div class="ctr-step-card tone-indigo">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">c</span>
+                        <span class="ctr-step-title">Quyết định Mở lớp, Ban Quản lý &amp; Phân công GV</span>
+                        <span class="ctr-step-tag">Mẫu 2</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Số QĐ Mở lớp, BQL &amp; GV</label><input id="ci-so-molop" class="input" value="${esc(gn("qd_molop", lop.soQDMoLop || "....../QĐ-TTGDNN-GDTX"))}"/></div>
+                        <div><label class="field-label">Ngày ký QĐ Mở lớp</label><input id="ci-dt-molop" class="input" placeholder="VD: 04/10/2026" value="${esc(gd("qd_molop", lop.ngayQDMoLop))}"/></div>
+                      </div>
+                    </div>
+
+                    <!-- Mục d -->
+                    <div class="ctr-step-card tone-amber">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">d</span>
+                        <span class="ctr-step-title">Kế hoạch Đào tạo nghề (4 phần)</span>
+                        <span class="ctr-step-tag">Mẫu 3</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Số Kế hoạch đào tạo</label><input id="ci-so-khdt" class="input" value="${esc(gn("kh_daotao", lop.soKeHoach || "....../KH-TTGDNN-GDTX"))}"/></div>
+                        <div><label class="field-label">Ngày ký Kế hoạch đào tạo</label><input id="ci-dt-khdt" class="input" placeholder="VD: 04/10/2026" value="${esc(gd("kh_daotao", lop.ngayKeHoach))}"/></div>
+                      </div>
+                    </div>
+
+                    <!-- Mục e -->
+                    <div class="ctr-step-card tone-slate">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">e</span>
+                        <span class="ctr-step-title">Thời khóa biểu, DS Trúng tuyển &amp; Chương trình nghề</span>
+                        <span class="ctr-step-tag">Mẫu 0, 4, 5</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Ngày ký Thời khóa biểu</label><input id="ci-dt-tkb" class="input" placeholder="VD: 05/10/2026" value="${esc(gd("tkb_lop", lop.ngayTKB))}"/></div>
+                        <div><label class="field-label">Ngày ký DS Trúng tuyển &amp; CT nghề</label><input id="ci-dt-dstt" class="input" placeholder="VD: 04/10/2026" value="${esc(gd("ds_trungtuyen", lop.ngayDSTrungTuyen))}"/></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ctr-init-box-foot">
+                    <span style="font-size:11.5px;color:#475569;">Đủ <b>5 nhóm a → e</b> khớp toàn bộ 7 biểu mẫu Mở lớp</span>
+                    <button type="button" class="btn btn-primary btn-sm" style="font-weight:700;" onclick="GDNN_APP.centerCreateAndReviewDossier('${lop.id}','opening')">⚡ Tạo hồ sơ Mở lớp (7 mẫu) →</button>
                   </div>
                 </div>
 
-                <!-- CỘT 2: THÔNG SỐ ĐẦU VÀO HỒ SƠ KẾT THÚC (5 MẪU) & CẤP SỐ CHỨNG CHỈ -->
+                <!-- CỘT 2: TRÌNH TỰ KẾT THÚC LỚP (a → e) & CẤP SỐ CHỨNG CHỈ -->
                 <div class="ctr-init-box is-close">
                   <div class="ctr-init-box-head">
-                    <b>🏅 2. Thông số Hồ sơ Kết thúc (5 mẫu) &amp; Cấp Chứng chỉ</b>
+                    <div>
+                      <b style="font-size:13.2px;color:#0e2652;">🏅 2. Trình tự Hồ sơ Kết thúc (5 mẫu) &amp; Cấp Chứng chỉ</b>
+                      <div style="font-size:11px;color:#52667d;margin-top:1px;">Xếp đúng thứ tự nghiệp vụ từ <b>a → e</b> khi bế giảng &amp; cấp bằng</div>
+                    </div>
                     <div style="display:flex;gap:5px;align-items:center;">
-                      <input id="ci-close-quickdate" class="input" style="width:118px;padding:3px 7px;font-size:11.5px;" placeholder="dd/mm/yyyy" title="Nhập 1 ngày chung để điền nhanh cho cả 5 biểu mẫu Kết thúc"/>
-                      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="GDNN_APP.centerQuickFillDates('closing')">⚡ Điền chung</button>
+                      <input id="ci-close-quickdate" class="input" style="width:112px;padding:3px 7px;font-size:11.5px;" placeholder="dd/mm/yyyy" title="Nhập 1 ngày chung để điền nhanh cho cả 5 biểu mẫu Kết thúc"/>
+                      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="GDNN_APP.centerQuickFillDates('closing')">⚡ Điền chung</button>
                     </div>
-                  </div>
-                  <div class="grid grid-2" style="gap:7px;">
-                    <div><label class="field-label">Số QĐ 171 (Hội đồng xét TN)</label><input id="ci-so-qd171" class="input" value="${esc(gn("qd_hdtn", lop.soQDHoiDongTN || "171/QĐ-TTGDNN-GDTX"))}"/></div>
-                    <div><label class="field-label">Ngày ký QĐ 171</label><input id="ci-dt-qd171" class="input" placeholder="VD: 24/12/2026" value="${esc(gd("qd_hdtn", lop.ngayQDHoiDongTN))}"/></div>
-                    <div><label class="field-label">Ngày họp Biên bản xét CNTN</label><input id="ci-dt-bbtn" class="input" placeholder="VD: 25/12/2026" value="${esc(gd("bb_xettn", lop.ngayBienBanXetTN))}"/></div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-                      <div><label class="field-label">Giờ bắt đầu</label><input id="ci-gio-bbtn-start" class="input" placeholder="09h00" value="${esc((dm.bb_xettn && dm.bb_xettn.gioHop) || lop.gioBienBanXetTN || "09h00")}"/></div>
-                      <div><label class="field-label">Giờ kết thúc</label><input id="ci-gio-bbtn-end" class="input" placeholder="09h45" value="${esc((dm.bb_xettn && dm.bb_xettn.gioKetThuc) || lop.gioKetThucBienBanXetTN || "09h45")}"/></div>
-                    </div>
-                    <div><label class="field-label">Số QĐ 172 (Công nhận TN)</label><input id="ci-so-qd172" class="input" value="${esc(gn("qd_cntn", lop.soQDCongNhanTN || "172/QĐ-TTGDNN-GDTX"))}"/></div>
-                    <div><label class="field-label">Ngày ký QĐ 172</label><input id="ci-dt-qd172" class="input" placeholder="VD: 25/12/2026" value="${esc(gd("qd_cntn", lop.ngayQDCongNhanTN))}"/></div>
-                    <div><label class="field-label">Số Báo cáo 239 / KH Bế giảng</label><input id="ci-so-bc239" class="input" value="${esc(gn("bc_ketthuc", lop.soBaoCaoKetThuc || "239/BC-TTGDNN-GDTX"))}"/></div>
-                    <div><label class="field-label">Ngày ký BC 239 &amp; DS Tiền ăn</label><input id="ci-dt-bc239" class="input" placeholder="VD: 26/12/2026" value="${esc(gd("bc_ketthuc", lop.ngayBaoCaoKetThuc))}"/></div>
                   </div>
 
-                  <!-- KHUNG NHẬP SỐ VÀO SỔ & SỐ HIỆU CHỨNG CHỈ KHỚP ĐÚNG SỐ LƯỢNG HỌC VIÊN ĐẠT -->
-                  <div class="ctr-cert-range-box">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-                      <b style="font-size:12px;color:#065f46;">🎓 Cấp Số vào sổ &amp; Số hiệu Chứng chỉ (Tự khớp ${datCnt}/${students.length} HV đạt TN)</b>
-                      <span class="badge ${assignedCertCnt === datCnt && datCnt > 0 ? "badge-ok" : "badge-warn"}" style="font-size:10.5px;">${assignedCertCnt}/${datCnt} HV đã cấp số</span>
+                  <div class="ctr-step-list">
+                    <!-- Mục a -->
+                    <div class="ctr-step-card tone-blue">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">a</span>
+                        <span class="ctr-step-title">QĐ 171 — Thành lập Hội đồng Xét tốt nghiệp</span>
+                        <span class="ctr-step-tag">Mẫu 1</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Số QĐ 171 (Hội đồng xét TN)</label><input id="ci-so-qd171" class="input" value="${esc(gn("qd_hdtn", lop.soQDHoiDongTN || "171/QĐ-TTGDNN-GDTX"))}"/></div>
+                        <div><label class="field-label">Ngày ký QĐ 171</label><input id="ci-dt-qd171" class="input" placeholder="VD: 24/12/2026" value="${esc(gd("qd_hdtn", lop.ngayQDHoiDongTN))}"/></div>
+                      </div>
                     </div>
-                    <div class="grid grid-3" style="gap:6px;margin-bottom:6px;">
-                      <div><label class="field-label">Tiền tố Số vào sổ</label><input id="ci-book-pref" class="input" value="${esc(certBookPrefix)}" placeholder="VD: 2026/"/></div>
-                      <div><label class="field-label">Số vào sổ (Từ số)</label><input id="ci-book-start" type="number" min="1" class="input" value="${Number(certBookStart)}"/></div>
-                      <div><label class="field-label">Đến số (Tự khớp ${datCnt} HV)</label><input class="input" readonly style="background:#f1f5f9;font-weight:700;color:#065f46;" value="${datCnt > 0 ? esc(fmtSeq(certBookPrefix, certBookEnd, certBookPad)) : "—"}"/></div>
-                      <div><label class="field-label">Tiền tố Số hiệu CC</label><input id="ci-code-pref" class="input" value="${esc(certCodePrefix)}" placeholder="VD: SC "/></div>
-                      <div><label class="field-label">Số hiệu CC (Từ số)</label><input id="ci-code-start" type="number" min="1" class="input" value="${Number(certCodeStart)}"/></div>
-                      <div><label class="field-label">Đến số (Tự khớp ${datCnt} HV)</label><input class="input" readonly style="background:#f1f5f9;font-weight:700;color:#065f46;" value="${datCnt > 0 ? esc(fmtSeq(certCodePrefix, certCodeEnd, certCodePad)) : "—"}"/></div>
+
+                    <!-- Mục b -->
+                    <div class="ctr-step-card tone-teal">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">b</span>
+                        <span class="ctr-step-title">Họp Hội đồng &amp; Biên bản Xét công nhận tốt nghiệp</span>
+                        <span class="ctr-step-tag">Mẫu 2</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Ngày họp Biên bản xét CNTN</label><input id="ci-dt-bbtn" class="input" placeholder="VD: 25/12/2026" value="${esc(gd("bb_xettn", lop.ngayBienBanXetTN))}"/></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                          <div><label class="field-label">Giờ bắt đầu</label><input id="ci-gio-bbtn-start" class="input" placeholder="09h00" value="${esc((dm.bb_xettn && dm.bb_xettn.gioHop) || lop.gioBienBanXetTN || "09h00")}"/></div>
+                          <div><label class="field-label">Giờ kết thúc</label><input id="ci-gio-bbtn-end" class="input" placeholder="09h45" value="${esc((dm.bb_xettn && dm.bb_xettn.gioKetThuc) || lop.gioKetThucBienBanXetTN || "09h45")}"/></div>
+                        </div>
+                      </div>
                     </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#334155;">
-                      <span>Dải sổ: <b>${esc(bookRangePreview)}</b> • Số hiệu: <b>${esc(codeRangePreview)}</b></span>
-                      <button type="button" class="btn btn-success btn-sm" style="padding:3px 9px;font-weight:700;" onclick="GDNN_APP.centerAutoAssignCertNumbers('${lop.id}')">⚡ Cấp số tự động vào QĐ 172 &amp; Sổ gốc</button>
+
+                    <!-- Mục c -->
+                    <div class="ctr-step-card tone-indigo">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">c</span>
+                        <span class="ctr-step-title">QĐ 172 — Công nhận Tốt nghiệp &amp; Cấp Chứng chỉ</span>
+                        <span class="ctr-step-tag">Mẫu 3</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Số QĐ 172 (Công nhận TN)</label><input id="ci-so-qd172" class="input" value="${esc(gn("qd_cntn", lop.soQDCongNhanTN || "172/QĐ-TTGDNN-GDTX"))}"/></div>
+                        <div><label class="field-label">Ngày ký QĐ 172</label><input id="ci-dt-qd172" class="input" placeholder="VD: 25/12/2026" value="${esc(gd("qd_cntn", lop.ngayQDCongNhanTN))}"/></div>
+                      </div>
                     </div>
+
+                    <!-- Mục d -->
+                    <div class="ctr-step-card tone-amber">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">d</span>
+                        <span class="ctr-step-title">Báo cáo 239 Kết thúc &amp; DS Ký nhận Tiền ăn</span>
+                        <span class="ctr-step-tag">Mẫu 4, 5</span>
+                      </div>
+                      <div class="grid grid-2" style="gap:7px;">
+                        <div><label class="field-label">Số Báo cáo 239 / KH Bế giảng</label><input id="ci-so-bc239" class="input" value="${esc(gn("bc_ketthuc", lop.soBaoCaoKetThuc || "239/BC-TTGDNN-GDTX"))}"/></div>
+                        <div><label class="field-label">Ngày ký BC 239 &amp; DS Tiền ăn</label><input id="ci-dt-bc239" class="input" placeholder="VD: 26/12/2026" value="${esc(gd("bc_ketthuc", lop.ngayBaoCaoKetThuc))}"/></div>
+                      </div>
+                    </div>
+
+                    <!-- Mục e: Cấp Số vào sổ & Số hiệu Chứng chỉ -->
+                    <div class="ctr-step-card tone-emerald">
+                      <div class="ctr-step-head">
+                        <span class="ctr-step-badge">e</span>
+                        <span class="ctr-step-title">Cấp Số vào sổ &amp; Số hiệu Chứng chỉ (Tự khớp ${datCnt}/${students.length} HV đạt)</span>
+                        <span class="badge ${assignedCertCnt === datCnt && datCnt > 0 ? "badge-ok" : "badge-warn"}" style="font-size:10px;margin-left:auto;">${assignedCertCnt}/${datCnt} đã cấp</span>
+                      </div>
+                      <div class="grid grid-3" style="gap:6px;margin-bottom:6px;">
+                        <div><label class="field-label">Tiền tố Số vào sổ</label><input id="ci-book-pref" class="input" value="${esc(certBookPrefix)}" placeholder="VD: 2026/" oninput="GDNN_APP.centerLivePreviewCertRange(${datCnt}, ${certBookPad}, ${certCodePad})"/></div>
+                        <div><label class="field-label">Số vào sổ (Từ số)</label><input id="ci-book-start" type="number" min="1" class="input" value="${Number(certBookStart)}" oninput="GDNN_APP.centerLivePreviewCertRange(${datCnt}, ${certBookPad}, ${certCodePad})"/></div>
+                        <div><label class="field-label">Đến số (Khớp ${datCnt} HV)</label><input id="ci-book-end-pv" class="input" readonly style="background:#f1f5f9;font-weight:700;color:#065f46;" value="${datCnt > 0 ? esc(fmtSeq(certBookPrefix, certBookEnd, certBookPad)) : "—"}"/></div>
+                        <div><label class="field-label">Tiền tố Số hiệu CC</label><input id="ci-code-pref" class="input" value="${esc(certCodePrefix)}" placeholder="VD: SC " oninput="GDNN_APP.centerLivePreviewCertRange(${datCnt}, ${certBookPad}, ${certCodePad})"/></div>
+                        <div><label class="field-label">Số hiệu CC (Từ số)</label><input id="ci-code-start" type="number" min="1" class="input" value="${Number(certCodeStart)}" oninput="GDNN_APP.centerLivePreviewCertRange(${datCnt}, ${certBookPad}, ${certCodePad})"/></div>
+                        <div><label class="field-label">Đến số (Khớp ${datCnt} HV)</label><input id="ci-code-end-pv" class="input" readonly style="background:#f1f5f9;font-weight:700;color:#065f46;" value="${datCnt > 0 ? esc(fmtSeq(certCodePrefix, certCodeEnd, certCodePad)) : "—"}"/></div>
+                      </div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#334155;">
+                        <span id="ci-cert-range-summary">Dải sổ: <b>${esc(bookRangePreview)}</b> • Số hiệu: <b>${esc(codeRangePreview)}</b></span>
+                        <button type="button" class="btn btn-success btn-sm" style="padding:3px 9px;font-weight:700;" onclick="GDNN_APP.centerAutoAssignCertNumbers('${lop.id}')">⚡ Cấp số tự động vào QĐ 172 &amp; Sổ gốc</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ctr-init-box-foot">
+                    <span style="font-size:11.5px;color:#475569;">Đủ <b>5 nhóm a → e</b> khớp toàn bộ 5 biểu mẫu Kết thúc</span>
+                    <button type="button" class="btn btn-success btn-sm" style="font-weight:700;" onclick="GDNN_APP.centerCreateAndReviewDossier('${lop.id}','closing')">⚡ Tạo hồ sơ Kết thúc (5 mẫu) →</button>
                   </div>
                 </div>
               </div>
@@ -13795,6 +13917,27 @@
       tplHubCat = "phieudg";
       activeSubTab.caidat = "mauhoso";
       switchModule("caidat", "mauhoso");
+    },
+
+    centerLivePreviewCertRange(datCnt, bookPad = 3, codePad = 6) {
+      const cnt = Math.max(0, Number(datCnt) || 0);
+      const bPref = document.getElementById("ci-book-pref")?.value ?? "";
+      const bStart = Math.max(1, parseInt(document.getElementById("ci-book-start")?.value || "1", 10) || 1);
+      const cPref = document.getElementById("ci-code-pref")?.value ?? "";
+      const cStart = Math.max(1, parseInt(document.getElementById("ci-code-start")?.value || "1", 10) || 1);
+      const fmt = (p, n, pd) => `${p}${String(n).padStart(Math.max(1, Number(pd) || 1), "0")}`;
+      const bEnd = cnt > 0 ? bStart + cnt - 1 : bStart;
+      const cEnd = cnt > 0 ? cStart + cnt - 1 : cStart;
+      const bEndEl = document.getElementById("ci-book-end-pv");
+      const cEndEl = document.getElementById("ci-code-end-pv");
+      const sumEl = document.getElementById("ci-cert-range-summary");
+      if (bEndEl) bEndEl.value = cnt > 0 ? fmt(bPref, bEnd, bookPad) : "—";
+      if (cEndEl) cEndEl.value = cnt > 0 ? fmt(cPref, cEnd, codePad) : "—";
+      if (sumEl) {
+        const bTxt = cnt > 0 ? `${fmt(bPref, bStart, bookPad)} → ${fmt(bPref, bEnd, bookPad)}` : "Chưa có HV đạt TN";
+        const cTxt = cnt > 0 ? `${fmt(cPref, cStart, codePad)} → ${fmt(cPref, cEnd, codePad)}` : "Chưa có HV đạt TN";
+        sumEl.innerHTML = `Dải sổ: <b>${esc(bTxt)}</b> • Số hiệu: <b>${esc(cTxt)}</b>`;
+      }
     },
 
     centerQuickFillDates(kind = "opening") {

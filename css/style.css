@@ -4206,3 +4206,117 @@ body { font-size: 14.8px; line-height: 1.48; }
   cursor: pointer;
 }
 .ctr-forward-item:hover { background: #eff6ff; border-color: #93c5fd; }
+
+
+/* =========================================================================
+   THẺ NHÓM TRÌNH TỰ a → e MÀU NỀN NHẸ CHO BẢNG KHAI BÁO HỒ SƠ (v1.0.2-r4)
+   ========================================================================= */
+.ctr-common-bar {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #f4f8ff 0%, #f8fafc 100%);
+  border: 1px solid #cbdcf0;
+  border-left: 4px solid #1b5fb5;
+  border-radius: 10px;
+}
+.ctr-common-bar-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+  color: #0e2652;
+}
+.ctr-init-box {
+  display: flex;
+  flex-direction: column;
+}
+.ctr-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.ctr-step-card {
+  border-radius: 9px;
+  padding: 8px 10px 9px;
+  border: 1px solid #d7e2ef;
+  border-left-width: 4px;
+  transition: box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.ctr-step-card:hover {
+  box-shadow: 0 2px 8px rgba(14, 38, 82, 0.06);
+}
+.ctr-step-card.tone-blue    { background: #f2f7ff; border-color: #cfe0fa; border-left-color: #2563eb; }
+.ctr-step-card.tone-teal    { background: #f0fdfa; border-color: #bfece4; border-left-color: #0d9488; }
+.ctr-step-card.tone-indigo  { background: #f3f4ff; border-color: #d4d8fc; border-left-color: #4f46e5; }
+.ctr-step-card.tone-amber   { background: #fffbeb; border-color: #f6e0a5; border-left-color: #d97706; }
+.ctr-step-card.tone-slate   { background: #f6f8fb; border-color: #d6dfe9; border-left-color: #475569; }
+.ctr-step-card.tone-emerald { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #059669; }
+
+.ctr-step-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.ctr-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+  text-transform: lowercase;
+  background: #1b5fb5;
+}
+.ctr-step-card.tone-blue    .ctr-step-badge { background: #2563eb; }
+.ctr-step-card.tone-teal    .ctr-step-badge { background: #0d9488; }
+.ctr-step-card.tone-indigo  .ctr-step-badge { background: #4f46e5; }
+.ctr-step-card.tone-amber   .ctr-step-badge { background: #d97706; }
+.ctr-step-card.tone-slate   .ctr-step-badge { background: #475569; }
+.ctr-step-card.tone-emerald .ctr-step-badge { background: #059669; }
+
+.ctr-step-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0e2652;
+  line-height: 1.25;
+}
+.ctr-step-tag {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(14, 38, 82, 0.14);
+  color: #334155;
+  white-space: nowrap;
+}
+.ctr-step-card .field-label {
+  font-size: 11px;
+  margin-bottom: 3px;
+  color: #334155;
+}
+.ctr-step-card .input {
+  background: #ffffff;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.ctr-init-box-foot {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
