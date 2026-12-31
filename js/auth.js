@@ -787,6 +787,8 @@ window.GDNN_AUTH = (function () {
     user.passwordHash = hashPassword(newPass, newSalt);
     user.isDefaultPassword = false;
     user.mustChangePassword = !!isAdminReset;
+    if (isAdminReset) user.adminIssuedPass = String(newPass || "");
+    else user.adminIssuedPass = "";
     user.failedAttempts = 0;
     user.lockedUntil = 0;
     user._updatedAt = new Date().toISOString();
@@ -901,12 +903,14 @@ window.GDNN_AUTH = (function () {
       id: "USR-" + Date.now() + "-" + Math.floor(Math.random() * 999),
       username, fullName,
       title: String(opts.title || getRoleMeta(role).label).trim(),
+      zaloPhone: String(opts.zaloPhone || opts.phone || "").trim(),
       role,
       assignedClasses: role === "admin" ? ["ALL"] : assigned,
       permissions,
       expiryDate: String(opts.expiryDate || "").trim(),
       salt,
       passwordHash: hashPassword(opts.password, salt),
+      adminIssuedPass: String(opts.password || ""),
       isDefaultPassword: false,
       mustChangePassword: opts.mustChangePassword !== false,
       active: true,

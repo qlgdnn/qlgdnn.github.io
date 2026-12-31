@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ql-gdnn-hoaian-v1.0.2-r4';
+const CACHE_NAME = 'ql-gdnn-hoaian-v1.0.2-r5';
 const ASSETS = [
   './',
   './index.html',

@@ -2397,6 +2397,117 @@ ${wbRels}
     return await packMultiSheetXlsx(sheets);
   }
 
+
+  // =========================================================================
+  // 10. XUẤT EXCEL DANH SÁCH NGƯỜI DÙNG & TÀI KHOẢN (CHUẨN NĐ 30 • TÔ MÀU NHẸ THANH TIÊU ĐỀ)
+  // =========================================================================
+  async function buildStyledUserAccountsXlsx(settings, yearLabel, userRows = []) {
+    const s = settings || {};
+    const coQuan = String(s.coQuanChuQuan || "SỞ GIÁO DỤC VÀ ĐÀO TẠO GIA LAI").toUpperCase();
+    const donVi = String(s.tenDonVi || "TRUNG TÂM GDNN-GDTX HOÀI ÂN").toUpperCase();
+    const diaDanh = s.diaDanhKy || "Hoài Ân";
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = String(now.getFullYear());
+    const dateLine = `${diaDanh}, ngày ${dd} tháng ${mm} năm ${yyyy}`;
+    const list = Array.isArray(userRows) ? userRows : [];
+    const activeCnt = list.filter(u => u.active !== false).length;
+    const lockedCnt = list.length - activeCnt;
+
+    const rows = [
+      { r: 1, h: 19, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 4, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
+      { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 4, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
+      { r: 3, h: 8,  cells: [] },
+      { r: 4, h: 24, cells: [{ c: 0, v: "DANH SÁCH NGƯỜI DÙNG VÀ TÀI KHOẢN HỆ THỐNG QL-GDNN", s: 4 }] },
+      { r: 5, h: 19, cells: [{ c: 0, v: `Năm học ${yearLabel || "2026 - 2027"} • Địa chỉ truy cập: https://qlgdnn.github.io/ • Xuất ngày ${dd}/${mm}/${yyyy}`, s: 5 }] },
+      { r: 6, h: 8,  cells: [] },
+      // Thanh tiêu đề bảng tô màu xanh pastel nhẹ (s: 15 = fill #D9E8FB, bold center, thin border)
+      { r: 7, h: 30, cells: [
+        { c: 0, v: "STT", s: 15 },
+        { c: 1, v: "Họ và tên", s: 15 },
+        { c: 2, v: "Vai trò / Chức vụ", s: 15 },
+        { c: 3, v: "Tài khoản đăng nhập", s: 15 },
+        { c: 4, v: "Mật khẩu", s: 15 },
+        { c: 5, v: "SĐT / Zalo", s: 15 },
+        { c: 6, v: "Trạng thái", s: 15 }
+      ] }
+    ];
+
+    list.forEach((u, idx) => {
+      rows.push({
+        r: 8 + idx,
+        h: 22,
+        cells: [
+          { c: 0, v: idx + 1, t: "n", s: 8 },
+          { c: 1, v: u.fullName || "", s: 9 },
+          { c: 2, v: u.roleLabel || "", s: 9 },
+          { c: 3, v: u.username || "", s: 8 },
+          { c: 4, v: u.passwordDisplay || "", s: 9 },
+          { c: 5, v: u.zaloPhone || "", s: 8 },
+          { c: 6, v: u.statusText || "Hoạt động", s: 8 }
+        ]
+      });
+    });
+
+    const sumRow = 8 + list.length;
+    rows.push({
+      r: sumRow,
+      h: 22,
+      cells: [
+        { c: 0, v: `Tổng cộng: ${list.length} tài khoản (Đang hoạt động: ${activeCnt} • Đang khóa: ${lockedCnt})`, s: 19 },
+        { c: 1, v: "", s: 19 }, { c: 2, v: "", s: 19 }, { c: 3, v: "", s: 19 },
+        { c: 4, v: "", s: 19 }, { c: 5, v: "", s: 19 }, { c: 6, v: "", s: 19 }
+      ]
+    });
+
+    rows.push({
+      r: sumRow + 1,
+      h: 20,
+      cells: [{ c: 0, v: `* Ghi chú: Bảo mật danh sách này nội bộ. Người dùng đăng nhập tại https://qlgdnn.github.io/ và bấm "Đổi MK" ở lần đầu sử dụng.`, s: 6 }]
+    });
+
+    rows.push({
+      r: sumRow + 3,
+      h: 19,
+      cells: [
+        { c: 0, v: "", s: 1 },
+        { c: 4, v: dateLine, s: 5 }
+      ]
+    });
+    rows.push({
+      r: sumRow + 4,
+      h: 20,
+      cells: [
+        { c: 0, v: "NGƯỜI LẬP BIỂU (ADMIN)", s: 2 },
+        { c: 4, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }
+      ]
+    });
+    rows.push({
+      r: sumRow + 8,
+      h: 20,
+      cells: [
+        { c: 0, v: s.supportAdminName || "Huỳnh Khánh Nhi", s: 2 },
+        { c: 4, v: s.giamDoc || "Nguyễn Thanh Trực", s: 2 }
+      ]
+    });
+
+    const merges = [
+      "A1:C1", "E1:G1",
+      "A2:C2", "E2:G2",
+      "A4:G4", "A5:G5",
+      `A${sumRow}:G${sumRow}`,
+      `A${sumRow + 1}:G${sumRow + 1}`,
+      `A${sumRow + 3}:C${sumRow + 3}`, `E${sumRow + 3}:G${sumRow + 3}`,
+      `A${sumRow + 4}:C${sumRow + 4}`, `E${sumRow + 4}:G${sumRow + 4}`,
+      `A${sumRow + 8}:C${sumRow + 8}`, `E${sumRow + 8}:G${sumRow + 8}`
+    ];
+
+    const colWidths = [6, 25, 22, 22, 26, 17, 16];
+    const sheetXml = buildSheetXml(rows, colWidths, merges, { landscape: true });
+    return await packMultiSheetXlsx([{ name: "DS_TaiKhoan", xml: sheetXml }]);
+  }
+
   return {
     buildNativeExamDocx,
     buildNativeCertsDocx,
@@ -2409,6 +2520,7 @@ ${wbRels}
     buildStyledGrades11SheetsXlsx,
     buildStyledVppXlsx,
     buildStyledAdmittedListXlsx,
-    buildStyledStudyTimeTrackingXlsx
+    buildStyledStudyTimeTrackingXlsx,
+    buildStyledUserAccountsXlsx
   };
 })();

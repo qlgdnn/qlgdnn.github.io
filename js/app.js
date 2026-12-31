@@ -21,7 +21,7 @@
     caidat: "donvi"
   };
   const APP_VERSION = "v1.0.2";
-  const APP_BUILD_CODE = 30923;
+  const APP_BUILD_CODE = 30924;
   let activeClassId = "";
   let adminTaskDeptFilter = "all";
   let centerAuditSearch = "";
@@ -8838,6 +8838,7 @@
                   <div style="font-size:11.5px;color:#64748b;margin-top:3px;">
                     Tài khoản: <b style="font-family:monospace;color:#1b3452;">@${esc(activeU.username)}</b>
                     ${activeU.title ? ` • ${esc(activeU.title)}` : ""}
+                    ${activeU.zaloPhone ? ` • 📞 Zalo: <b>${esc(activeU.zaloPhone)}</b>` : ""}
                     ${activeU.expiryDate ? ` • Hạn: ${esc(activeU.expiryDate)}` : ""}
                   </div>
                 </div>
@@ -8853,6 +8854,7 @@
                       <option value="pho_giam_doc" ${activeU.role==="pho_giam_doc"?"selected":""}>Vai trò: Phó Giám đốc</option>
                       <option value="giam_doc" ${activeU.role==="giam_doc"?"selected":""}>Vai trò: Giám đốc</option>
                     </select>` : ""}
+                  <button class="btn btn-outline btn-sm" onclick="GDNN_APP.adminEditUserPhone('${activeU.id}')" title="Cập nhật SĐT / Zalo của tài khoản này để xuất Excel">📞 SĐT/Zalo</button>
                   <button class="btn btn-primary btn-sm" onclick="GDNN_APP.openHandoverModal('${activeU.id}')" title="Lấy Link kích hoạt &amp; Mã gửi Zalo cho giáo viên">Cấp Link / Mã</button>
                   <button class="btn btn-amber btn-sm" onclick="GDNN_APP.openAdminResetPasswordModal('${activeU.id}')" title="Đặt lại mật khẩu mới">Đặt lại MK</button>
                   ${!isMe ? `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.adminToggleUserActive('${activeU.id}')">${activeU.active ? "Khóa TK" : "Mở khóa"}</button>` : ""}
@@ -9128,6 +9130,7 @@
               <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#1b3452;cursor:pointer;background:#f3f7fc;padding:5px 9px;border-radius:8px;border:1px solid #cbd9ea;">
                 <input type="checkbox" ${auth.requireLogin !== false ? "checked" : ""} onchange="GDNN_APP.toggleRequireLogin(this.checked)"/> Bắt buộc đăng nhập
               </label>
+              <button class="btn btn-success btn-sm" style="font-weight:700;" onclick="GDNN_APP.exportAdminUsersExcel()" title="Xuất file Excel chuẩn NĐ 30 danh sách người dùng (STT, Họ tên, Tài khoản, Mật khẩu, SĐT Zalo)">📊 Xuất Excel DS Tài khoản (.xlsx)</button>
             </div>
           </div>
 
@@ -18896,6 +18899,10 @@
             <input id="nu-title" class="input" value="Giáo viên giảng dạy"/>
           </div>
           <div>
+            <label class="field-label">Số điện thoại / Zalo</label>
+            <input id="nu-phone" class="input" placeholder="VD: 0987654321"/>
+          </div>
+          <div>
             <label class="field-label">Mật khẩu khởi tạo (tối thiểu 6 ký tự)</label>
             <div style="display:flex;gap:5px;">
               <input id="nu-pass" class="input" style="flex:1;" value="${esc(genPass)}"/>
@@ -18936,6 +18943,7 @@
       const username = (document.getElementById("nu-username")?.value || "").trim();
       const fullName = (document.getElementById("nu-fullname")?.value || "").trim();
       const title = (document.getElementById("nu-title")?.value || "").trim();
+      const zaloPhone = (document.getElementById("nu-phone")?.value || "").trim();
       const password = document.getElementById("nu-pass")?.value || "";
       const role = document.getElementById("nu-role")?.value || "teacher";
       const expiryDate = document.getElementById("nu-expiry")?.value || "";
@@ -18950,7 +18958,7 @@
       }
 
       const res = window.GDNN_AUTH.createSubAccount(state, {
-        username, fullName, title, password, role, expiryDate, mustChangePassword,
+        username, fullName, title, zaloPhone, password, role, expiryDate, mustChangePassword,
         assignedClasses: pickedCls.length ? pickedCls : ["ALL"],
         permissions: basePerms
       });
@@ -19559,6 +19567,7 @@
       const username = (document.getElementById("nu-username")?.value || "").trim();
       const fullName = (document.getElementById("nu-fullname")?.value || "").trim();
       const title = (document.getElementById("nu-title")?.value || "").trim();
+      const zaloPhone = (document.getElementById("nu-phone")?.value || "").trim();
       const password = document.getElementById("nu-pass")?.value || "";
       const role = document.getElementById("nu-role")?.value || "teacher";
       const expiryDate = document.getElementById("nu-expiry")?.value || "";
@@ -19568,7 +19577,7 @@
       const permissions = this.readPermForm("nu");
 
       const res = window.GDNN_AUTH.createSubAccount(state, {
-        username, fullName, title, password, role, expiryDate, mustChangePassword,
+        username, fullName, title, zaloPhone, password, role, expiryDate, mustChangePassword,
         assignedClasses: pickedCls.length ? pickedCls : ["ALL"],
         permissions
       });
@@ -19807,7 +19816,7 @@
       const token = window.GDNN_AUTH.buildTeacherInviteToken(state, u);
       const baseUrl = location.protocol.startsWith("http")
         ? `${location.origin}${location.pathname}`
-        : "https://huynhkhanhnhi.github.io/QL-GDNN-HoaiAn/";
+        : "https://qlgdnn.github.io/";
       const magicLink = `${baseUrl}?invite=${encodeURIComponent(token)}`;
       const zaloMsg =
         `[QL-GDNN HOÀI ÂN] Cấp tài khoản Giáo viên:\n` +
@@ -19992,6 +20001,88 @@
           toast("Bảng gdnn_users trên Supabase hiện đang trống.", "warn");
         }
       } catch (err) { toast("Lỗi tải từ Supabase: " + err.message, "err"); }
+    },
+
+    async adminEditUserPhone(userId) {
+      if (!window.GDNN_AUTH.isAdmin(currentUser)) return toast("Chỉ Admin mới có quyền cập nhật thông tin tài khoản!", "err");
+      const u = (state.auth.users || []).find(x => x.id === userId);
+      if (!u) return;
+      const curPhone = u.zaloPhone || u.phone || "";
+      const nv = prompt(`Nhập Số điện thoại / Zalo cho ${u.fullName} (@${u.username}):`, curPhone);
+      if (nv === null) return;
+      u.zaloPhone = String(nv || "").trim();
+      if (Array.isArray(state.staffList)) {
+        const st = state.staffList.find(s =>
+          (s.username && String(s.username).toLowerCase() === String(u.username || "").toLowerCase()) ||
+          (s.hoTen && String(s.hoTen).trim().toLowerCase() === String(u.fullName || "").trim().toLowerCase())
+        );
+        if (st && u.zaloPhone) {
+          st.dienThoai = u.zaloPhone;
+          st._updatedAt = new Date().toISOString();
+        }
+      }
+      u._updatedAt = new Date().toISOString();
+      await save();
+      renderCurrentModule();
+      toast(`📞 Đã lưu SĐT / Zalo (${u.zaloPhone || "trống"}) cho ${u.fullName}!`, "ok");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    async exportAdminUsersExcel() {
+      if (!window.GDNN_AUTH.isAdmin(currentUser)) return toast("🔒 Chỉ Quản trị viên (Admin) mới có quyền xuất danh sách tài khoản!", "err");
+      const auth = window.GDNN_AUTH.ensureAuthState(state);
+      const users = auth.users || [];
+      if (!users.length) return toast("Chưa có tài khoản nào để xuất!", "warn");
+      const savedAccs = (window.GDNN_AUTH.getSavedAccounts && window.GDNN_AUTH.getSavedAccounts()) || [];
+      const staffArr = Array.isArray(state.staffList) ? state.staffList : [];
+      const y = getActiveYear();
+
+      const rows = users.map(u => {
+        const rm = window.GDNN_AUTH.getRoleMeta(u.role);
+        const uLow = String(u.username || "").trim().toLowerCase();
+        const nLow = String(u.fullName || "").trim().toLowerCase();
+        const staffMatch = staffArr.find(s =>
+          (s.username && String(s.username).trim().toLowerCase() === uLow) ||
+          (s.hoTen && String(s.hoTen).trim().toLowerCase() === nLow)
+        );
+        let phone = String(u.zaloPhone || u.phone || (staffMatch && staffMatch.dienThoai) || "").trim();
+        if (!phone && uLow === "admin") {
+          phone = String((auth.admin2FA && auth.admin2FA.zaloPhone) || (state.settings && state.settings.supportPhone) || "0567477477").trim();
+        }
+        const savedMatch = savedAccs.find(a => String(a.username || "").trim().toLowerCase() === uLow);
+        let pwDisp = "";
+        if (u.adminIssuedPass) {
+          pwDisp = u.adminIssuedPass;
+        } else if (u.isDefaultPassword && uLow === "admin") {
+          pwDisp = `${window.GDNN_AUTH.DEFAULT_ADMIN_PASS} (Mặc định)`;
+        } else if (savedMatch && savedMatch.password) {
+          pwDisp = savedMatch.password;
+        } else {
+          pwDisp = "Đã đổi / Mã hóa (Bấm Đặt lại MK nếu cần cấp mới)";
+        }
+        return {
+          fullName: u.fullName || u.username,
+          roleLabel: u.title || rm.label,
+          username: u.username,
+          passwordDisplay: pwDisp,
+          zaloPhone: phone || "—",
+          active: u.active !== false,
+          statusText: u.active !== false ? "Đang hoạt động" : "Đang khóa"
+        };
+      });
+
+      try {
+        const blob = await window.GDNN_OOXML.buildStyledUserAccountsXlsx(state.settings, y ? y.label : "2026 - 2027", rows);
+        const dateTag = new Date().toISOString().slice(0, 10);
+        await window.GDNN_CERT.downloadBlob(
+          blob,
+          `DS_TaiKhoan_NguoiDung_QLGDNN_${dateTag}.xlsx`,
+          ["Quản trị & Hệ thống", "Danh sách Tài khoản"]
+        );
+        toast(`📊 Đã xuất file Excel chuẩn NĐ 30 danh sách ${rows.length} tài khoản người dùng!`, "ok");
+      } catch (err) {
+        toast("Lỗi xuất Excel danh sách tài khoản: " + (err.message || err), "err");
+      }
     },
 
     exportLoginAuditExcel() {
