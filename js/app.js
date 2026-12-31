@@ -1,4 +1,4 @@
-// Bộ điều phối trung tâm Phần mềm QL-GDNN Hoài Ân v1.0 (Build 30925)
+// Bộ điều phối trung tâm Phần mềm QL-GDNN Hoài Ân v1.1 (Build 30926)
 (function () {
   function ensurePdfWorker() {
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
@@ -20,8 +20,8 @@
     admin_users: "users",
     caidat: "donvi"
   };
-  const APP_VERSION = "v1.0";
-  const APP_BUILD_CODE = 30925;
+  const APP_VERSION = "v1.1";
+  const APP_BUILD_CODE = 30926;
   let activeClassId = "";
   let adminTaskDeptFilter = "all";
   let centerAuditSearch = "";
@@ -20117,11 +20117,15 @@
           phone = String((auth.admin2FA && auth.admin2FA.zaloPhone) || (state.settings && state.settings.supportPhone) || "0567477477").trim();
         }
         const pwRes = this._resolveAccountInitialPassword(u, savedAccs);
+        const appWebUrl = (location.protocol.startsWith("http")
+          ? `${location.origin}${location.pathname}`.replace(/\/+$/, "")
+          : "https://qlgdnn.github.io");
         return {
           fullName: u.fullName || u.username,
           roleLabel: u.title || rm.label,
           username: u.username,
           passwordDisplay: pwRes.text,
+          webUrl: appWebUrl,
           zaloPhone: phone || "—",
           active: u.active !== false,
           statusText: u.active !== false ? "Đang hoạt động" : "Đang khóa"

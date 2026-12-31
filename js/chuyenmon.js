@@ -717,20 +717,20 @@ window.GDNN_CM = (function () {
                 const isRec = m.status === "recalled";
                 return `
                   <div class="cm-chat-msg ${isMine ? "is-mine" : ""} ${isRec ? "is-recalled" : ""}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;">
-                      <b style="font-size:11.5px;color:#0e2652;">${esc(sName)}</b>
-                      <span style="font-size:10px;color:#64748b;">${esc(m.createdAt)}</span>
+                    <div class="cm-chat-meta">
+                      <b class="cm-chat-author">${esc(sName)}</b>
+                      <span class="cm-chat-time">${esc(m.createdAt)}</span>
                     </div>
-                    ${m.replySnippet ? `<div class="cm-chat-quote">↩️ <b>${esc(m.replyAuthor || "")}:</b> ${esc(m.replySnippet)}</div>` : ""}
-                    ${isRec ? `<div style="font-style:italic;color:#92400e;font-size:11.5px;">↩️ Tin nhắn đã thu hồi (chỉ người gửi &amp; Lãnh đạo thấy)</div>` : ""}
-                    ${m.content ? `<div style="white-space:pre-line;line-height:1.45;">${esc(m.content)}</div>` : ""}
+                    ${m.replySnippet ? `<div class="cm-chat-quote">↩ <b>${esc(m.replyAuthor || "")}:</b> ${esc(m.replySnippet)}</div>` : ""}
+                    ${isRec ? `<div style="font-style:italic;color:#92400e;font-size:12px;">↺ Tin nhắn đã thu hồi (chỉ người gửi &amp; Lãnh đạo thấy)</div>` : ""}
+                    ${m.content ? `<div class="cm-chat-body">${esc(m.content)}</div>` : ""}
                     ${renderAttachmentList(m.attachments, "chat:" + m.id)}
-                    <div style="display:flex;gap:8px;margin-top:4px;font-size:10.5px;">
-                      ${!isRec ? `<button type="button" class="cm-cmt-link" onclick="GDNN_CM.setChatReply('${esc(m.id)}')">↩️ Trả lời</button>` : ""}
-                      ${(canMgr || canDel) && !isRec ? `<button type="button" class="cm-cmt-link" onclick="GDNN_CM.pinChatMsg('${esc(m.id)}')">📌 Ghim</button>` : ""}
-                      ${!isRec && (isMine || canDel) ? `<button type="button" class="cm-cmt-link" style="color:#b45309;" onclick="GDNN_CM.recallChatMsg('${esc(m.id)}')">↩️ Thu hồi</button>` : ""}
-                      ${isRec && (isMine || canDel) ? `<button type="button" class="cm-cmt-link" style="color:#0369a1;" onclick="GDNN_CM.reloadChatMsg('${esc(m.id)}')">📥 Tải lại</button>` : ""}
-                      ${canDel ? `<button type="button" class="cm-cmt-link" style="color:#dc2626;" onclick="GDNN_CM.deleteChatMsg('${esc(m.id)}')">🗑️ Xóa</button>` : ""}
+                    <div class="cm-chat-actions">
+                      ${!isRec ? `<button type="button" class="cm-chat-act-btn" onclick="GDNN_CM.setChatReply('${esc(m.id)}')"><span class="cm-act-ico">↩</span> Trả lời</button>` : ""}
+                      ${(canMgr || canDel) && !isRec ? `<button type="button" class="cm-chat-act-btn" onclick="GDNN_CM.pinChatMsg('${esc(m.id)}')"><span class="cm-act-ico">📌</span> Ghim</button>` : ""}
+                      ${!isRec && (isMine || canDel) ? `<button type="button" class="cm-chat-act-btn is-soft-warn" onclick="GDNN_CM.recallChatMsg('${esc(m.id)}')"><span class="cm-act-ico">↺</span> Thu hồi</button>` : ""}
+                      ${isRec && (isMine || canDel) ? `<button type="button" class="cm-chat-act-btn is-soft-info" onclick="GDNN_CM.reloadChatMsg('${esc(m.id)}')"><span class="cm-act-ico">↻</span> Tải lại</button>` : ""}
+                      ${canDel ? `<button type="button" class="cm-chat-act-btn is-soft-danger" onclick="GDNN_CM.deleteChatMsg('${esc(m.id)}')"><span class="cm-act-ico">✕</span> Xóa</button>` : ""}
                     </div>
                   </div>`;
               }).join("")}

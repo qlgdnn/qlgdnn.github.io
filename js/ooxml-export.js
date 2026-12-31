@@ -291,8 +291,9 @@ window.GDNN_OOXML = (function () {
         const ref = `${colLetter(c.c)}${rowNum}`;
         const sAttr = c.s !== undefined ? ` s="${c.s}"` : "";
         if (c.f) {
-          const vXml = (c.v !== undefined && c.v !== null) ? `<v>${c.v}</v>` : "";
-          return `<c r="${ref}"${sAttr}><f>${xmlEsc(c.f)}</f>${vXml}</c>`;
+          const tAttr = c.t === "str" ? ` t="str"` : "";
+          const vXml = (c.v !== undefined && c.v !== null) ? `<v>${c.t === "str" ? xmlEsc(c.v) : c.v}</v>` : "";
+          return `<c r="${ref}"${tAttr}${sAttr}><f>${xmlEsc(c.f)}</f>${vXml}</c>`;
         }
         if (c.t === "n") {
           return `<c r="${ref}"${sAttr}><v>${c.v}</v></c>`;
@@ -342,12 +343,13 @@ window.GDNN_OOXML = (function () {
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0"/><numFmt numFmtId="165" formatCode="0.0"/></numFmts>
-  <fonts count="5">
+  <fonts count="6">
     <font><sz val="12"/><name val="Times New Roman"/></font>
     <font><b/><sz val="12"/><name val="Times New Roman"/></font>
     <font><b/><u/><sz val="12"/><name val="Times New Roman"/></font>
     <font><i/><sz val="12"/><name val="Times New Roman"/></font>
     <font><b/><sz val="13"/><name val="Times New Roman"/></font>
+    <font><u/><sz val="12"/><color rgb="FF1155CC"/><name val="Times New Roman"/></font>
   </fonts>
   <fills count="7">
     <fill><patternFill patternType="none"/></fill>
@@ -369,7 +371,7 @@ window.GDNN_OOXML = (function () {
     </border>
   </borders>
   <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-  <cellXfs count="20">
+  <cellXfs count="21">
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyFont="1"/>
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
@@ -390,6 +392,7 @@ window.GDNN_OOXML = (function () {
     <xf numFmtId="0" fontId="1" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="1" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="3" fillId="6" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="0" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
   </cellXfs>
 </styleSheet>`;
   }
@@ -2415,12 +2418,13 @@ ${wbRels}
     const activeCnt = list.filter(u => u.active !== false).length;
     const lockedCnt = list.length - activeCnt;
 
+    const defaultWebUrl = "https://qlgdnn.github.io";
     const rows = [
       { r: 1, h: 19, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 4, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
       { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 4, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
       { r: 3, h: 8,  cells: [] },
       { r: 4, h: 24, cells: [{ c: 0, v: "DANH SÁCH NGƯỜI DÙNG VÀ TÀI KHOẢN HỆ THỐNG QL-GDNN", s: 4 }] },
-      { r: 5, h: 19, cells: [{ c: 0, v: `Năm học ${yearLabel || "2026 - 2027"} • Địa chỉ truy cập: https://qlgdnn.github.io/ • Xuất ngày ${dd}/${mm}/${yyyy}`, s: 5 }] },
+      { r: 5, h: 19, cells: [{ c: 0, v: `Năm học ${yearLabel || "2026 - 2027"} • Địa chỉ truy cập: ${defaultWebUrl} • Xuất ngày ${dd}/${mm}/${yyyy}`, s: 5 }] },
       { r: 6, h: 8,  cells: [] },
       // Thanh tiêu đề bảng tô màu xanh pastel nhẹ (s: 15 = fill #D9E8FB, bold center, thin border)
       { r: 7, h: 30, cells: [
@@ -2429,12 +2433,15 @@ ${wbRels}
         { c: 2, v: "Vai trò / Chức vụ", s: 15 },
         { c: 3, v: "Tài khoản đăng nhập", s: 15 },
         { c: 4, v: "Mật khẩu", s: 15 },
-        { c: 5, v: "SĐT / Zalo", s: 15 },
-        { c: 6, v: "Trạng thái", s: 15 }
+        { c: 5, v: "Web truy cập", s: 15 },
+        { c: 6, v: "SĐT / Zalo", s: 15 },
+        { c: 7, v: "Trạng thái", s: 15 }
       ] }
     ];
 
     list.forEach((u, idx) => {
+      const linkUrl = String(u.webUrl || defaultWebUrl).trim() || defaultWebUrl;
+      const safeUrl = linkUrl.replace(/"/g, "");
       rows.push({
         r: 8 + idx,
         h: 22,
@@ -2444,8 +2451,9 @@ ${wbRels}
           { c: 2, v: u.roleLabel || "", s: 9 },
           { c: 3, v: u.username || "", s: 8 },
           { c: 4, v: u.passwordDisplay || "", s: 9 },
-          { c: 5, v: u.zaloPhone || "", s: 8 },
-          { c: 6, v: u.statusText || "Hoạt động", s: 8 }
+          { c: 5, f: `HYPERLINK("${safeUrl}","${safeUrl}")`, v: safeUrl, t: "str", s: 20 },
+          { c: 6, v: u.zaloPhone || "", s: 8 },
+          { c: 7, v: u.statusText || "Đang hoạt động", s: 8 }
         ]
       });
     });
@@ -2457,14 +2465,14 @@ ${wbRels}
       cells: [
         { c: 0, v: `Tổng cộng: ${list.length} tài khoản (Đang hoạt động: ${activeCnt} • Đang khóa: ${lockedCnt})`, s: 19 },
         { c: 1, v: "", s: 19 }, { c: 2, v: "", s: 19 }, { c: 3, v: "", s: 19 },
-        { c: 4, v: "", s: 19 }, { c: 5, v: "", s: 19 }, { c: 6, v: "", s: 19 }
+        { c: 4, v: "", s: 19 }, { c: 5, v: "", s: 19 }, { c: 6, v: "", s: 19 }, { c: 7, v: "", s: 19 }
       ]
     });
 
     rows.push({
       r: sumRow + 1,
       h: 20,
-      cells: [{ c: 0, v: `* Ghi chú: Bảo mật danh sách này nội bộ. Người dùng đăng nhập tại https://qlgdnn.github.io/ và bấm "Đổi MK" ở lần đầu sử dụng.`, s: 6 }]
+      cells: [{ c: 0, v: `* Ghi chú: Bảo mật danh sách này nội bộ. Người dùng bấm trực tiếp vào link ${defaultWebUrl} để đăng nhập và bấm "Đổi MK" ở lần đầu sử dụng.`, s: 6 }]
     });
 
     rows.push({
@@ -2472,7 +2480,7 @@ ${wbRels}
       h: 19,
       cells: [
         { c: 0, v: "", s: 1 },
-        { c: 4, v: dateLine, s: 5 }
+        { c: 5, v: dateLine, s: 5 }
       ]
     });
     rows.push({
@@ -2480,7 +2488,7 @@ ${wbRels}
       h: 20,
       cells: [
         { c: 0, v: "NGƯỜI LẬP BIỂU (ADMIN)", s: 2 },
-        { c: 4, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }
+        { c: 5, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }
       ]
     });
     rows.push({
@@ -2488,22 +2496,22 @@ ${wbRels}
       h: 20,
       cells: [
         { c: 0, v: s.supportAdminName || "Huỳnh Khánh Nhi", s: 2 },
-        { c: 4, v: s.giamDoc || "Nguyễn Thanh Trực", s: 2 }
+        { c: 5, v: s.giamDoc || "Nguyễn Thanh Trực", s: 2 }
       ]
     });
 
     const merges = [
-      "A1:C1", "E1:G1",
-      "A2:C2", "E2:G2",
-      "A4:G4", "A5:G5",
-      `A${sumRow}:G${sumRow}`,
-      `A${sumRow + 1}:G${sumRow + 1}`,
-      `A${sumRow + 3}:C${sumRow + 3}`, `E${sumRow + 3}:G${sumRow + 3}`,
-      `A${sumRow + 4}:C${sumRow + 4}`, `E${sumRow + 4}:G${sumRow + 4}`,
-      `A${sumRow + 8}:C${sumRow + 8}`, `E${sumRow + 8}:G${sumRow + 8}`
+      "A1:D1", "E1:H1",
+      "A2:D2", "E2:H2",
+      "A4:H4", "A5:H5",
+      `A${sumRow}:H${sumRow}`,
+      `A${sumRow + 1}:H${sumRow + 1}`,
+      `A${sumRow + 3}:D${sumRow + 3}`, `F${sumRow + 3}:H${sumRow + 3}`,
+      `A${sumRow + 4}:D${sumRow + 4}`, `F${sumRow + 4}:H${sumRow + 4}`,
+      `A${sumRow + 8}:D${sumRow + 8}`, `F${sumRow + 8}:H${sumRow + 8}`
     ];
 
-    const colWidths = [6, 25, 22, 22, 26, 17, 16];
+    const colWidths = [6, 24, 21, 22, 23, 25, 16, 15];
     const sheetXml = buildSheetXml(rows, colWidths, merges, { landscape: true });
     return await packMultiSheetXlsx([{ name: "DS_TaiKhoan", xml: sheetXml }]);
   }
