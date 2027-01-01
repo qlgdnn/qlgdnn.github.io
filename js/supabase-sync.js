@@ -549,6 +549,30 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
       });
     }
 
+    // 3b. Banner Trang Đăng nhập (hỗ trợ ảnh động GIF / PNG / JPG / URL — tách riêng để nhẹ settings_shared)
+    if (state.settings && state.settings._bannerUpdatedAt) {
+      const bUrl = String(state.settings.loginBannerDataUrl || "");
+      // Đồng bộ Cloud an toàn cho URL hoặc DataURL <= 6.5MB (vừa đủ ảnh GIF động ~4.8MB nhị phân)
+      if (!bUrl || bUrl.length <= 6500000) {
+        rows.push({
+          pk: makePk("GLOBAL", "portal_banner", "main_v1"),
+          year_id: "GLOBAL",
+          table_name: "portal_banner",
+          record_id: "main_v1",
+          owner_username: "",
+          payload: {
+            dataUrl: bUrl,
+            pureImage: !!state.settings.loginBannerPureImage,
+            fitMode: String(state.settings.loginBannerFit || "cover"),
+            _updatedAt: state.settings._bannerUpdatedAt
+          },
+          deleted: false,
+          updated_by: actorUsername,
+          updated_at: state.settings._bannerUpdatedAt
+        });
+      }
+    }
+
     // 4. Nhật ký Ký số & Kiểm duyệt (SHA-256) — đồng bộ đa máy cho Ban Giám đốc & Admin
     if (Array.isArray(state.signingAuditLog) && state.signingAuditLog.length > 0) {
       const logUpdated = state._signingAuditUpdatedAt || nowIso;
@@ -689,6 +713,20 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
             if (rPayload.adminIssuedPass && !u.adminIssuedPass) u.adminIssuedPass = String(rPayload.adminIssuedPass);
             if (rPayload.teacherChangedPw !== undefined && u.teacherChangedPw === undefined) u.teacherChangedPw = Boolean(rPayload.teacherChangedPw);
           }
+        }
+        return;
+      }
+
+      if (r.year_id === "GLOBAL" && r.table_name === "portal_banner" && !r.deleted) {
+        if (rMs > parseTsMs(state.settings && state.settings._bannerUpdatedAt)) {
+          state.settings.loginBannerDataUrl = String(rPayload.dataUrl || "");
+          state.settings.loginBannerPureImage = !!rPayload.pureImage;
+          state.settings.loginBannerFit = String(rPayload.fitMode || "cover");
+          state.settings._bannerUpdatedAt = rPayload._updatedAt || r.updated_at || new Date().toISOString();
+          if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
+            window.GDNN_DB.saveLoginBannerPersistent(state.settings.loginBannerDataUrl, state.settings.loginBannerPureImage, state.settings.loginBannerFit);
+          }
+          pulledUpdated++;
         }
         return;
       }

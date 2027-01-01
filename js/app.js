@@ -1392,7 +1392,7 @@
     const supportPhone = (state.settings && state.settings.supportPhone) || "0567477477";
     const supportPhoneDigits = String(supportPhone).replace(/\D/g, "");
     const bannerUrl = (state.settings && state.settings.loginBannerDataUrl) || "";
-    const bannerStyle = bannerUrl ? `background-image:url('${bannerUrl.replace(/'/g, "%27")}');` : "";
+    const bannerFit = (state.settings && state.settings.loginBannerFit) || "cover";
     const slides = getPortalSlides();
     if (portalSlideIndex >= slides.length) portalSlideIndex = 0;
 
@@ -1586,7 +1586,8 @@
     }
 
     ov.innerHTML = `
-      <div class="v16-login-stage ${bannerUrl ? "" : "is-default-bg"}" style="${bannerStyle}">
+      <div class="v16-login-stage ${bannerUrl ? "" : "is-default-bg"}">
+        ${bannerUrl ? `<img id="v16-login-bg-img" class="v16-login-bg-img" alt="Banner Đăng nhập QL-GDNN" style="object-fit:${esc(bannerFit)};"/>` : ""}
         <div class="v16-login-top-left">
           <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.58);color:#fff;border:1px solid rgba(255,255,255,0.28);backdrop-filter:blur(10px);" onclick="GDNN_APP.switchAuthPortalView('portal')">← Về Cổng ngoài</button>
           <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.45);color:#e2e8f0;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px);" onclick="GDNN_APP.openLoginGuideModal()">? Hướng dẫn</button>
@@ -1744,6 +1745,10 @@
         </div>
       </div>`;
 
+    if (bannerUrl) {
+      const bgImgEl = document.getElementById("v16-login-bg-img");
+      if (bgImgEl) bgImgEl.src = bannerUrl;
+    }
     setTimeout(() => {
       if (authScreenTab === "login") {
         const targetId = (show2FABox && userVal && passVal) ? "auth-totp" : (userVal ? "auth-pass" : "auth-user");
@@ -9888,19 +9893,51 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h3 class="card-title">🖼️ 1. Banner Xanh dương đầu trang Cổng Đăng nhập QL-GDNN</h3>
-              <div style="font-size:11.5px;color:#64748b;">Màn hình đăng nhập bên ngoài luôn giữ giao diện sản phẩm hoàn chỉnh; mọi thao tác thay đổi ảnh Banner và Slide đều quản lý tập trung tại đây.</div>
+              <h3 class="card-title">🎬 1. Banner Trang Đăng nhập QL-GDNN (Hỗ trợ ảnh động GIF • PNG • JPG • WEBP)</h3>
+              <div style="font-size:11.5px;color:#64748b;">Tải ảnh tĩnh hoặc <b>ảnh động pháo hoa (.gif)</b> lên làm nền toàn màn hình khi nhấn vào Đăng nhập — tự giữ nguyên 100% hiệu ứng động, lưu bền vững IndexedDB &amp; đồng bộ Cloud tới các máy giáo viên.</div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <label class="btn btn-primary btn-sm" style="cursor:pointer;">📷 Tải ảnh Banner mới<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="GDNN_APP.uploadLoginBanner(event)"/></label>
-              ${s.loginBannerDataUrl ? `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.toggleLoginBannerPureImage()">${s.loginBannerPureImage ? "Hiện chữ QL-GDNN đè trên ảnh" : "Chỉ hiện ảnh Banner gốc"}</button>` : ""}
-              ${s.loginBannerDataUrl ? `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.resetLoginBanner()">↺ Về Banner xanh dương mặc định</button>` : ""}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;font-weight:700;">🎬 Tải ảnh Banner (GIF / PNG / JPG)<input type="file" accept="image/gif,image/png,image/jpeg,image/webp,.gif" style="display:none;" onchange="GDNN_APP.uploadLoginBanner(event)"/></label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.setLoginBannerByUrlPrompt()" title="Dán đường dẫn ảnh .gif / .png trực tiếp (từ GitHub hoặc link ảnh)">🔗 Dán link GIF/Ảnh</button>
+              ${s.loginBannerDataUrl ? `<button type="button" class="btn btn-success btn-sm" onclick="GDNN_APP.previewLoginScreenModal()" title="Xem trước toàn màn hình Trang Đăng nhập với Banner hiện tại">👁️ Xem thử Đăng nhập</button>` : ""}
+              ${s.loginBannerDataUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.resetLoginBanner()">↺ Về nền mặc định</button>` : ""}
             </div>
           </div>
-          ${s.loginBannerDataUrl
-            ? `<img src="${s.loginBannerDataUrl}" alt="Banner đăng nhập" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;"/>`
-            : `<div style="padding:14px 16px;border-radius:10px;background:linear-gradient(112deg,#064a91 0%,#0d6ec9 55%,#1a97e4 100%);color:#fff;font-size:12.5px;">
-                 <b>Banner xanh dương QL-GDNN mặc định:</b> TRUNG TÂM GDNN - GDTX HOÀI ÂN — HỆ THỐNG QUẢN LÝ ĐÀO TẠO SỐ • Hotline: <b>${esc(s.supportPhone || "0567477477")}</b> (${esc(s.supportAdminName || "Huỳnh Khánh Nhi")})
+
+          ${s.loginBannerDataUrl ? (() => {
+            const isGifBanner = /^data:image\/gif/i.test(s.loginBannerDataUrl) || /\.gif(\?|$)/i.test(s.loginBannerDataUrl);
+            const approxKb = s.loginBannerDataUrl.startsWith("data:") ? Math.round((s.loginBannerDataUrl.length * 0.75) / 1024) : 0;
+            const curFit = s.loginBannerFit || "cover";
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;padding:7px 10px;border-radius:9px;background:#f0f7ff;border:1px solid #c7dff5;font-size:12px;">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span class="badge ${isGifBanner ? "badge-ok" : "badge-blue"}">${isGifBanner ? "🎬 Ảnh động GIF (Giữ nguyên 100% chuyển động)" : "🖼️ Ảnh tĩnh sắc nét"}</span>
+                  ${approxKb ? `<span style="color:#475569;">Dung lượng: <b>${approxKb >= 1024 ? (approxKb / 1024).toFixed(2) + " MB" : approxKb + " KB"}</b>${approxKb <= 4800 ? " • ☁️ Tự đồng bộ Cloud" : " • 💾 Lưu cục bộ IndexedDB"}</span>` : `<span style="color:#0f766e;">🔗 Link ảnh trực tiếp • ☁️ Tự đồng bộ Cloud</span>`}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:11.5px;color:#475569;font-weight:600;">Khớp khung màn hình:</span>
+                  <select class="select" style="width:auto;padding:3px 8px;font-size:11.5px;" onchange="GDNN_APP.setLoginBannerFitMode(this.value)">
+                    <option value="cover" ${curFit === "cover" ? "selected" : ""}>Phủ kín toàn màn hình (Khuyên dùng)</option>
+                    <option value="contain" ${curFit === "contain" ? "selected" : ""}>Hiển thị đủ 100% ảnh (Không cắt viền)</option>
+                    <option value="fill" ${curFit === "fill" ? "selected" : ""}>Căng vừa khít 100% khung</option>
+                  </select>
+                </div>
+              </div>
+              <div class="v16-banner-preview-stage" title="Khung xem trước vị trí hộp Đăng nhập (405px bên phải) đè lên ảnh Banner">
+                <img src="${s.loginBannerDataUrl}" alt="Banner đăng nhập" style="object-fit:${esc(curFit)};"/>
+                <div class="v16-banner-preview-mock-login">
+                  <div class="v16-banner-preview-mock-head">ĐĂNG NHẬP QL-GDNN (405px)</div>
+                  <div class="v16-banner-preview-mock-body">
+                    <div class="v16-mock-line" style="width:55%;"></div>
+                    <div class="v16-mock-line"></div>
+                    <div class="v16-mock-line" style="width:45%;"></div>
+                    <div class="v16-mock-line"></div>
+                    <div class="v16-mock-btn"></div>
+                  </div>
+                </div>
+              </div>`;
+          })() : `<div style="padding:14px 16px;border-radius:10px;background:linear-gradient(112deg,#0b2247 0%,#153b70 55%,#0e3a5c 100%);color:#fff;font-size:12.5px;">
+                 <b>Nền Trang Đăng nhập mặc định QL-GDNN ${APP_VERSION}:</b> Bấm <b>🎬 Tải ảnh Banner (GIF / PNG / JPG)</b> để tải ảnh động pháo hoa Chúc Mừng Năm Mới hoặc ảnh sự kiện Trung tâm làm nền trang Đăng nhập!
                </div>`}
         </div>
 
@@ -9911,7 +9948,7 @@
               <div style="font-size:11.5px;color:#64748b;">Hỗ trợ thêm ảnh thật của Trung tâm (tuyển sinh Sơ cấp GDNN, lớp GDTX 10-11-12, Liên kết đào tạo), thay từng tấm, sắp xếp thứ tự hoặc xóa.</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <label class="btn btn-primary btn-sm" style="cursor:pointer;">➕ Thêm nhiều ảnh mới<input type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none;" onchange="GDNN_APP.portalAddSlides(event)"/></label>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">➕ Thêm nhiều ảnh mới<input type="file" accept="image/gif,image/png,image/jpeg,image/webp,.gif" multiple style="display:none;" onchange="GDNN_APP.portalAddSlides(event)"/></label>
               <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.portalResetDefaultSlides()">↺ Khôi phục 10 ảnh mặc định</button>
             </div>
           </div>
@@ -9925,7 +9962,7 @@
                     <div style="display:flex;gap:3px;">
                       <button type="button" class="portal-mini-btn" style="padding:2px 6px;" onclick="GDNN_APP.portalMoveSlide(${i},-1)" ${i === 0 ? "disabled" : ""} title="Đưa lên trước">↑</button>
                       <button type="button" class="portal-mini-btn" style="padding:2px 6px;" onclick="GDNN_APP.portalMoveSlide(${i},1)" ${i === slides.length - 1 ? "disabled" : ""} title="Đưa ra sau">↓</button>
-                      <label class="portal-mini-btn" style="padding:2px 6px;" title="Thay bằng ảnh khác">🔄<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="GDNN_APP.portalReplaceSlideAt(${i}, event)"/></label>
+                      <label class="portal-mini-btn" style="padding:2px 6px;" title="Thay bằng ảnh khác">🔄<input type="file" accept="image/gif,image/png,image/jpeg,image/webp,.gif" style="display:none;" onchange="GDNN_APP.portalReplaceSlideAt(${i}, event)"/></label>
                       <button type="button" class="portal-mini-btn danger" style="padding:2px 6px;" onclick="GDNN_APP.portalDeleteSlideAt(${i})" title="Xóa ảnh này">🗑️</button>
                     </div>
                   </div>
@@ -19710,6 +19747,12 @@
         rd.onerror = () => reject(new Error("Không đọc được tệp ảnh."));
         rd.readAsDataURL(file);
       });
+      // Giữ nguyên 100% ảnh động GIF không nén qua Canvas!
+      const isGif = (file && (/gif/i.test(file.type || "") || /\.gif$/i.test(file.name || ""))) || /^data:image\/gif/i.test(rawUrl);
+      if (isGif) {
+        if (file && file.size > 10 * 1024 * 1024) throw new Error("Ảnh GIF trình chiếu vượt quá 10 MB, vui lòng chọn file nhẹ hơn.");
+        return rawUrl;
+      }
       return await new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
@@ -19843,7 +19886,7 @@
         <div id="portal-mgr-flag" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 10px;border-radius:9px;background:#eef5fc;border:1px solid #c6d9ee;">
           <div style="font-size:12px;color:#1b3452;">Thêm ảnh thật của Trung tâm hoặc thay thế / sắp xếp / xóa từng tấm. Ảnh tự nén nhẹ lưu an toàn vào IndexedDB riêng.</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <label class="btn btn-primary btn-sm" style="cursor:pointer;">➕ Thêm nhiều ảnh<input type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none;" onchange="GDNN_APP.portalAddSlides(event)"/></label>
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">➕ Thêm nhiều ảnh<input type="file" accept="image/gif,image/png,image/jpeg,image/webp,.gif" multiple style="display:none;" onchange="GDNN_APP.portalAddSlides(event)"/></label>
             <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.portalResetDefaultSlides()">↺ Khôi phục 10 ảnh mặc định</button>
           </div>
         </div>
@@ -19857,7 +19900,7 @@
                   <div style="display:flex;gap:3px;">
                     <button type="button" class="portal-mini-btn" style="padding:2px 6px;" onclick="GDNN_APP.portalMoveSlide(${i},-1)" ${i === 0 ? "disabled" : ""} title="Đưa lên trước">↑</button>
                     <button type="button" class="portal-mini-btn" style="padding:2px 6px;" onclick="GDNN_APP.portalMoveSlide(${i},1)" ${i === slides.length - 1 ? "disabled" : ""} title="Đưa ra sau">↓</button>
-                    <label class="portal-mini-btn" style="padding:2px 6px;" title="Thay ảnh này">🔄<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="GDNN_APP.portalReplaceSlideAt(${i}, event)"/></label>
+                    <label class="portal-mini-btn" style="padding:2px 6px;" title="Thay ảnh này">🔄<input type="file" accept="image/gif,image/png,image/jpeg,image/webp,.gif" style="display:none;" onchange="GDNN_APP.portalReplaceSlideAt(${i}, event)"/></label>
                     <button type="button" class="portal-mini-btn danger" style="padding:2px 6px;" onclick="GDNN_APP.portalDeleteSlideAt(${i})" title="Xóa ảnh này">🗑️</button>
                   </div>
                 </div>
@@ -20149,50 +20192,112 @@
       if (!file) return;
       e.target.value = "";
       try {
+        const isGif = /gif/i.test(file.type || "") || /\.gif$/i.test(file.name || "");
+        if (isGif && file.size > 12 * 1024 * 1024) {
+          return toast("⚠️ Tệp ảnh động GIF quá lớn (> 12 MB). Vui lòng chọn tệp GIF ≤ 12 MB (tốt nhất ≤ 4,5 MB để đồng bộ Cloud mượt)!", "warn");
+        }
         const rawDataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result || ""));
           reader.onerror = () => reject(new Error("Không đọc được tệp ảnh."));
           reader.readAsDataURL(file);
         });
-        // Nén gọn ảnh Banner (tối đa rộng 1600px, JPEG 0.86) để giữ dữ liệu siêu nhẹ & an toàn tuyệt đối!
-        const compressedUrl = await new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => {
-            const sc = Math.min(1, 1600 / Math.max(img.width || 1, 1));
-            const c = document.createElement("canvas");
-            c.width = Math.max(1, Math.round(img.width * sc));
-            c.height = Math.max(1, Math.round(img.height * sc));
-            const ctx = c.getContext("2d");
-            ctx.fillStyle = "#0a569e";
-            ctx.fillRect(0, 0, c.width, c.height);
-            ctx.drawImage(img, 0, 0, c.width, c.height);
-            const out = c.toDataURL("image/jpeg", 0.86);
-            c.width = 0; c.height = 0;
-            resolve(out);
-          };
-          img.onerror = () => reject(new Error("Ảnh Banner không hợp lệ."));
-          img.src = rawDataUrl;
-        });
 
-        state.settings.loginBannerDataUrl = compressedUrl;
+        let finalUrl = rawDataUrl;
+        if (!isGif) {
+          finalUrl = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              const sc = Math.min(1, 1920 / Math.max(img.width || 1, 1));
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(img.width * sc));
+              c.height = Math.max(1, Math.round(img.height * sc));
+              const ctx = c.getContext("2d");
+              ctx.fillStyle = "#0b2247";
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              const out = c.toDataURL("image/jpeg", 0.88);
+              c.width = 0; c.height = 0;
+              resolve(out);
+            };
+            img.onerror = () => reject(new Error("Ảnh Banner không hợp lệ."));
+            img.src = rawDataUrl;
+          });
+        }
+
+        state.settings.loginBannerDataUrl = finalUrl;
+        state.settings.loginBannerFit = state.settings.loginBannerFit || "cover";
+        state.settings._bannerUpdatedAt = new Date().toISOString();
         if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
-          await window.GDNN_DB.saveLoginBannerPersistent(compressedUrl, !!state.settings.loginBannerPureImage);
+          await window.GDNN_DB.saveLoginBannerPersistent(finalUrl, !!state.settings.loginBannerPureImage, state.settings.loginBannerFit);
         }
         await save();
         const ov = document.getElementById("auth-overlay");
         if (ov && !ov.classList.contains("hidden")) renderAuthOverlay();
         else renderCurrentModule();
-        toast("✅ Đã cập nhật ảnh Banner QL-GDNN an toàn! Bạn có thể bấm 'Chỉ hiện ảnh gốc' nếu ảnh đã có sẵn chữ.", "ok");
+        toast(isGif
+          ? `🎬 Đã cập nhật Banner ảnh động GIF "${file.name}" (${(file.size / 1024 / 1024).toFixed(2)} MB) giữ nguyên 100% hiệu ứng pháo hoa động!`
+          : "✅ Đã cập nhật ảnh Banner Trang Đăng nhập QL-GDNN an toàn!", "ok");
       } catch (err) {
         toast("Lỗi tải ảnh Banner: " + (err.message || err), "err");
       }
     },
 
+    async setLoginBannerFitMode(mode) {
+      if (!requireSpecialPerm("canManagePortalUI", "Quản lý Banner & Ảnh Cổng Đăng nhập")) return;
+      state.settings.loginBannerFit = ["cover", "contain", "fill"].includes(mode) ? mode : "cover";
+      state.settings._bannerUpdatedAt = new Date().toISOString();
+      if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
+        await window.GDNN_DB.saveLoginBannerPersistent(state.settings.loginBannerDataUrl || "", !!state.settings.loginBannerPureImage, state.settings.loginBannerFit);
+      }
+      await save();
+      renderCurrentModule();
+      toast("✅ Đã cập nhật chế độ khớp khung Banner!", "ok");
+    },
+
+    async setLoginBannerByUrlPrompt() {
+      if (!requireSpecialPerm("canManagePortalUI", "Quản lý Banner & Ảnh Cổng Đăng nhập")) return;
+      const cur = (state.settings.loginBannerDataUrl || "").startsWith("data:") ? "" : (state.settings.loginBannerDataUrl || "");
+      const url = prompt("Nhập đường dẫn ảnh động GIF / PNG / JPG (VD: ./assets/banner-tet-2027.gif hoặc https://...):", cur);
+      if (url === null) return;
+      const clean = String(url || "").trim();
+      if (!clean) return toast("Chưa nhập đường dẫn ảnh!", "warn");
+      state.settings.loginBannerDataUrl = clean;
+      state.settings.loginBannerFit = state.settings.loginBannerFit || "cover";
+      state.settings._bannerUpdatedAt = new Date().toISOString();
+      if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
+        await window.GDNN_DB.saveLoginBannerPersistent(clean, !!state.settings.loginBannerPureImage, state.settings.loginBannerFit);
+      }
+      await save();
+      renderCurrentModule();
+      toast("🔗 Đã gắn đường dẫn Banner ảnh động & sẵn sàng đồng bộ Cloud!", "ok");
+    },
+
+    previewLoginScreenModal() {
+      const bUrl = (state.settings && state.settings.loginBannerDataUrl) || "";
+      const bFit = (state.settings && state.settings.loginBannerFit) || "cover";
+      openModal("👁️ Xem trước Trang Đăng nhập với Banner hiện tại", `
+        <div class="v16-banner-preview-stage" style="max-height:460px;">
+          ${bUrl ? `<img src="${bUrl}" alt="Xem trước Banner" style="object-fit:${esc(bFit)};"/>` : ""}
+          <div class="v16-banner-preview-mock-login" style="width:29%;">
+            <div class="v16-banner-preview-mock-head">ĐĂNG NHẬP HỆ THỐNG QL-GDNN</div>
+            <div class="v16-banner-preview-mock-body">
+              <div style="font-size:10px;font-weight:700;color:#1e3a8a;text-align:center;">Đăng nhập • QR Zalo • Mã GV</div>
+              <div class="v16-mock-line"></div>
+              <div class="v16-mock-line"></div>
+              <div class="v16-mock-btn"></div>
+              <div style="font-size:9px;color:#64748b;text-align:center;margin-top:3px;">Hộp 405px bám sát bên phải</div>
+            </div>
+          </div>
+        </div>`,
+        `<button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">✓ Đóng xem trước</button>`);
+    },
+
     async toggleLoginBannerPureImage() {
       state.settings.loginBannerPureImage = !state.settings.loginBannerPureImage;
+      state.settings._bannerUpdatedAt = new Date().toISOString();
       if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
-        await window.GDNN_DB.saveLoginBannerPersistent(state.settings.loginBannerDataUrl || "", !!state.settings.loginBannerPureImage);
+        await window.GDNN_DB.saveLoginBannerPersistent(state.settings.loginBannerDataUrl || "", !!state.settings.loginBannerPureImage, state.settings.loginBannerFit || "cover");
       }
       await save();
       const ov = document.getElementById("auth-overlay");
@@ -20201,17 +20306,19 @@
     },
 
     async resetLoginBanner() {
-      if (!confirm("Khôi phục lại Banner xanh dương QL-GDNN mặc định?")) return;
+      if (!confirm("Khôi phục lại nền Trang Đăng nhập QL-GDNN mặc định?")) return;
       state.settings.loginBannerDataUrl = "";
       state.settings.loginBannerPureImage = false;
+      state.settings.loginBannerFit = "cover";
+      state.settings._bannerUpdatedAt = new Date().toISOString();
       if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
-        await window.GDNN_DB.saveLoginBannerPersistent("", false);
+        await window.GDNN_DB.saveLoginBannerPersistent("", false, "cover");
       }
       await save();
       const ov = document.getElementById("auth-overlay");
       if (ov && !ov.classList.contains("hidden")) renderAuthOverlay();
       else renderCurrentModule();
-      toast("↺ Đã khôi phục Banner xanh dương QL-GDNN mặc định!", "ok");
+      toast("↺ Đã khôi phục nền Trang Đăng nhập QL-GDNN mặc định!", "ok");
     },
 
     async adminCopyPermissionsFromUser(targetUserId) {

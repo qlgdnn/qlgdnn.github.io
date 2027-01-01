@@ -103,18 +103,31 @@ window.GDNN_DB = (function () {
       const raw = localStorage.getItem(LOGIN_BANNER_LS_KEY);
       if (!raw) return null;
       const p = JSON.parse(raw);
-      return (p && typeof p === "object") ? { dataUrl: String(p.dataUrl || ""), pureImage: !!p.pureImage } : null;
+      return (p && typeof p === "object")
+        ? { dataUrl: String(p.dataUrl || ""), pureImage: !!p.pureImage, fitMode: String(p.fitMode || "cover"), updatedAt: String(p.updatedAt || "") }
+        : null;
     } catch {
       return null;
     }
   }
 
-  async function saveLoginBannerPersistent(dataUrl, pureImage = false) {
-    const rec = { dataUrl: String(dataUrl || ""), pureImage: !!pureImage, updatedAt: new Date().toISOString() };
+  async function saveLoginBannerPersistent(dataUrl, pureImage = false, fitMode = "cover") {
+    const rec = {
+      dataUrl: String(dataUrl || ""),
+      pureImage: !!pureImage,
+      fitMode: String(fitMode || "cover"),
+      updatedAt: new Date().toISOString()
+    };
+    // Với ảnh GIF động dung lượng lớn (> 1.4MB chuỗi base64), xóa bản cũ trong localStorage để tránh tràn quota & không bị bản cũ ghi đè
     try {
-      if (rec.dataUrl) localStorage.setItem(LOGIN_BANNER_LS_KEY, JSON.stringify(rec));
-      else localStorage.removeItem(LOGIN_BANNER_LS_KEY);
-    } catch {}
+      if (rec.dataUrl && rec.dataUrl.length <= 1400000) {
+        localStorage.setItem(LOGIN_BANNER_LS_KEY, JSON.stringify(rec));
+      } else {
+        localStorage.removeItem(LOGIN_BANNER_LS_KEY);
+      }
+    } catch {
+      try { localStorage.removeItem(LOGIN_BANNER_LS_KEY); } catch {}
+    }
     await openIDB();
     if (idb) {
       await new Promise((resolve) => {
@@ -165,8 +178,7 @@ window.GDNN_DB = (function () {
   }
 
   async function loadLoginBannerAsync() {
-    const ls = loadLoginBannerPersistent();
-    if (ls && ls.dataUrl) return ls;
+    // Ưu tiên IndexedDB trước (chứa ảnh động GIF dung lượng lớn nguyên bản & luôn mới nhất)
     await openIDB();
     if (idb) {
       const idbRec = await new Promise((resolve) => {
@@ -178,11 +190,17 @@ window.GDNN_DB = (function () {
         } catch { resolve(null); }
       });
       if (idbRec && idbRec.dataUrl) {
-        try { localStorage.setItem(LOGIN_BANNER_LS_KEY, JSON.stringify(idbRec)); } catch {}
-        return idbRec;
+        return {
+          dataUrl: String(idbRec.dataUrl || ""),
+          pureImage: !!idbRec.pureImage,
+          fitMode: String(idbRec.fitMode || "cover"),
+          updatedAt: String(idbRec.updatedAt || "")
+        };
       }
     }
-    return { dataUrl: "", pureImage: false };
+    const ls = loadLoginBannerPersistent();
+    if (ls && ls.dataUrl) return ls;
+    return { dataUrl: "", pureImage: false, fitMode: "cover", updatedAt: "" };
   }
 
   function loadCertCoordsPersistent() {
@@ -350,8 +368,10 @@ window.GDNN_DB = (function () {
     if (bannerRec && bannerRec.dataUrl) {
       loaded.settings.loginBannerDataUrl = bannerRec.dataUrl;
       loaded.settings.loginBannerPureImage = !!bannerRec.pureImage;
+      loaded.settings.loginBannerFit = bannerRec.fitMode || loaded.settings.loginBannerFit || "cover";
+      if (bannerRec.updatedAt && !loaded.settings._bannerUpdatedAt) loaded.settings._bannerUpdatedAt = bannerRec.updatedAt;
     } else if (loaded.settings.loginBannerDataUrl) {
-      saveLoginBannerPersistent(loaded.settings.loginBannerDataUrl, !!loaded.settings.loginBannerPureImage);
+      saveLoginBannerPersistent(loaded.settings.loginBannerDataUrl, !!loaded.settings.loginBannerPureImage, loaded.settings.loginBannerFit || "cover");
     }
     const slidesRec = await loadLoginSlidesAsync();
     if (Array.isArray(slidesRec) && slidesRec.length) {
