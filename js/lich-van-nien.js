@@ -10,32 +10,91 @@ window.GDNN_LUNAR = (function () {
   const SOLAR_HOLIDAYS = {
     "1-1": "Tết Dương lịch",
     "3-2": "Thành lập Đảng CSVN",
+    "14-2": "Lễ Tình nhân",
+    "27-2": "Thầy thuốc VN",
     "8-3": "Quốc tế Phụ nữ",
     "26-3": "Thành lập Đoàn TNCS",
     "30-4": "Giải phóng miền Nam",
     "1-5": "Quốc tế Lao động",
-    "19-5": "Ngày sinh Chủ tịch HCM",
+    "19-5": "Ngày sinh Bác Hồ",
     "1-6": "Quốc tế Thiếu nhi",
     "27-7": "Thương binh Liệt sĩ",
-    "19-8": "Cách mạng Tháng Tám",
+    "19-8": "Cách mạng Tháng 8",
     "2-9": "Quốc khánh 2/9",
+    "3-9": "Nghỉ lễ Quốc khánh",
     "20-10": "Phụ nữ Việt Nam",
     "20-11": "Nhà giáo Việt Nam",
-    "22-12": "Thành lập QĐND VN"
+    "24-11": "Lễ tỉnh Gia Lai (24/11)",
+    "22-12": "Thành lập QĐND VN",
+    "25-12": "Lễ Giáng sinh"
   };
+
+  const SOLAR_SHORT_TAGS = {
+    "1-1": "Tết DL", "3-2": "Đảng", "8-3": "8/3", "26-3": "Đoàn",
+    "30-4": "30/4", "1-5": "1/5", "19-5": "Bác Hồ", "1-6": "1/6",
+    "27-7": "27/7", "19-8": "19/8", "2-9": "2/9", "3-9": "Nghỉ 2/9",
+    "20-10": "20/10", "20-11": "20/11", "24-11": "Gia Lai", "22-12": "22/12", "25-12": "Noel"
+  };
+
+  const OFFICIAL_SOLAR_OFF = new Set(["1-1", "30-4", "1-5", "2-9", "3-9", "24-11"]);
 
   const LUNAR_HOLIDAYS = {
     "1-1": "Mùng 1 Tết Nguyên Đán",
     "2-1": "Mùng 2 Tết Nguyên Đán",
     "3-1": "Mùng 3 Tết Nguyên Đán",
+    "4-1": "Mùng 4 Tết Nguyên Đán",
+    "5-1": "Mùng 5 Tết Nguyên Đán",
     "15-1": "Rằm tháng Giêng",
     "10-3": "Giỗ Tổ Hùng Vương",
     "15-4": "Lễ Phật Đản",
     "5-5": "Tết Đoan Ngọ",
     "15-7": "Lễ Vu Lan",
     "15-8": "Tết Trung Thu",
-    "23-12": "Ông Công Ông Táo"
+    "23-12": "Ông Công Ông Táo",
+    "29-12": "29 Tết (Chiều tất niên)",
+    "30-12": "30 Tết (Giao thừa)"
   };
+
+  const LUNAR_SHORT_TAGS = {
+    "1-1": "M1 Tết", "2-1": "M2 Tết", "3-1": "M3 Tết", "4-1": "M4 Tết", "5-1": "M5 Tết",
+    "15-1": "Rằm T1", "10-3": "Giỗ Tổ", "15-4": "Phật Đản", "5-5": "Đoan Ngọ",
+    "15-7": "Vu Lan", "15-8": "Trung Thu", "23-12": "Ông Táo", "29-12": "29 Tết", "30-12": "Giao thừa"
+  };
+
+  const OFFICIAL_LUNAR_OFF = new Set(["29-12", "30-12", "1-1", "2-1", "3-1", "4-1", "5-1", "10-3"]);
+
+  function getHolidayMeta(dd, mm, lunarDay, lunarMonth, lunarLeap) {
+    const sKey = `${dd}-${mm}`;
+    const lKey = `${lunarDay}-${lunarMonth}`;
+    if (SOLAR_HOLIDAYS[sKey]) {
+      return { name: SOLAR_HOLIDAYS[sKey], shortTag: SOLAR_SHORT_TAGS[sKey] || SOLAR_HOLIDAYS[sKey].slice(0, 8), isOff: OFFICIAL_SOLAR_OFF.has(sKey) };
+    }
+    if (!lunarLeap && LUNAR_HOLIDAYS[lKey]) {
+      return { name: LUNAR_HOLIDAYS[lKey], shortTag: LUNAR_SHORT_TAGS[lKey] || LUNAR_HOLIDAYS[lKey].slice(0, 8), isOff: OFFICIAL_LUNAR_OFF.has(lKey) };
+    }
+    return null;
+  }
+
+  function getUpcomingHolidays(limit = 3) {
+    const now = new Date();
+    const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const found = [];
+    for (let offset = 0; offset <= 120 && found.length < limit; offset++) {
+      const dt = new Date(base.getTime() + offset * 86400000);
+      const dd = dt.getDate(), mm = dt.getMonth() + 1, yy = dt.getFullYear();
+      const l = solarToLunar(dd, mm, yy, 7);
+      const hm = getHolidayMeta(dd, mm, l.day, l.month, l.leap);
+      if (hm) {
+        found.push({
+          dd, mm, yy, offset,
+          dateStr: `${String(dd).padStart(2, "0")}/${String(mm).padStart(2, "0")}/${yy}`,
+          lunarStr: `${String(l.day).padStart(2, "0")}/${String(l.month).padStart(2, "0")} ÂL`,
+          name: hm.name, isOff: hm.isOff
+        });
+      }
+    }
+    return found;
+  }
 
   function INT(d) { return Math.floor(d); }
 
@@ -314,13 +373,31 @@ window.GDNN_LUNAR = (function () {
               c.isSunday ? "is-sun" : (c.isWeekend ? "is-sat" : ""),
               c.lunar.holiday ? "has-holiday" : ""
             ].filter(Boolean).join(" ");
+            const hm = getHolidayMeta(c.d, mm, c.lunar.day, c.lunar.month, c.lunar.leap);
             return `
-              <button type="button" class="${cls}" onclick="${pickFn}(${c.d})" title="${c.d}/${mm}/${yy} (${c.lunar.day}/${c.lunar.month} ÂL${c.lunar.holiday ? " — " + esc(c.lunar.holiday) : ""})">
+              <button type="button" class="${cls} ${hm && hm.isOff ? "is-off-day" : ""}" onclick="${pickFn}(${c.d})" title="${c.d}/${mm}/${yy} (${c.lunar.day}/${c.lunar.month} ÂL${hm ? " — " + esc(hm.name) : ""})">
                 <span class="lvn-c-sol">${c.d}</span>
                 <span class="lvn-c-lun ${c.lunar.day === 1 || c.lunar.day === 15 ? "is-special" : ""}">${esc(c.lunarLabel)}</span>
+                ${hm ? `<span class="lvn-c-hol ${hm.isOff ? "is-off" : ""}">${esc(hm.shortTag)}</span>` : ""}
               </button>`;
           }).join("")}
         </div>
+
+        ${(() => {
+          const ups = getUpcomingHolidays(3);
+          if (!ups.length) return "";
+          return `
+            <div class="lvn-upcoming-box">
+              <div class="lvn-up-head">🔔 Thông báo ngày nghỉ lễ &amp; sự kiện sắp tới</div>
+              <div class="lvn-up-list">
+                ${ups.map(u => `
+                  <div class="lvn-up-row">
+                    <span class="lvn-up-name">${u.isOff ? '<span class="lvn-up-off-pill">Nghỉ lễ</span> ' : ""}${esc(u.name)}</span>
+                    <span class="lvn-up-time"><b>${u.dateStr}</b> (${u.offset === 0 ? "Hôm nay" : `còn ${u.offset} ngày`})</span>
+                  </div>`).join("")}
+              </div>
+            </div>`;
+        })()}
       </div>`;
   }
 
@@ -404,6 +481,7 @@ window.GDNN_LUNAR = (function () {
   return {
     solarToLunar,
     getTodayInfo,
+    getUpcomingHolidays,
     renderCompactAgencyBar,
     renderWidgetHtml,
     openMonthModal,

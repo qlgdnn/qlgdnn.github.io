@@ -951,3 +951,170 @@
   max-width: 640px;
   margin: 18px auto;
 }
+
+
+/* ==========================================================================
+   CHAT TỔ KIỂU FACEBOOK / ZALO (HOVER HIỆN ⋮ / ↩ / ☺ + POPOVER NỔI) (v1.6)
+   ========================================================================== */
+.cm-chat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  align-self: flex-start;
+  position: relative;
+}
+.cm-chat-row.is-mine {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.cm-chat-row .cm-chat-msg {
+  max-width: 100%;
+  position: relative;
+}
+.cm-chat-hover-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  transform: translateY(2px);
+  flex-shrink: 0;
+}
+.cm-chat-row:hover .cm-chat-hover-tools,
+.cm-chat-row:focus-within .cm-chat-hover-tools,
+.cm-chat-hover-tools:has(.is-open) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.cm-chat-round-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.96);
+  color: #65676b;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+.cm-chat-round-btn:hover {
+  background: #edf4ff;
+  color: #1877f2;
+  border-color: #bfdbfe;
+  transform: scale(1.06);
+}
+.cm-chat-more-wrap,
+.cm-chat-react-wrap {
+  position: relative;
+}
+.cm-chat-fb-menu {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 138px;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  z-index: 40;
+}
+.cm-chat-fb-menu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+.cm-chat-more-wrap.is-open .cm-chat-fb-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cm-fb-mi {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cm-fb-mi:hover {
+  background: #f1f5f9;
+  color: #0e2652;
+}
+.cm-fb-mi.is-danger {
+  color: #b91c1c;
+}
+.cm-fb-mi.is-danger:hover {
+  background: #fef2f2;
+}
+.cm-chat-emoji-pop {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 999px;
+  padding: 3px 6px;
+  gap: 2px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.15);
+  z-index: 40;
+}
+.cm-chat-react-wrap.is-open .cm-chat-emoji-pop {
+  display: inline-flex;
+}
+.cm-chat-emoji-pop button {
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 50%;
+  transition: transform 0.14s ease;
+}
+.cm-chat-emoji-pop button:hover {
+  transform: scale(1.25);
+  background: #f1f5f9;
+}
+.cm-chat-react-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.cm-chat-react-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+  cursor: pointer;
+  color: #334155;
+}
+.cm-chat-react-pill:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}

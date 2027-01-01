@@ -1,9 +1,10 @@
 // Lớp lưu trữ song song Offline-First (IndexedDB + LocalStorage) & Online Cloud Sync (v3.6.0)
 window.GDNN_DB = (function () {
-  const DB_NAME = "QL_GDNN_HoaiAn_DB_v21";
+  const IS_LOCAL_FILE = (typeof location !== "undefined" && location.protocol === "file:");
+  const DB_NAME = IS_LOCAL_FILE ? "QL_GDNN_HoaiAn_Local_v12" : "QL_GDNN_HoaiAn_DB_v21";
   const DB_VERSION = 2;
   const STORE_NAME = "app_state";
-  const LS_KEY = "ql_gdnn_hoaian_state_v21";
+  const LS_KEY = IS_LOCAL_FILE ? "ql_gdnn_hoaian_local_v12" : "ql_gdnn_hoaian_state_v21";
   const CERT_COORDS_LS_KEY = "ql_gdnn_cert_coords_v1";
   const LOGIN_BANNER_LS_KEY = "ql_gdnn_login_banner_v1";
   let idb = null;

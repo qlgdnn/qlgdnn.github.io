@@ -4424,3 +4424,866 @@ body { font-size: 14.8px; line-height: 1.48; }
   padding: 6px 10px !important;
   min-height: 44px !important;
 }
+
+
+/* =========================================================================
+   LUỒNG DỮ LIỆU KHÉP KÍN 11 BƯỚC & THANH 4 LỚP VAI TRÒ (QL-GDNN v1.2)
+   ========================================================================= */
+.v12-role4-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 1024px) {
+  .v12-role4-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.v12-role4-cell {
+  background: #ffffff;
+  border: 1px solid #d5e2f0;
+  border-top: 3px solid #1b5fb5;
+  border-radius: 10px;
+  padding: 7px 10px;
+  box-shadow: 0 2px 6px rgba(14, 38, 82, 0.04);
+}
+.v12-role4-cell.c1 { border-top-color: #2563eb; background: #f6faff; }
+.v12-role4-cell.c2 { border-top-color: #0d9488; background: #f2fdfa; }
+.v12-role4-cell.c3 { border-top-color: #4f46e5; background: #f6f7ff; }
+.v12-role4-cell.c4 { border-top-color: #059669; background: #f2fdf7; }
+.v12-role4-hd {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0e2652;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.v12-role4-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+.v12-role4-tx {
+  font-size: 11.2px;
+  color: #475569;
+  line-height: 1.35;
+}
+.v12-urgent-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  color: #991b1b;
+  font-size: 12px;
+}
+.v12-steps-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 6px;
+}
+.v12-step-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+.v12-step-chip:hover {
+  border-color: #1b5fb5;
+  background: #eef6ff;
+  transform: translateY(-1px);
+}
+.v12-step-chip.is-ok {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+.v12-step-num {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #1b5fb5;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.v12-step-chip.is-ok .v12-step-num { background: #059669; }
+.v12-step-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0e2652;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.v12-step-st {
+  font-size: 11px;
+  font-weight: 800;
+  color: #059669;
+}
+.v12-guard-strip {
+  margin-bottom: 10px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+}
+
+
+/* =========================================================================
+   GIAO DIỆN ĐIỀU HƯỚNG LUỒNG 11 BƯỚC & TÁCH DIỆN THANH NIÊN (v1.3)
+   ========================================================================= */
+.v13-step-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 11px;
+  margin-bottom: 9px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f1f6fe 0%, #f4fbf8 100%);
+  border: 1px solid #cbdcf0;
+  border-left: 4px solid #1b5fb5;
+  font-size: 11.8px;
+  color: #0e2652;
+}
+.v13-step-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.v13-step-pill-cur {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #1b5fb5;
+  color: #ffffff;
+}
+.v13-step-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.v13-youth-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f0fdf4;
+  color: #166534;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.v13-youth-btn.is-youth {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.v13-campaign-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 960px) {
+  .v13-campaign-bar { grid-template-columns: 1fr; }
+}
+.v13-camp-card {
+  background: #ffffff;
+  border: 1px solid #d5e2f0;
+  border-left: 4px solid #0f766e;
+  border-radius: 10px;
+  padding: 8px 11px;
+}
+.v13-camp-card.is-blue { border-left-color: #1b5fb5; background: #f8fbff; }
+.v13-camp-card.is-amber { border-left-color: #d97706; background: #fffdf5; }
+.v13-camp-card.is-green { border-left-color: #059669; background: #f3fdf8; }
+
+
+/* =========================================================================
+   GIAO DIỆN THƯ VIỆN CÁ NHÂN 2 CHẾ ĐỘ (LƯỚI + KÉO THẢ / DANH SÁCH) & PILL GỌN (v1.4)
+   ========================================================================= */
+.v14-mode-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f4f7fc;
+  border: 1px solid #d5e2f0;
+}
+.v14-mode-pills {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pv-dropzone {
+  border: 1.5px dashed #60a5fa;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+  transition: all 0.15s ease;
+}
+.pv-dropzone.is-dragover {
+  background: #dbeafe;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.pv-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.pv-file-card {
+  background: #ffffff;
+  border: 1px solid #d7e2ef;
+  border-top: 3px solid #1b5fb5;
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  transition: box-shadow 0.14s ease, transform 0.14s ease;
+}
+.pv-file-card:hover {
+  box-shadow: 0 4px 12px rgba(14, 38, 82, 0.08);
+  transform: translateY(-1px);
+}
+.pv-file-card.is-active {
+  background: #eef5fd;
+  border-color: #3b82f6;
+}
+.hr-readonly-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   PHƯƠNG ÁN 2F — MẪU 2 HIỆN ĐẠI GLASS (XANH BĂNG • KÍNH SƯƠNG AURORA) (v1.5)
+   • Giữ nguyên 100% nền Sidebar xanh Navy gốc (#1b3452 → #224165)
+   • Phân vùng màu nền nhẹ cho 5 khu vực nội dung khác nhau
+   • Nút bấm chức năng có hiệu ứng kính chuyển nền & Soft Halo Ring dịu mắt
+   ========================================================================== */
+
+/* VÙNG 0: Nền tổng thể vùng làm việc Kính Sương Aurora Xanh Băng – Ngọc Lam siêu dịu */
+.main-area {
+  background:
+    radial-gradient(960px 420px at 8% -4%, rgba(56, 189, 248, 0.11), transparent 62%),
+    radial-gradient(840px 420px at 94% 6%, rgba(45, 212, 191, 0.10), transparent 60%),
+    linear-gradient(180deg, #eff6fd 0%, #f3faf9 52%, #f4f7fb 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* VÙNG 1: Thanh Topbar Kính Mờ Xanh Băng */
+.topbar {
+  background: rgba(255, 255, 255, 0.80) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-bottom: 1px solid rgba(186, 214, 244, 0.72) !important;
+  box-shadow: 0 4px 18px rgba(14, 38, 82, 0.045) !important;
+}
+#topbar-class-select {
+  background: rgba(246, 251, 255, 0.92) !important;
+  border: 1px solid rgba(174, 206, 240, 0.85) !important;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
+}
+#topbar-class-select:hover,
+#topbar-class-select:focus {
+  background: #ffffff !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.13) !important;
+}
+
+/* VÙNG 2: 4 Thẻ KPI Kính Mờ Pastel Siêu Gọn (giữ nguyên độ gọn v1.1 + Soft Halo hover) */
+.kpi-card {
+  background: linear-gradient(135deg, rgba(241, 248, 255, 0.88) 0%, rgba(230, 243, 255, 0.82) 100%) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(186, 214, 244, 0.72) !important;
+  border-left: 4px solid #1877f2 !important;
+  box-shadow: 0 3px 12px rgba(14, 38, 82, 0.045), 0 1px 0 rgba(255, 255, 255, 0.8) inset !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.18s ease !important;
+}
+.kpi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.10), 0 6px 16px rgba(14, 38, 82, 0.07) !important;
+}
+.kpi-card.blue {
+  background: linear-gradient(135deg, rgba(238, 247, 255, 0.90) 0%, rgba(224, 240, 255, 0.84) 100%) !important;
+  border-color: rgba(176, 210, 246, 0.78) !important;
+  border-left-color: #1877f2 !important;
+}
+.kpi-card.emerald,
+.kpi-card.green {
+  background: linear-gradient(135deg, rgba(237, 252, 248, 0.90) 0%, rgba(220, 247, 239, 0.84) 100%) !important;
+  border-color: rgba(167, 227, 210, 0.80) !important;
+  border-left-color: #0d9488 !important;
+}
+.kpi-card.amber {
+  background: linear-gradient(135deg, rgba(255, 251, 240, 0.92) 0%, rgba(254, 243, 216, 0.84) 100%) !important;
+  border-color: rgba(242, 213, 155, 0.82) !important;
+  border-left-color: #d97706 !important;
+}
+.kpi-card.indigo {
+  background: linear-gradient(135deg, rgba(243, 244, 255, 0.90) 0%, rgba(232, 236, 255, 0.84) 100%) !important;
+  border-color: rgba(196, 204, 246, 0.80) !important;
+  border-left-color: #4f46e5 !important;
+}
+.ctr-kpi-chip {
+  backdrop-filter: blur(12px);
+  border-color: rgba(186, 214, 244, 0.75) !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease !important;
+}
+.ctr-kpi-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.10) !important;
+}
+
+/* VÙNG 4: Khung Công cụ, Bộ lọc, Tìm kiếm — Nền Xanh Băng Pha Sương nhẹ phân tách khỏi bảng */
+.lib-mode-bar,
+.bts-quota-bar,
+.word-cert-studio-bar,
+.hv-bulk-bar,
+.pv-dropzone,
+.v14-mode-strip {
+  background: linear-gradient(135deg, rgba(238, 246, 255, 0.82) 0%, rgba(236, 251, 248, 0.74) 100%) !important;
+  border: 1px solid rgba(186, 214, 244, 0.82) !important;
+  border-radius: 11px !important;
+}
+
+/* VÙNG 5: Thẻ nội dung chính & Bảng dữ liệu — Nền Trắng Pha Lê sạch sắc nét */
+.card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(203, 220, 238, 0.82) !important;
+  box-shadow: 0 4px 18px rgba(14, 38, 82, 0.045), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+}
+.card-header {
+  border-bottom: 1px solid rgba(214, 228, 242, 0.78) !important;
+}
+.data-table thead th {
+  background: linear-gradient(180deg, #eff6fe 0%, #e6f1fc 100%) !important;
+  color: #0e2652 !important;
+  border-bottom: 1px solid #c7dcf2 !important;
+}
+.data-table tbody tr {
+  transition: background 0.14s ease;
+}
+.data-table tbody tr:hover td {
+  background: rgba(238, 246, 255, 0.65) !important;
+}
+
+/* HIỆU ỨNG CHUYỂN NÚT NỀN CHỨC NĂNG 2F (KÍNH SƯƠNG AURORA + SOFT HALO RING) */
+.btn {
+  position: relative;
+  border-radius: 9px !important;
+  transition: background 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(186, 208, 232, 0.92) !important;
+  color: #1e3a5f !important;
+}
+.btn-outline:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(234, 245, 255, 0.95) 0%, rgba(232, 251, 247, 0.90) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.85) !important;
+  color: #1877f2 !important;
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.12), 0 3px 10px rgba(24, 119, 242, 0.08) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1877f2 0%, #0e63d4 100%) !important;
+  border-color: #1366d6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(24, 119, 242, 0.22);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2282fb 0%, #1567d8 100%) !important;
+  box-shadow: 0 0 0 3.5px rgba(24, 119, 242, 0.18), 0 5px 14px rgba(24, 119, 242, 0.26) !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+  border-color: #0f766e !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.20);
+}
+.btn-success:hover:not(:disabled) {
+  background: linear-gradient(135deg, #14a598 0%, #0d8278 100%) !important;
+  box-shadow: 0 0 0 3.5px rgba(13, 148, 136, 0.18), 0 5px 14px rgba(13, 148, 136, 0.25) !important;
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.20);
+}
+.btn-amber:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fbbf24 0%, #e0820b 100%) !important;
+  box-shadow: 0 0 0 3.5px rgba(245, 158, 11, 0.20), 0 5px 14px rgba(217, 119, 6, 0.24) !important;
+}
+
+.btn-danger:hover:not(:disabled) {
+  box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.16), 0 4px 12px rgba(220, 38, 38, 0.22) !important;
+}
+
+/* Form inputs & selects: Soft Aurora Halo Focus */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.13) !important;
+}
+
+/* Nút chuyển chế độ (Segmented Pill) mượt kiểu Kính Sương */
+.exam-vault-switch,
+.perm-mode-seg {
+  background: rgba(235, 244, 255, 0.85) !important;
+  border: 1px solid rgba(186, 214, 244, 0.85) !important;
+}
+.exam-vault-sw-btn.active,
+.perm-mode-btn.active {
+  background: linear-gradient(135deg, #1877f2 0%, #0d9488 100%) !important;
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.14), 0 3px 10px rgba(24, 119, 242, 0.22) !important;
+}
+
+/* Icon Sidebar trái giữ nền Navy gốc, icon đơn sắc sáng nhẹ khi hover/active */
+.sidebar .nav-ico {
+  opacity: 0.78;
+  transition: opacity 0.16s ease, transform 0.18s ease, color 0.16s ease;
+}
+.sidebar .nav-item:hover .nav-ico,
+.sidebar .nav-fly-trigger:hover .nav-ico {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.sidebar .nav-item.active .nav-ico {
+  opacity: 1;
+  color: #93c5fd;
+}
+
+/* Bảo toàn 100% chất lượng in A4 trắng sạch không dính nền sương */
+@media print {
+  .main-area, .card, .topbar, .data-table thead th {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   NÂNG CẤP GIAO DIỆN TOÀN DIỆN v1.6 (HẠ SẮC DỊU 3 TÔNG NÚT + KHO GT 1 HÀNG +
+   LỊCH VẠN NIÊN LỄ + CỔNG NGOÀI 3 CỘT 2F + TRANG ĐĂNG NHẬP GỌN 405PX & QR ZALO)
+   ========================================================================== */
+
+/* 1. Kho Giáo trình: 4 nút (Xem | Lưu | Thay | Xóa) thẳng 1 hàng ngang */
+.gt-action-cell {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  gap: 4px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+.gt-action-cell .btn {
+  padding: 4px 7px !important;
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+}
+
+/* 2. Hạ sắc dịu 3 tông nút Xanh dương, Xanh ngọc & Cam toàn hệ thống (không chói mắt) */
+.btn-primary {
+  background: linear-gradient(135deg, #4378b8 0%, #3465a1 100%) !important;
+  border-color: #3465a1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(52, 101, 161, 0.16) !important;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4d83c4 0%, #3b6fb0 100%) !important;
+  box-shadow: 0 0 0 3px rgba(67, 120, 184, 0.16), 0 4px 12px rgba(52, 101, 161, 0.20) !important;
+}
+.btn-success {
+  background: linear-gradient(135deg, #358c7f 0%, #2b796d 100%) !important;
+  border-color: #2b796d !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(43, 121, 109, 0.16) !important;
+}
+.btn-success:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3d9a8c 0%, #308578 100%) !important;
+  box-shadow: 0 0 0 3px rgba(53, 140, 127, 0.16), 0 4px 12px rgba(43, 121, 109, 0.20) !important;
+}
+.btn-amber {
+  background: linear-gradient(135deg, #fff5df 0%, #fdebc8 100%) !important;
+  border: 1px solid #e7c27c !important;
+  color: #8a540e !important;
+  box-shadow: 0 1px 4px rgba(180, 118, 28, 0.10) !important;
+}
+.btn-amber:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffefc9 0%, #fae0ad 100%) !important;
+  border-color: #d9a74f !important;
+  color: #704108 !important;
+  box-shadow: 0 0 0 3px rgba(217, 167, 79, 0.16), 0 3px 10px rgba(180, 118, 28, 0.14) !important;
+}
+
+/* 3. Lịch Vạn Niên: Nhãn ngày lễ ngay trong ô + Thanh thông báo nghỉ lễ sắp tới */
+.lvn-cell {
+  min-height: 46px !important;
+  padding: 3px 2px !important;
+  justify-content: flex-start !important;
+}
+.lvn-cell.is-off-day {
+  background: #fff5f5 !important;
+  border-color: #fecaca !important;
+}
+.lvn-c-hol {
+  display: block;
+  font-size: 8.8px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #0f766e;
+  background: #e6faf6;
+  border-radius: 4px;
+  padding: 0 3px;
+  margin-top: 1px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lvn-c-hol.is-off {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+.lvn-cell.is-selected .lvn-c-hol {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.lvn-upcoming-box {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0f8ff 0%, #f0fdf8 100%);
+  border: 1px solid #c7dff5;
+}
+.lvn-up-head {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0e2652;
+  margin-bottom: 5px;
+}
+.lvn-up-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lvn-up-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #334155;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.78);
+}
+.lvn-up-off-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.lvn-up-time {
+  font-size: 11px;
+  color: #0f766e;
+  white-space: nowrap;
+}
+
+/* 4. Giao diện Ngoài 2 Màn hình (Cổng Ngoài 3 cột 2F + Trang Đăng nhập gọn 405px + QR Zalo) */
+.v16-portal-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(960px 420px at 8% -4%, rgba(56, 189, 248, 0.13), transparent 62%),
+    radial-gradient(840px 420px at 94% 6%, rgba(45, 212, 191, 0.11), transparent 60%),
+    linear-gradient(180deg, #eff6fd 0%, #f3faf9 52%, #f4f7fb 100%);
+  display: flex;
+  flex-direction: column;
+}
+.v16-portal-3col {
+  max-width: 1380px;
+  width: 100%;
+  margin: 14px auto 24px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 242px minmax(0, 1fr) 290px;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1120px) {
+  .v16-portal-3col { grid-template-columns: 220px minmax(0, 1fr); }
+  .v16-portal-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+}
+@media (max-width: 820px) {
+  .v16-portal-3col { grid-template-columns: 1fr; }
+}
+.v16-left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v16-menu-grp {
+  border-radius: 13px;
+  padding: 9px;
+  border: 1px solid rgba(186, 214, 244, 0.78);
+  backdrop-filter: blur(12px);
+}
+.v16-menu-grp.g1 { background: linear-gradient(160deg, rgba(239, 246, 255, 0.88), rgba(247, 251, 255, 0.85)); }
+.v16-menu-grp.g2 { background: linear-gradient(160deg, rgba(238, 252, 249, 0.88), rgba(246, 253, 251, 0.85)); border-color: rgba(167, 227, 210, 0.78); }
+.v16-menu-grp.g3 { background: linear-gradient(160deg, rgba(243, 244, 255, 0.88), rgba(248, 249, 255, 0.85)); border-color: rgba(196, 204, 246, 0.78); }
+.v16-menu-grp-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4b617a;
+  padding: 2px 6px 6px;
+}
+.v16-p-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #1e293b;
+  font-size: 12.6px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v16-p-item:hover {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(147, 197, 253, 0.65);
+  color: #1877f2;
+  transform: translateX(2px);
+}
+.v16-p-item.is-active {
+  background: #ffffff;
+  border-color: rgba(125, 185, 248, 0.85);
+  color: #1877f2;
+  box-shadow: 0 2px 8px rgba(24, 119, 242, 0.10);
+}
+.v16-p-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #1877f2, #0d9488);
+}
+.v16-p-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #65676b;
+}
+.v16-p-item:hover .v16-p-ico,
+.v16-p-item.is-active .v16-p-ico {
+  color: #1877f2;
+  background: #edf5ff;
+  border-color: #93c5fd;
+}
+.v16-center-glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(186, 214, 244, 0.78);
+  border-radius: 16px;
+  padding: 13px;
+  box-shadow: 0 8px 26px rgba(14, 38, 82, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.v16-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v16-right-card {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(186, 214, 244, 0.78);
+  border-radius: 13px;
+  padding: 12px 13px;
+  box-shadow: 0 4px 14px rgba(14, 38, 82, 0.045);
+}
+.v16-sogd-pastel {
+  background: linear-gradient(135deg, #e7f2fd 0%, #e4f7f4 100%) !important;
+  border: 1px solid #bfdbf5 !important;
+  color: #0e2652;
+  text-align: center;
+}
+.v16-btn-soft-blue {
+  background: #edf5ff !important;
+  border: 1px solid #c5defa !important;
+  color: #1e56a0 !important;
+  font-weight: 700 !important;
+}
+.v16-btn-soft-blue:hover { background: #deeeff !important; }
+.v16-btn-soft-teal {
+  background: #ebfaf6 !important;
+  border: 1px solid #bce8dd !important;
+  color: #0f766e !important;
+  font-weight: 700 !important;
+}
+.v16-btn-soft-teal:hover { background: #d9f5ee !important; }
+
+/* Màn hình 2: Trang Đăng nhập Banner toàn màn hình + Khung gọn 405px bám phải */
+.v16-login-stage {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 28px 42px;
+  background-color: #0c2348;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-y: auto;
+}
+.v16-login-stage.is-default-bg {
+  background-image:
+    radial-gradient(640px 380px at 18% 24%, rgba(56, 189, 248, 0.24), transparent 62%),
+    radial-gradient(520px 340px at 50% 82%, rgba(45, 212, 191, 0.16), transparent 62%),
+    linear-gradient(135deg, #0b2247 0%, #153b70 52%, #0e3a5c 100%);
+}
+.v16-login-top-left {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v16-login-banner-caption {
+  position: absolute;
+  left: 44px;
+  bottom: 44px;
+  max-width: 540px;
+  z-index: 2;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 920px) {
+  .v16-login-stage { justify-content: center; padding: 68px 16px 24px; }
+  .v16-login-banner-caption { display: none; }
+}
+.v16-login-box-compact {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 405px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  box-shadow: 0 22px 54px rgba(6, 20, 46, 0.42);
+  overflow: hidden;
+}
+.v16-qr-frame {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 6px auto 8px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #bfd7f2;
+  box-shadow: 0 6px 18px rgba(14, 38, 82, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.v16-qr-laser {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #1877f2, #0d9488, transparent);
+  box-shadow: 0 0 8px rgba(24, 119, 242, 0.65);
+  animation: v16QrScan 2.3s ease-in-out infinite;
+}
+@keyframes v16QrScan {
+  0%, 100% { top: 12px; opacity: 0.7; }
+  50% { top: calc(100% - 14px); opacity: 1; }
+}

@@ -716,21 +716,42 @@ window.GDNN_CM = (function () {
                 const isMine = canRecallItem(currentUser, m.senderUsername);
                 const isRec = m.status === "recalled";
                 return `
-                  <div class="cm-chat-msg ${isMine ? "is-mine" : ""} ${isRec ? "is-recalled" : ""}">
-                    <div class="cm-chat-meta">
-                      <b class="cm-chat-author">${esc(sName)}</b>
-                      <span class="cm-chat-time">${esc(m.createdAt)}</span>
+                  <div class="cm-chat-row ${isMine ? "is-mine" : ""}">
+                    <div class="cm-chat-msg ${isMine ? "is-mine" : ""} ${isRec ? "is-recalled" : ""}">
+                      <div class="cm-chat-meta">
+                        <b class="cm-chat-author">${esc(sName)}</b>
+                        <span class="cm-chat-time">${esc(m.createdAt)}</span>
+                      </div>
+                      ${m.replySnippet ? `<div class="cm-chat-quote">↩ <b>${esc(m.replyAuthor || "")}:</b> ${esc(m.replySnippet)}</div>` : ""}
+                      ${isRec ? `<div style="font-style:italic;color:#92400e;font-size:12px;">↺ Tin nhắn đã thu hồi (chỉ người gửi &amp; Lãnh đạo thấy)</div>` : ""}
+                      ${m.content ? `<div class="cm-chat-body">${esc(m.content)}</div>` : ""}
+                      ${renderAttachmentList(m.attachments, "chat:" + m.id)}
+                      ${(() => {
+                        const rObj = m.reactions && typeof m.reactions === "object" ? m.reactions : {};
+                        const rKeys = Object.keys(rObj).filter(em => Array.isArray(rObj[em]) && rObj[em].length > 0);
+                        if (!rKeys.length) return "";
+                        return `<div class="cm-chat-react-pills">${rKeys.map(em => `<button type="button" class="cm-chat-react-pill" onclick="GDNN_CM.reactChatMsg('${esc(m.id)}','${esc(em)}')" title="Bấm để thả / bỏ cảm xúc">${em} <span>${rObj[em].length}</span></button>`).join("")}</div>`;
+                      })()}
                     </div>
-                    ${m.replySnippet ? `<div class="cm-chat-quote">↩ <b>${esc(m.replyAuthor || "")}:</b> ${esc(m.replySnippet)}</div>` : ""}
-                    ${isRec ? `<div style="font-style:italic;color:#92400e;font-size:12px;">↺ Tin nhắn đã thu hồi (chỉ người gửi &amp; Lãnh đạo thấy)</div>` : ""}
-                    ${m.content ? `<div class="cm-chat-body">${esc(m.content)}</div>` : ""}
-                    ${renderAttachmentList(m.attachments, "chat:" + m.id)}
-                    <div class="cm-chat-actions">
-                      ${!isRec ? `<button type="button" class="cm-chat-act-btn" onclick="GDNN_CM.setChatReply('${esc(m.id)}')"><span class="cm-act-ico">↩</span> Trả lời</button>` : ""}
-                      ${(canMgr || canDel) && !isRec ? `<button type="button" class="cm-chat-act-btn" onclick="GDNN_CM.pinChatMsg('${esc(m.id)}')"><span class="cm-act-ico">📌</span> Ghim</button>` : ""}
-                      ${!isRec && (isMine || canDel) ? `<button type="button" class="cm-chat-act-btn is-soft-warn" onclick="GDNN_CM.recallChatMsg('${esc(m.id)}')"><span class="cm-act-ico">↺</span> Thu hồi</button>` : ""}
-                      ${isRec && (isMine || canDel) ? `<button type="button" class="cm-chat-act-btn is-soft-info" onclick="GDNN_CM.reloadChatMsg('${esc(m.id)}')"><span class="cm-act-ico">↻</span> Tải lại</button>` : ""}
-                      ${canDel ? `<button type="button" class="cm-chat-act-btn is-soft-danger" onclick="GDNN_CM.deleteChatMsg('${esc(m.id)}')"><span class="cm-act-ico">✕</span> Xóa</button>` : ""}
+                    <div class="cm-chat-hover-tools" data-msg-id="${esc(m.id)}">
+                      <div class="cm-chat-more-wrap">
+                        <button type="button" class="cm-chat-round-btn" title="Thêm tùy chọn (Thu hồi, Chuyển tiếp, Ghim...)" onclick="event.stopPropagation();GDNN_CM.toggleChatMenu(this)">⋮</button>
+                        <div class="cm-chat-fb-menu" onclick="event.stopPropagation()">
+                          ${!isRec && (isMine || canDel) ? `<button type="button" class="cm-fb-mi" onclick="GDNN_CM.recallChatMsg('${esc(m.id)}')">Thu hồi</button>` : ""}
+                          ${isRec && (isMine || canDel) ? `<button type="button" class="cm-fb-mi" onclick="GDNN_CM.reloadChatMsg('${esc(m.id)}')">Tải lại để gửi</button>` : ""}
+                          ${!isRec ? `<button type="button" class="cm-fb-mi" onclick="GDNN_CM.forwardChatMsg('${esc(m.id)}')">Chuyển tiếp</button>` : ""}
+                          ${(canMgr || canDel) && !isRec ? `<button type="button" class="cm-fb-mi" onclick="GDNN_CM.pinChatMsg('${esc(m.id)}')">Ghim</button>` : ""}
+                          ${canDel ? `<button type="button" class="cm-fb-mi is-danger" onclick="GDNN_CM.deleteChatMsg('${esc(m.id)}')">Xóa tin nhắn</button>` : ""}
+                        </div>
+                      </div>
+                      ${!isRec ? `<button type="button" class="cm-chat-round-btn" title="Trả lời tin nhắn" onclick="GDNN_CM.setChatReply('${esc(m.id)}')">↩</button>` : ""}
+                      ${!isRec ? `
+                        <div class="cm-chat-react-wrap">
+                          <button type="button" class="cm-chat-round-btn" title="Bày tỏ cảm xúc" onclick="event.stopPropagation();GDNN_CM.toggleChatReactBar(this)">☺</button>
+                          <div class="cm-chat-emoji-pop" onclick="event.stopPropagation()">
+                            ${["👍","❤️","😂","😮","🙏"].map(em => `<button type="button" onclick="GDNN_CM.reactChatMsg('${esc(m.id)}','${em}')">${em}</button>`).join("")}
+                          </div>
+                        </div>` : ""}
                     </div>
                   </div>`;
               }).join("")}
@@ -1361,6 +1382,54 @@ window.GDNN_CM = (function () {
       }, 40);
     },
 
+    toggleChatMenu(btnEl) {
+      const wrap = btnEl && btnEl.closest(".cm-chat-more-wrap");
+      if (!wrap) return;
+      const willOpen = !wrap.classList.contains("is-open");
+      document.querySelectorAll(".cm-chat-more-wrap.is-open, .cm-chat-react-wrap.is-open").forEach(el => el.classList.remove("is-open"));
+      if (willOpen) wrap.classList.add("is-open");
+    },
+
+    toggleChatReactBar(btnEl) {
+      const wrap = btnEl && btnEl.closest(".cm-chat-react-wrap");
+      if (!wrap) return;
+      const willOpen = !wrap.classList.contains("is-open");
+      document.querySelectorAll(".cm-chat-more-wrap.is-open, .cm-chat-react-wrap.is-open").forEach(el => el.classList.remove("is-open"));
+      if (willOpen) wrap.classList.add("is-open");
+    },
+
+    forwardChatMsg(msgId) {
+      document.querySelectorAll(".cm-chat-more-wrap.is-open").forEach(el => el.classList.remove("is-open"));
+      const c = ctx();
+      if (!c) return;
+      const y = ensureRoomState(c.activeYear);
+      const m = y.cmChat.find(x => x.id === msgId);
+      if (!m) return;
+      const txt = `[Chuyển tiếp từ ${m.senderName || "GV"}]: ${m.content || "[Tệp đính kèm]"}`;
+      ui.chatDraft = txt;
+      try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch {}
+      rerender();
+      setTimeout(() => document.getElementById("cm-chat-inp")?.focus(), 30);
+      c.toast("↪️ Đã sao chép & đưa nội dung chuyển tiếp vào ô nhập tin nhắn!", "ok");
+    },
+
+    async reactChatMsg(msgId, emoji) {
+      document.querySelectorAll(".cm-chat-react-wrap.is-open").forEach(el => el.classList.remove("is-open"));
+      const c = ctx();
+      if (!c) return;
+      const y = ensureRoomState(c.activeYear);
+      const m = y.cmChat.find(x => x.id === msgId);
+      if (!m) return;
+      if (!m.reactions || typeof m.reactions !== "object") m.reactions = {};
+      if (!Array.isArray(m.reactions[emoji])) m.reactions[emoji] = [];
+      const me = String((c.currentUser && c.currentUser.username) || "admin").toLowerCase();
+      const idx = m.reactions[emoji].indexOf(me);
+      if (idx >= 0) m.reactions[emoji].splice(idx, 1);
+      else m.reactions[emoji].push(me);
+      m._updatedAt = new Date().toISOString();
+      await saveAndRefresh();
+    },
+
     async pinChatMsg(msgId) {
       const c = ctx();
       if (!c || (!canManageRoom(c.currentUser) && !canDeleteItem(c.currentUser))) return;
@@ -1426,3 +1495,8 @@ window.GDNN_CM = (function () {
     }
   };
 })();
+if (typeof document !== "undefined") {
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".cm-chat-more-wrap.is-open, .cm-chat-react-wrap.is-open").forEach(el => el.classList.remove("is-open"));
+  });
+}

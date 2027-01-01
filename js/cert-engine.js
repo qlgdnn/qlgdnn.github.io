@@ -800,8 +800,10 @@ window.GDNN_CERT = (function () {
   }
 
   function buildSOCCCHtml(list, meta = {}, isCopy = false) {
-    const title = isCopy ? "SỔ CẤP BẢN SAO CHỨNG CHỈ SƠ CẤP" : "SỔ CẤP CHỨNG CHỈ SƠ CẤP";
-    const rows = list.filter(s => !isFailGrade(s.gradeVN)).map((st, idx) => `<tr>
+    const isDaoTao = meta && meta.certBookKind === "dao_tao";
+    const baseBookTitle = isDaoTao ? "CHỨNG CHỈ ĐÀO TẠO (CHƯƠNG TRÌNH NGHỀ KHÁC < 03 THÁNG)" : "CHỨNG CHỈ SƠ CẤP";
+    const title = isCopy ? `SỔ CẤP BẢN SAO ${baseBookTitle}` : `SỔ CẤP ${baseBookTitle}`;
+    const rows = list.filter(s => !isFailGrade(s.gradeVN) && !s.blockedByRemediation).map((st, idx) => `<tr>
       <td style="text-align:center;">${idx + 1}</td><td>${escapeHtml(getFullVN(st))}</td>
       <td style="text-align:center;">${escapeHtml(st.dobVN)}</td><td style="text-align:center;">${escapeHtml(st.serialNo)}</td>
       <td style="text-align:center;">${escapeHtml(st.regNo)}</td>

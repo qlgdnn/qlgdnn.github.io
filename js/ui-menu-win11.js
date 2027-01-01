@@ -21,6 +21,120 @@ window.GDNN_UI_MENU = (function () {
     caidat: "Cài đặt"
   };
 
+
+  // Hệ thống Icon SVG nét mảnh đơn sắc kiểu Facebook (v1.5 — Phương án 2F Kính Sương Aurora)
+  const MONO_SVGS = {
+    folder:   '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+    book:     '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    doc:      '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+    check:    '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    users:    '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+    calendar: '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    spark:    '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>',
+    shield:   '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    printer:  '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+    chart:    '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    clock:    '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>',
+    gear:     '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    wallet:   '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/><path d="M2 10h20"/></svg>',
+    award:    '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+    pen:      '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    grid:     '<svg class="fb2f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'
+  };
+
+  function pickMonoIcon(specKey, title) {
+    const k = String(specKey || "").toLowerCase();
+    const t = normVi(title || "");
+    if (k.includes("thuvien") || t.includes("thu vien") || t.includes("thu muc")) return MONO_SVGS.folder;
+    if (k.includes("all") || t.includes("kho luu tru")) return MONO_SVGS.grid;
+    if (k.includes("chuyenmon") || k.includes("giaotrinh") || k.includes("sosach") || k.includes("soccc") || k.includes("dm21")) return MONO_SVGS.book;
+    if (k.includes("ppct") || k.includes("chamcong")) return MONO_SVGS.calendar;
+    if (k.includes("giaoan") || k.includes("dekt")) return MONO_SVGS.spark;
+    if (k.includes("nhatky") || k.includes("security") || t.includes("ky so") || t.includes("2fa")) return MONO_SVGS.shield;
+    if (k.includes("print") || t.includes("in chung chi")) return MONO_SVGS.printer;
+    if (k.includes("chungtu") || k.includes("dangky") || k.includes("mauhoso") || k.includes("hoigiang")) return MONO_SVGS.doc;
+    if (k.includes("quotas") || k.includes("tracking") || k.includes("bangdiem") || k.includes("table12")) return MONO_SVGS.chart;
+    if (k.includes("ketoan") || k.includes("dutoan") || k.includes("khoitao_dt") || t.includes("luong")) return MONO_SVGS.wallet;
+    if (k.includes("history") || t.includes("lich su") || t.includes("viec lam")) return MONO_SVGS.clock;
+    if (k.includes("chuky") || k.includes("vpp") || t.includes("chu ky")) return MONO_SVGS.pen;
+    if (k.includes("hocvien") || k.includes("dauvao") || k.includes("donvi") || k.includes("users") || t.includes("ca nhan")) return MONO_SVGS.users;
+    if (k.includes("settings") || k.includes("hethong") || k.includes("giaodien")) return MONO_SVGS.gear;
+    if (t.includes("danh gia") || t.includes("xep loai")) return MONO_SVGS.award;
+    return MONO_SVGS.check;
+  }
+
+  // Các thẻ có >= 2 thẻ con / chế độ thực tế: xổ trực tiếp kiểu Facebook (1 chạm nhảy thẳng ngay cả từ thẻ khác!)
+  const REAL_CHILD_SPECS = {
+    "hosotrungtam:all": {
+      header: "KHO LƯU TRỮ TRUNG TÂM (5 MỤC CON)",
+      items: [
+        { label: "0. Pháp lý, CTĐT & Hợp đồng (B0, B3, B4)", badge: "B0–B4", cls: "teal", jump: ["hosotrungtam", "all", "tham_dinh_hd"] },
+        { label: "1. Khởi tạo Thông số & Tạo Hồ sơ (a → e)", badge: "Bước 1", cls: "blue", jump: ["hosotrungtam", "all", "kho"] },
+        { label: "2. Duyệt & Lưu trữ Hồ sơ Mở lớp (7 mẫu)", badge: "7 mẫu", cls: "blue", jump: ["hosotrungtam", "all", "molop"] },
+        { label: "3. Duyệt & Lưu trữ Hồ sơ Kết thúc (5 mẫu)", badge: "5 mẫu", cls: "ok", jump: ["hosotrungtam", "all", "ketthuc"] },
+        { label: "4. Kiểm tra đột xuất lớp (Bước 7)", badge: "B7", cls: "warn", jump: ["hosotrungtam", "all", "kiemtra_dx"] }
+      ]
+    },
+    "hosotrungtam:chuyenmon": {
+      header: "HỒ SƠ CHUYÊN MÔN (4 MỤC CON)",
+      items: [
+        { label: "1. Đề kiểm tra (Theo Lớp & Ngành)", badge: "2 cấp", cls: "blue", jump: ["hosotrungtam", "chuyenmon", "tv:dekt"] },
+        { label: "2. Giáo án & Sổ sách (Kiểm duyệt 2 cấp)", badge: "Duyệt", cls: "blue", jump: ["hosotrungtam", "chuyenmon", "tv:giaoan"] },
+        { label: "3. Tiến độ & Hạn nộp (Báo đỏ trễ hạn)", badge: "Báo đỏ", cls: "warn", jump: ["hosotrungtam", "chuyenmon", "tv:tiendo"] },
+        { label: "4. Lịch sử Hồ sơ Chuyên môn", badge: "Nhật ký", cls: "", jump: ["hosotrungtam", "chuyenmon", "tv:lichsu"] }
+      ]
+    },
+    "bantuyensinh:quotas": {
+      header: "KHẢO SÁT & CHỈ TIÊU 9 XÃ (B1–B2)",
+      items: [
+        { label: "Chỉ tiêu 9 Xã (Nông nghiệp & Phi NN)", badge: "9 Xã", cls: "blue", jump: ["bantuyensinh", "quotas", "bts_quota"] },
+        { label: "Khảo sát 9 Xã & Danh mục tỉnh (Cổng 1)", badge: "B1–B2", cls: "teal", jump: ["bantuyensinh", "quotas", "bts_survey"] }
+      ]
+    },
+    "inbang:history": {
+      header: "LỊCH SỬ IN & THEO DÕI VIỆC LÀM (B10)",
+      items: [
+        { label: "Lịch sử Đợt in & Thư viện DS_Inbang", badge: "Lịch sử", cls: "blue", jump: ["inbang", "history", "ib_history"] },
+        { label: "Theo dõi Việc làm 3–6T & Phản hồi (B10)", badge: "KPI ≥85%", cls: "ok", jump: ["inbang", "history", "ib_vieclam"] }
+      ]
+    },
+    "chiphi:ketoan": {
+      header: "HỒ SƠ KẾ TOÁN & KIỂM TOÁN 3 LỚP (B9)",
+      items: [
+        { label: "Giải ngân 9 Xã & 9 Chứng từ lớp", badge: "9 Xã", cls: "blue", jump: ["chiphi", "ketoan", "acc_giaingan"] },
+        { label: "Kiểm toán 3 lớp NĐ 338 & Nghiệm thu – Thanh lý", badge: "Bước 9", cls: "ok", jump: ["chiphi", "ketoan", "acc_audit"] }
+      ]
+    },
+    "hoso:thuvien_cn": {
+      header: "THƯ VIỆN CÁ NHÂN (2 CHẾ ĐỘ XEM)",
+      items: [
+        { label: "Dạng Lưới (Kéo thả tệp trực quan)", badge: "Lưới", cls: "blue", jump: ["hoso", "thuvien_cn", "pv:grid"] },
+        { label: "Dạng Bảng danh sách gọn", badge: "Bảng", cls: "teal", jump: ["hoso", "thuvien_cn", "pv:list"] }
+      ]
+    },
+    "hosotrungtam:thuvien_bgd": {
+      header: "THƯ VIỆN CÁ NHÂN (2 CHẾ ĐỘ XEM)",
+      items: [
+        { label: "Dạng Lưới (Kéo thả tệp trực quan)", badge: "Lưới", cls: "blue", jump: ["hosotrungtam", "thuvien_bgd", "pv:grid"] },
+        { label: "Dạng Bảng danh sách gọn", badge: "Bảng", cls: "teal", jump: ["hosotrungtam", "thuvien_bgd", "pv:list"] }
+      ]
+    },
+    "inbang:thuvien_cn": {
+      header: "THƯ VIỆN CÁ NHÂN (2 CHẾ ĐỘ XEM)",
+      items: [
+        { label: "Dạng Lưới (Kéo thả tệp trực quan)", badge: "Lưới", cls: "blue", jump: ["inbang", "thuvien_cn", "pv:grid"] },
+        { label: "Dạng Bảng danh sách gọn", badge: "Bảng", cls: "teal", jump: ["inbang", "thuvien_cn", "pv:list"] }
+      ]
+    },
+    "chiphi:thuvien_cn": {
+      header: "THƯ VIỆN CÁ NHÂN (2 CHẾ ĐỘ XEM)",
+      items: [
+        { label: "Dạng Lưới (Kéo thả tệp trực quan)", badge: "Lưới", cls: "blue", jump: ["chiphi", "thuvien_cn", "pv:grid"] },
+        { label: "Dạng Bảng danh sách gọn", badge: "Bảng", cls: "teal", jump: ["chiphi", "thuvien_cn", "pv:list"] }
+      ]
+    }
+  };
+
   const SUBMENU_SPECS = {
     "caidat:donvi": {
       header: "ĐƠN VỊ & BAN LÃNH ĐẠO",
@@ -100,6 +214,13 @@ window.GDNN_UI_MENU = (function () {
       items: [
         { label: "Tiếp nhận, đối soát & duyệt hồ sơ lớp mới", badge: "Duyệt ký", cls: "blue", find: "Thư mục" },
         { label: "Ban hành Danh sách Trúng tuyển chính thức", badge: "DS TT", cls: "ok", find: "Trúng tuyển" }
+      ]
+    },
+    "bantuyensinh:khaosat_nd338": {
+      header: "KHẢO SÁT 9 XÃ, DANH MỤC TỈNH & SOI TRÙNG CCCD (B1, B2, B5)",
+      items: [
+        { label: "Phiếu khảo sát nhu cầu 9 Xã & Doanh nghiệp (B1)", badge: "B1", cls: "blue", find: "Khảo sát" },
+        { label: "Soi trùng CCCD đa năm NĐ 338 & Nhánh Thiếu sĩ số (B5)", badge: "Cổng 2", cls: "warn", find: "Soi trùng" }
       ]
     },
     "bantuyensinh:tracking": {
@@ -203,6 +324,12 @@ window.GDNN_UI_MENU = (function () {
         { label: "Kho lưu trữ riêng từng tài khoản đăng nhập", badge: "Riêng tư", cls: "teal", find: "Thư viện" }
       ]
     },
+    "hosotrungtam:kiemtra_dx": {
+      header: "KIỂM TRA ĐỘT XUẤT LỚP HỌC (BƯỚC 7)",
+      items: [
+        { label: "Biên bản kiểm tra đột xuất sĩ số thực (BGĐ / Xã)", badge: "B7", cls: "warn", find: "Kiểm tra đột xuất" }
+      ]
+    },
     "hosotrungtam:nhatky_kyso": {
       header: "NHẬT KÝ KÝ SỐ & KIỂM DUYỆT (SHA-256)",
       items: [
@@ -253,6 +380,13 @@ window.GDNN_UI_MENU = (function () {
         { label: "Danh mục mã nghề TT77 & Căn lề máy in riêng", badge: "TT77", cls: "blue", find: "Máy in" }
       ]
     },
+    "inbang:vieclam": {
+      header: "THEO DÕI VIỆC LÀM 3–6 THÁNG & PHẢN HỒI B10 → B1",
+      items: [
+        { label: "Sổ theo dõi việc làm & KPI ≥85% (Đề án 3123)", badge: "≥85%", cls: "ok", find: "Việc làm" },
+        { label: "Gửi phản hồi vòng lặp về Bước 1 kỳ sau", badge: "10 → 1", cls: "blue", find: "Phản hồi" }
+      ]
+    },
     "inbang:thuvien_cn": {
       header: "THƯ VIỆN CÁ NHÂN GIÁO VỤ",
       items: [
@@ -281,6 +415,13 @@ window.GDNN_UI_MENU = (function () {
       header: "ĐỊNH MỨC KT-KT 21 NGHỀ (QĐ 3966)",
       items: [
         { label: "Tra cứu 16 tệp PDF Định mức KT-KT gốc tỉnh", badge: "16 PDF", cls: "teal", find: "Định mức" }
+      ]
+    },
+    "chiphi:nghiemthu": {
+      header: "KIỂM TOÁN 3 LỚP NĐ 338 & NGHIỆM THU – THANH LÝ (BƯỚC 9)",
+      items: [
+        { label: "Đối chiếu Điểm danh ↔ Kiểm tra đột xuất ↔ Tiền ăn", badge: "3 lớp", cls: "blue", find: "Kiểm toán chéo" },
+        { label: "Biên bản Nghiệm thu & Thanh lý HĐ / Giao NV", badge: "B9", cls: "ok", find: "Nghiệm thu" }
       ]
     },
     "chiphi:thuvien_cn": {
@@ -325,9 +466,9 @@ window.GDNN_UI_MENU = (function () {
     { mod: "tuyensinh", sub: "hocvien", title: "1. Khởi tạo học viên & Checklist 6/6", group: "Tuyển sinh", kw: "khoi tao hoc vien danh sach hoc vien nap file tho mau 30 cot checklist 6/6" },
     { mod: "tuyensinh", sub: "dauvao", title: "2. Nạp danh sách đầu vào (9 Xã)", group: "Tuyển sinh", kw: "nap danh sach dau vao tuyen sinh 9 xa gv duyet gui ban ts" },
     { mod: "tuyensinh", sub: "dangky", title: "3. Bộ Hồ sơ Đăng ký (0 → 4)", group: "Tuyển sinh", kw: "bo ho so dang ky syll cam ket" },
-    { mod: "bantuyensinh", sub: "quotas", title: "1. Chỉ tiêu 9 Xã (NN & Phi NN)", group: "Ban Tuyển sinh", kw: "chi tieu 9 xa nong nghiep phi nong nghiep" },
+    { mod: "bantuyensinh", sub: "quotas", title: "1. Khảo sát & Chỉ tiêu 9 Xã (NN & Phi NN)", group: "Ban Tuyển sinh", kw: "khao sat nhu cau chi tieu 9 xa nong nghiep phi nong nghiep danh muc tinh" },
     { mod: "bantuyensinh", sub: "tracking", title: "2. Bảng Theo dõi & Báo cáo Tuyển sinh", group: "Ban Tuyển sinh", kw: "theo doi bao cao tuyen sinh thong ke duyet danh sach" },
-    { mod: "bantuyensinh", sub: "folder", title: "3. Thư mục Lớp Ban Tuyển sinh", group: "Ban Tuyển sinh", kw: "thu muc lop ban tuyen sinh duyet ky ds trung tuyen" },
+    { mod: "bantuyensinh", sub: "folder", title: "3. Thư mục Lớp Ban TS (Soi CCCD & Duyệt)", group: "Ban Tuyển sinh", kw: "thu muc lop ban tuyen sinh soi trung cccd nd338 thieu si so duyet ky" },
     { mod: "hoatdongcm", sub: "", title: "Hoạt động Chuyên môn (Nhóm trao đổi • Bỏ phiếu • Lịch VN)", group: "Chuyên môn", kw: "hoat dong chuyen mon nhom facebook chat bo phieu lich van nien" },
     { mod: "hoso", sub: "giaotrinh", title: "1. Kho Giáo trình (6 PDF gốc)", group: "Hồ sơ GV", kw: "kho giao trinh pdf md01 md02 md03 md04 md05" },
     { mod: "hoso", sub: "ppct", title: "2. Tạo PPCT / Kế hoạch giảng dạy (TT 05)", group: "Hồ sơ GV", kw: "tao ppct ke hoach giang day 12 cot 15 cot 60 ngay khdt" },
@@ -343,14 +484,17 @@ window.GDNN_UI_MENU = (function () {
     { mod: "hosotrungtam", sub: "chungtu", title: "Duyệt Hồ sơ Chứng từ lớp", group: "Hồ sơ TT", kw: "duyet ho so chung tu mo khoa in" },
     { mod: "hosotrungtam", sub: "thuvien_bgd", title: "Thư viện cá nhân (Theo tài khoản)", group: "Hồ sơ TT", kw: "thu vien ca nhan ban giam doc pho giam doc" },
     { mod: "hosotrungtam", sub: "nhatky_kyso", title: "Nhật ký Ký số & Kiểm duyệt (SHA-256)", group: "Hồ sơ TT", kw: "nhat ky ky so kiem duyet sha256 ban giam doc" },
+    { mod: "hosotrungtam", sub: "all", title: "Pháp lý Bước 0, Thẩm định CTĐT & Kiểm tra đột xuất", group: "Hồ sơ TT", kw: "phap ly quy che tt79 tham dinh ctdt hop dong kiem tra dot xuat buoc 0 3 4 7" },
     { mod: "inbang", sub: "print", title: "In Chứng chỉ Sơ cấp (TT 34/2018)", group: "Giáo vụ & In Bằng", kw: "in chung chi in bang phoi tt34 epson canon" },
     { mod: "inbang", sub: "table12", title: "Bảng 12 cột & Kiểm toán QA", group: "Giáo vụ & In Bằng", kw: "bang 12 cot qa" },
     { mod: "inbang", sub: "soccc", title: "Sổ cấp Chứng chỉ (SOCCC)", group: "Giáo vụ & In Bằng", kw: "so cap chung chi soccc" },
     { mod: "inbang", sub: "settings", title: "Form, TT77 & Cấu hình Máy in", group: "Giáo vụ & In Bằng", kw: "form tt77 may in toa do" },
+    { mod: "inbang", sub: "history", title: "6. Lịch sử & Theo dõi Việc làm (Bước 10)", group: "Giáo vụ & In Bằng", kw: "lich su in bang theo doi viec lam sau dao tao 85% phan hoi buoc 10" },
     { mod: "chiphi", sub: "khoitao_dt", title: "1. Khởi tạo Dự toán lớp", group: "Kế toán", kw: "khoi tao du toan" },
     { mod: "chiphi", sub: "ketoan", title: "2. Hồ sơ Kế toán giải ngân", group: "Kế toán", kw: "ho so ke toan giai ngan" },
     { mod: "chiphi", sub: "dutoan", title: "3. Dự toán 3 phần & Quyết toán", group: "Kế toán", kw: "du toan 3 phan quyet toan tien an nq39" },
     { mod: "chiphi", sub: "dm21", title: "4. Định mức 21 nghề (QĐ 3966)", group: "Kế toán", kw: "dinh muc 21 nghe qd 3966 pdf" },
+    { mod: "chiphi", sub: "ketoan", title: "2. Hồ sơ Kế toán, Kiểm toán 3 lớp & Nghiệm thu", group: "Kế toán", kw: "kiem toan 3 lop nghiem thu thanh ly hop dong nd338 di lai 300k giai ngan" },
     { mod: "admin_users", sub: "users", title: "Tài khoản & Phân quyền (15 máy)", group: "Quản trị", kw: "tai khoan phan quyen giao vien admin" },
     { mod: "admin_users", sub: "security2fa", title: "Bảo mật 2 lớp (2FA)", group: "Quản trị", kw: "bao mat 2 lop 2fa totp" },
     { mod: "admin_users", sub: "msi", title: "Mã bản quyền Windows (.MSI)", group: "Quản trị", kw: "ma ban quyen msi windows" },
@@ -710,7 +854,26 @@ window.GDNN_UI_MENU = (function () {
     return top;
   }
 
-  function enhanceSingleStrip(strip, isPrimaryBar) {
+  function parseSecondaryStripItems(secStrip) {
+    if (!secStrip) return [];
+    const btns = Array.from(secStrip.querySelectorAll("button")).filter((b) => !b.closest(".w11-menubar"));
+    return btns.map((b, idx) => {
+      const m = parseButtonMeta(b, idx);
+      const isModeActive = b.classList.contains("active") || b.classList.contains("btn-primary");
+      const cleanLabel = m.title.replace(/^[📋📊💼🛡️🗂️🏛️📂⚙️📘📄🔎✅]+\s*/u, "").trim() || m.title;
+      return {
+        label: cleanLabel,
+        shortLabel: cleanLabel.length > 26 ? cleanLabel.slice(0, 25) + "…" : cleanLabel,
+        badge: m.badgeText || "",
+        cls: m.isAlert ? "warn" : (isModeActive ? "blue" : ""),
+        isSelected: isModeActive,
+        isLocked: m.isLocked,
+        realBtn: b
+      };
+    });
+  }
+
+  function enhanceSingleStrip(strip, isPrimaryBar, absorbedSecondaryStrip = null) {
     if (!strip || strip.dataset.w11Enhanced === "1") return;
     if (strip.closest(".w11-menubar") || strip.closest("#modal-root") || strip.closest("#print-stage")) return;
 
@@ -722,11 +885,18 @@ window.GDNN_UI_MENU = (function () {
     strip.dataset.w11Enhanced = "1";
     strip.classList.add("w11-orig-tabs-hidden");
 
+    const absorbedItems = absorbedSecondaryStrip ? parseSecondaryStripItems(absorbedSecondaryStrip) : [];
+    if (absorbedSecondaryStrip && absorbedItems.length >= 2) {
+      absorbedSecondaryStrip.dataset.w11Enhanced = "1";
+      absorbedSecondaryStrip.classList.add("w11-orig-tabs-hidden");
+    }
+
     const metas = origBtns.map((b, i) => parseButtonMeta(b, i));
     const activeMeta = metas.find((m) => m.isActive) || metas[0];
+    const activeChildItem = absorbedItems.find((x) => x.isSelected) || null;
 
     const bar = document.createElement("div");
-    bar.className = "w11-menubar no-print" +
+    bar.className = "w11-menubar fb2f-menubar no-print" +
       (isPrimaryBar ? " is-primary" : " is-secondary") +
       (metas.length >= 7 ? " is-compact-row" : "");
 
@@ -737,15 +907,41 @@ window.GDNN_UI_MENU = (function () {
       const slot = document.createElement("div");
       slot.className = "w11-menu-slot";
 
-      const ddData = buildDropdownItems(meta);
-      const ddItemsHtml = ddData.items.map((di, didx) => {
+      // Ưu tiên 1: Thẻ đang active có dải thẻ con thật (>=2 nút) vừa gộp trực tiếp vào dropdown kiểu Facebook!
+      // Ưu tiên 2: REAL_CHILD_SPECS (>=2 mục con thực tế có 1-click jump, kể cả khi thẻ chưa active)
+      // Ưu tiên 3: SUBMENU_SPECS có >=2 mục cuộn nhanh bên trong
+      let ddHeader = meta.title.toUpperCase();
+      let ddItems = [];
+      let isRealChildren = false;
+
+      if (meta.isActive && absorbedItems.length >= 2) {
+        ddHeader = `${meta.title.toUpperCase()} (${absorbedItems.length} MỤC CON)`;
+        ddItems = absorbedItems;
+        isRealChildren = true;
+      } else if (meta.specKey && REAL_CHILD_SPECS[meta.specKey]) {
+        const rc = REAL_CHILD_SPECS[meta.specKey];
+        ddHeader = rc.header;
+        ddItems = rc.items.map((it) => Object.assign({}, it));
+        isRealChildren = true;
+      } else {
+        const fallback = buildDropdownItems(meta);
+        const usable = (fallback.items || []).filter((x) => !x.sep && x.find);
+        if (usable.length >= 2) {
+          ddHeader = fallback.header;
+          ddItems = fallback.items;
+        }
+      }
+
+      const hasDropdown = !meta.isLocked && ddItems.filter((x) => !x.sep).length >= 2;
+
+      const ddItemsHtml = hasDropdown ? ddItems.map((di, didx) => {
         if (di.sep) return `<div class="w11-dd-sep"></div>`;
-        const isSel = meta.isActive && didx === 0;
+        const isSel = isRealChildren ? Boolean(di.isSelected) : (meta.isActive && didx === 0);
         const badgeHtml = di.badge
           ? `<span class="w11-dd-badge ${escHtml(di.cls || "")}">${escHtml(di.badge)}</span>`
           : "";
         return `
-          <button type="button" class="w11-dd-item ${isSel ? "is-selected" : ""}" data-find="${escHtml(di.find || "")}">
+          <button type="button" class="w11-dd-item ${isSel ? "is-selected" : ""} ${di.isLocked ? "is-perm-locked" : ""}" data-didx="${didx}" data-find="${escHtml(di.find || "")}" style="--stagger:${Math.min(didx, 8)};">
             <span class="w11-dd-left">
               <span class="w11-dd-mark">${isSel ? "✓" : "<span class=\"w11-dd-dot\"></span>"}</span>
               <span>${escHtml(di.label)}</span>
@@ -753,31 +949,38 @@ window.GDNN_UI_MENU = (function () {
             ${badgeHtml}
           </button>
         `;
-      }).join("");
+      }).join("") : "";
 
-      const countHtml = meta.badgeText
+      const activeSubPillHtml = (meta.isActive && activeChildItem)
+        ? `<span class="fb2f-sub-pill" title="Đang mở: ${escHtml(activeChildItem.label)}">${escHtml(activeChildItem.shortLabel)}</span>`
+        : "";
+      const countHtml = (!activeSubPillHtml && meta.badgeText)
         ? `<span class="w11-menu-count ${meta.isAlert ? "is-alert" : ""}">${escHtml(meta.badgeText)}</span>`
         : "";
+      const monoIcoHtml = pickMonoIcon(meta.specKey, meta.title);
       const btnTitleStr = meta.isLocked
         ? "🔒 Bạn không có quyền truy cập mục này"
         : (escHtml(meta.subDesc || meta.title) + " (Alt+" + (meta.index + 1) + ")");
       const rightAddonHtml = meta.isLocked
         ? '<span class="w11-lock-ico" aria-hidden="true">🔒</span>'
-        : (countHtml + '<span class="w11-chev-btn" data-toggle-dd="1" title="Mở menu sổ xuống mục con"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>');
+        : (activeSubPillHtml + countHtml + (hasDropdown
+            ? '<span class="w11-chev-btn" data-toggle-dd="1" title="Mở menu xổ xuống mục con"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>'
+            : ""));
 
       slot.innerHTML = `
-        <button type="button" class="w11-menu-btn ${meta.isActive ? "is-active" : ""} ${meta.isLocked ? "is-perm-locked" : ""}" title="${btnTitleStr}">
-          <span class="w11-menu-num">${escHtml(meta.num)}</span>
-          <span class="w11-menu-label">${escHtml(meta.title)}</span>
+        <button type="button" class="w11-menu-btn ${meta.isActive ? "is-active" : ""} ${meta.isLocked ? "is-perm-locked" : ""} ${hasDropdown ? "has-fb-dd" : ""}" title="${btnTitleStr}">
+          ${monoIcoHtml}
+          <span class="w11-menu-label">${escHtml(meta.num ? `${meta.num}. ${meta.title}` : meta.title)}</span>
           ${rightAddonHtml}
         </button>
-        <div class="w11-dropdown" role="menu">
+        ${hasDropdown ? `
+        <div class="w11-dropdown fb2f-dropdown" role="menu">
           <div class="w11-dd-header">
-            <span>${escHtml(ddData.header)}</span>
+            <span>${escHtml(ddHeader)}</span>
             <span class="w11-dd-shortcut-top">Alt+${meta.index + 1}</span>
           </div>
           ${ddItemsHtml}
-        </div>
+        </div>` : ""}
       `;
 
       const mainBtn = slot.querySelector(".w11-menu-btn");
@@ -807,7 +1010,7 @@ window.GDNN_UI_MENU = (function () {
         if (!meta.isActive) {
           closeAllDropdowns();
           meta.btn.click();
-        } else {
+        } else if (hasDropdown) {
           const willOpen = !slot.classList.contains("is-open");
           closeAllDropdowns(slot);
           if (willOpen) {
@@ -820,6 +1023,7 @@ window.GDNN_UI_MENU = (function () {
       });
 
       slot.addEventListener("mouseenter", () => {
+        if (!hasDropdown) return;
         const anyOpen = bar.querySelector(".w11-menu-slot.is-open");
         if (anyOpen && anyOpen !== slot) {
           closeAllDropdowns(slot);
@@ -831,8 +1035,18 @@ window.GDNN_UI_MENU = (function () {
       slot.querySelectorAll(".w11-dd-item").forEach((ddBtn) => {
         ddBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          const didx = Number(ddBtn.getAttribute("data-didx"));
+          const di = ddItems[didx];
           const hint = ddBtn.getAttribute("data-find") || "";
           closeAllDropdowns();
+          if (di && di.realBtn) {
+            di.realBtn.click();
+            return;
+          }
+          if (di && Array.isArray(di.jump) && window.GDNN_APP && typeof window.GDNN_APP.flowJump === "function") {
+            window.GDNN_APP.flowJump(di.jump[0], di.jump[1], di.jump[2] || "");
+            return;
+          }
           if (!meta.isActive) {
             pendingFocusHint = hint;
             meta.btn.click();
@@ -853,10 +1067,11 @@ window.GDNN_UI_MENU = (function () {
 
       if (isPrimaryBar) {
         const modLabel = MODULE_LABELS[currentActiveModule] || "Phân hệ";
+        const crumbSub = activeChildItem ? `${activeMeta ? activeMeta.title : ""} › ${activeChildItem.shortLabel}` : (activeMeta ? activeMeta.title : "");
         const crumb = document.createElement("div");
         crumb.className = "w11-crumb";
-        crumb.title = `${modLabel} › ${activeMeta ? activeMeta.title : ""}`;
-        crumb.innerHTML = `<span>${escHtml(modLabel)}</span><span>›</span><b>${escHtml(activeMeta ? activeMeta.title : "")}</b>`;
+        crumb.title = `${modLabel} › ${crumbSub}`;
+        crumb.innerHTML = `<span>${escHtml(modLabel)}</span><span>›</span><b>${escHtml(crumbSub)}</b>`;
         rightWrap.appendChild(crumb);
 
         const filterWrap = document.createElement("div");
@@ -916,6 +1131,8 @@ window.GDNN_UI_MENU = (function () {
     const strips = Array.from(body.querySelectorAll(".ts-workflow-strip, .sub-tabs.sub-tabs-tiles, .sub-tabs, .kho-inner-tabs"))
       .filter((el) => !el.dataset.w11Enhanced && !el.closest(".w11-menubar") && !el.closest("#modal-root"));
 
+    const modeStrip = body.querySelector(".v14-mode-strip:not([data-w11-enhanced='1'])");
+
     if (!strips.length) {
       if (pendingFocusHint) {
         const hint = pendingFocusHint;
@@ -929,11 +1146,19 @@ window.GDNN_UI_MENU = (function () {
     if (bodyObserver) bodyObserver.disconnect();
     try {
       let hasPrimary = Boolean(body.querySelector(".w11-menubar.is-primary"));
-      strips.forEach((strip) => {
-        const isPrimary = !hasPrimary;
-        enhanceSingleStrip(strip, isPrimary);
-        if (strip.dataset.w11Enhanced === "1" && isPrimary) hasPrimary = true;
-      });
+      if (!hasPrimary && strips.length >= 1) {
+        const primaryStrip = strips[0];
+        // Nếu có dải con thứ 2 (.kho-inner-tabs, hoặc .ts-workflow-strip lồng bên trong, hoặc .v14-mode-strip), GỘP THẲNG vào Dropdown kiểu Facebook của thẻ đang chọn!
+        const secStrip = strips.length >= 2 ? strips[1] : (modeStrip || null);
+        enhanceSingleStrip(primaryStrip, true, secStrip);
+        hasPrimary = true;
+        // Các dải phụ còn lại (nếu có từ thứ 3 trở đi) vẫn hiển thị bình thường
+        for (let i = 2; i < strips.length; i++) {
+          enhanceSingleStrip(strips[i], false, null);
+        }
+      } else {
+        strips.forEach((strip) => enhanceSingleStrip(strip, false, null));
+      }
     } finally {
       isEnhancing = false;
       if (bodyObserver && bodyElRef) {

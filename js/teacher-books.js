@@ -432,7 +432,7 @@ window.GDNN_BOOKS = (function () {
           <tr style="font-weight:bold;"><td colspan="2" style="text-align:center;">Tổng số</td><td style="text-align:center;">13</td><td style="text-align:center;">565</td><td style="text-align:center;">75</td><td style="text-align:center;">240</td><td style="text-align:center;">240</td><td style="text-align:center;">10</td><td></td></tr>
         </tbody>
       </table>
-      <p style="font-style:italic;font-size:11pt;">*Ghi chú: Lớp lý thuyết tối đa 35 học viên, lớp thực hành tối đa 18 học viên; Các tiết kiểm tra định kỳ tính vào giờ thực hành.</p>
+      <p style="font-style:italic;font-size:11pt;">*Ghi chú (theo Thông tư 79/2026/TT-BGDĐT): Lớp lý thuyết tối đa 45 học viên, lớp thực hành/tích hợp tối đa 25 học viên, nghề nặng nhọc/độc hại/nguy hiểm tối đa 15 học viên (được vượt tối đa 10% khi bảo đảm an toàn, chất lượng); Các tiết kiểm tra định kỳ tính vào giờ thực hành.</p>
       <p><b>10. Quy định kiểm tra kết thúc mô đun/tín chỉ:</b></p>
       <table style="font-size:10.5pt;">
         <thead><tr><th style="width:45%;">Bài tập kỹ năng tổng hợp</th><th style="width:25%;">Điều kiện kiểm tra</th><th style="width:30%;">Phương pháp đánh giá</th></tr></thead>
@@ -538,7 +538,7 @@ window.GDNN_BOOKS = (function () {
         </thead>
         <tbody>${wRows}</tbody>
       </table>
-      <p style="margin-top:6pt;font-style:italic;"><b>*Ghi chú:</b><br/>- Lớp học lý thuyết (35 người) tối đa 06 giờ/ngày; Lớp học thực hành hoặc tích hợp (18 người) tối đa 08 giờ/ngày;<br/>- Thời khóa biểu có thể thay đổi tùy theo thời điểm.</p>
+      <p style="margin-top:6pt;font-style:italic;"><b>*Ghi chú:</b><br/>- Lớp học lý thuyết (≤45 HV), thực hành/tích hợp (≤25 HV), nghề nặng nhọc/độc hại (≤15 HV, vượt tối đa 10%); Giờ dạy trong khung 06–22 giờ, không quá 08 giờ/ngày và 40 giờ/tuần (TT 79/2026);<br/>- Thời khóa biểu có thể thay đổi tùy theo thời điểm.</p>
       <table class="no-border" style="margin-top:12pt;text-align:center;">
         <tr><td style="width:55%;"></td><td style="width:45%;"><b>KT. GIÁM ĐỐC<br/>PHÓ GIÁM ĐỐC</b>${SIG_GAP_4}<b>${esc(settings.phoGiamDoc)}</b></td></tr>
       </table>
@@ -896,7 +896,7 @@ window.GDNN_BOOKS = (function () {
       `Năm học: 2026`
     );
     const certPage = `${PB}
-      <h2 style="font-size:14pt;font-weight:bold;margin-bottom:14pt;">TRANG CHỨNG NHẬN (MẪU SỐ 10 — THÔNG TƯ 42/2015)</h2>
+      <h2 style="font-size:14pt;font-weight:bold;margin-bottom:14pt;">TRANG CHỨNG NHẬN SỔ QUẢN LÝ HỌC VIÊN (CHUẨN THÔNG TƯ 79/2026/TT-BGDĐT)</h2>
       <table style="font-size:12pt;">
         <tr>
           <td style="width:50%;padding:12pt;">

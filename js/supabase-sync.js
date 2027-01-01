@@ -438,6 +438,22 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
         });
       }
 
+      // 1b-v12. Luồng nghiệp vụ 11 bước (`flow_v12`) — zero SQL change!
+      if (y.flowV12 && typeof y.flowV12 === "object") {
+        const tsF = touchTs(y.flowV12);
+        rows.push({
+          pk: makePk(y.id, "flow_v12", "default"),
+          year_id: y.id,
+          table_name: "flow_v12",
+          record_id: "default",
+          owner_username: "",
+          payload: y.flowV12,
+          deleted: false,
+          updated_by: String(y.flowV12._updatedBy || actorUsername),
+          updated_at: tsF
+        });
+      }
+
       // 1b. Chỉ tiêu tuyển sinh 9 xã (`quotas`)
       if (y.admissionQuotas && typeof y.admissionQuotas === "object") {
         const ts = touchTs(y.admissionQuotas);
@@ -515,6 +531,7 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
         templateHubRecords: s.templateHubRecords || {},
         extraTemplates: s.extraTemplates || [],
         unauthorizedMenuMode: s.unauthorizedMenuMode === "hide" ? "hide" : "lock",
+        step0Legal: s.step0Legal || null,
         latestAppVersion: s.latestAppVersion || "",
         latestAppBuildCode: Number(s.latestAppBuildCode || 0),
         _updatedAt: s._sharedUpdatedAt || nowIso
@@ -694,6 +711,14 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
       if (r.table_name === "cm_config" && !r.deleted) {
         if (!y.cmConfig || rMs > parseTsMs(y.cmConfig._updatedAt)) {
           y.cmConfig = rPayload;
+          pulledUpdated++;
+        }
+        return;
+      }
+
+      if (r.table_name === "flow_v12" && !r.deleted) {
+        if (!y.flowV12 || rMs > parseTsMs(y.flowV12._updatedAt)) {
+          y.flowV12 = rPayload;
           pulledUpdated++;
         }
         return;

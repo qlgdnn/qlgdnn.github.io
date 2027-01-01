@@ -107,8 +107,8 @@ window.SAMPLE_DATA = {
     },
     "customVocations": null,
     "regFormTemplates": {
-      "canCuDonDK": "Quyết định 46/QĐ-TTg, ngày 28/9/2015 của Thủ tướng Chính phủ và Thông tư 152/TT-BTC ngày 17/10/2016 của Bộ Tài chính",
-      "canCuTroCap": "Quyết định số 46/2015/QĐ-TTg ngày 28/9/2015 của Thủ tướng Chính phủ, Thông tư 152/2016/TT-BTC và Nghị quyết số 39/2025/NQ-HĐND ngày 09/12/2025 của HĐND tỉnh Gia Lai",
+      "canCuDonDK": "Luật Giáo dục nghề nghiệp số 124/2025/QH15, Thông tư 79/2026/TT-BGDĐT và Nghị định số 338/2025/NĐ-CP của Chính phủ",
+      "canCuTroCap": "Nghị định số 338/2025/NĐ-CP của Chính phủ, Thông tư 152/2016/TT-BTC (sửa đổi bởi 40/2019 & 27/2026/TT-BTC) và Nghị quyết số 39/2025/NQ-HĐND ngày 09/12/2025 của HĐND tỉnh Gia Lai",
       "tenTrungTam": "Trung tâm GDNN-GDTX Hoài Ân",
       "tinh": "Gia Lai"
     },

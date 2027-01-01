@@ -420,7 +420,7 @@ window.GDNN_OOXML = (function () {
         { c: 3, v: "Ngày tháng năm sinh", s: 7 }, { c: 4, v: "", s: 7 },
         { c: 5, v: "Trình độ văn hóa", s: 7 }, { c: 6, v: "Số CCCD", s: 7 },
         { c: 7, v: "Hộ khẩu thường trú", s: 7 }, { c: 8, v: "", s: 7 },
-        { c: 9, v: "Đối tượng theo\nQĐ số 46/2015/QĐ-TTg", s: 7 }, { c: 10, v: "Ghi chú", s: 7 }
+        { c: 9, v: "Đối tượng theo\nNĐ số 338/2025/NĐ-CP", s: 7 }, { c: 10, v: "Ghi chú", s: 7 }
       ]},
       { r: 7, h: 22, cells: [
         { c: 0, v: "", s: 7 }, { c: 1, v: "", s: 7 }, { c: 2, v: "", s: 7 },
@@ -1031,7 +1031,7 @@ ${wbRels}
         { c: 3, v: "Ngày tháng năm sinh", s: 7 }, { c: 4, v: "", s: 7 },
         { c: 5, v: "Trình độ\nvăn hóa", s: 7 }, { c: 6, v: "Số CCCD/CMND", s: 7 },
         { c: 7, v: "Hộ khẩu thường trú", s: 7 }, { c: 8, v: "", s: 7 },
-        { c: 9, v: "Đối tượng theo\nQĐ số 46/2015/QĐ-TTg", s: 7 }, { c: 10, v: "Ghi chú", s: 7 }
+        { c: 9, v: "Đối tượng theo\nNĐ số 338/2025/NĐ-CP", s: 7 }, { c: 10, v: "Ghi chú", s: 7 }
       ]},
       { r: 8, h: 22, cells: [
         { c: 0, v: "", s: 7 }, { c: 1, v: "", s: 7 }, { c: 2, v: "", s: 7 },
@@ -1494,7 +1494,7 @@ ${wbRels}
           { c: 3, v: "Ngày tháng năm sinh", s: 7 }, { c: 4, v: "", s: 7 },
           { c: 5, v: "Trình độ\nvăn hóa", s: 7 }, { c: 6, v: "Số CCCD/CMND", s: 7 },
           { c: 7, v: "Hộ khẩu thường trú", s: 7 }, { c: 8, v: "", s: 7 },
-          { c: 9, v: "Đối tượng theo\nQĐ số 46/2015/QĐ-TTg", s: 7 }, { c: 10, v: "Ghi\nchú", s: 7 }
+          { c: 9, v: "Đối tượng theo\nNĐ số 338/2025/NĐ-CP", s: 7 }, { c: 10, v: "Ghi\nchú", s: 7 }
         ]},
         { r: 8, h: 22, cells: [
           { c: 0, v: "", s: 7 }, { c: 1, v: "", s: 7 }, { c: 2, v: "", s: 7 },
@@ -2731,6 +2731,166 @@ ${wbRels}
     return await packMultiSheetXlsx([{ name: "DS_CoQuan_ChucVu", xml: sheetXml }]);
   }
 
+
+  // =========================================================================
+  // 13. XUẤT EXCEL TỔNG HỢP KHẢO SÁT NHU CẦU 9 XÃ & DOANH NGHIỆP (BƯỚC 1 • NĐ 30)
+  // =========================================================================
+  async function buildStyledSurveySummaryXlsx(settings, yearLabel, surveys = [], outsideList = []) {
+    const s = settings || {};
+    const coQuan = String(s.coQuanChuQuan || "SỞ GIÁO DỤC VÀ ĐÀO TẠO GIA LAI").toUpperCase();
+    const donVi = String(s.tenDonVi || "TRUNG TÂM GDNN-GDTX HOÀI ÂN").toUpperCase();
+    const diaDanh = s.diaDanhKy || "Hoài Ân";
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = String(now.getFullYear());
+    const dateLine = `${diaDanh}, ngày ${dd} tháng ${mm} năm ${yyyy}`;
+    const list = Array.isArray(surveys) ? surveys : [];
+    const outSet = new Set(Array.isArray(outsideList) ? outsideList : []);
+    const totalHv = list.reduce((a, x) => a + Number(x.soNguoiHoc || 0), 0);
+
+    const rows = [
+      { r: 1, h: 19, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 4, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
+      { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 4, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
+      { r: 3, h: 8,  cells: [] },
+      { r: 4, h: 24, cells: [{ c: 0, v: "BẢNG TỔNG HỢP KHẢO SÁT NHU CẦU HỌC NGHỀ VÀ SỬ DỤNG LAO ĐỘNG (9 XÃ)", s: 4 }] },
+      { r: 5, h: 19, cells: [{ c: 0, v: `Năm học ${yearLabel || "2026 - 2027"} • Chuẩn Luật 124/2025, TT 79/2026 & NĐ 338/2025 • Xuất ngày ${dd}/${mm}/${yyyy}`, s: 5 }] },
+      { r: 6, h: 8,  cells: [] },
+      { r: 7, h: 30, cells: [
+        { c: 0, v: "STT", s: 15 },
+        { c: 1, v: "Địa bàn Xã", s: 15 },
+        { c: 2, v: "Ngành, nghề khảo sát (TT 77)", s: 15 },
+        { c: 3, v: "Nhu cầu (HV)", s: 15 },
+        { c: 4, v: "Đơn vị tuyển dụng / Bao tiêu đầu ra", s: 16 },
+        { c: 5, v: "Cam kết việc làm", s: 16 },
+        { c: 6, v: "Danh mục hỗ trợ tỉnh", s: 18 },
+        { c: 7, v: "Đề xuất kỳ tới", s: 18 }
+      ] }
+    ];
+
+    list.forEach((sv, idx) => {
+      const isOut = outSet.has(sv.tenNgheVN);
+      rows.push({
+        r: 8 + idx,
+        h: 22,
+        cells: [
+          { c: 0, v: idx + 1, t: "n", s: 8 },
+          { c: 1, v: sv.commune || "", s: 9 },
+          { c: 2, v: sv.tenNgheVN || "", s: 9 },
+          { c: 3, v: Number(sv.soNguoiHoc || 0), t: "n", s: 8 },
+          { c: 4, v: sv.donViBaoTieu || "", s: 9 },
+          { c: 5, v: sv.camKetDauRa || "", s: 9 },
+          { c: 6, v: isOut ? "Ngoài DM tỉnh (Chưa dùng KP)" : "Trong DM hỗ trợ tỉnh", s: 8 },
+          { c: 7, v: sv.trangThai === "loai_bo" ? "Loại khỏi KH" : "Đưa vào KH mở lớp", s: 8 }
+        ]
+      });
+    });
+
+    const sumRow = 8 + list.length;
+    rows.push({
+      r: sumRow,
+      h: 22,
+      cells: [
+        { c: 0, v: `Tổng cộng: ${list.length} phiếu khảo sát`, s: 11 },
+        { c: 1, v: "", s: 11 }, { c: 2, v: "", s: 11 },
+        { c: 3, v: totalHv, t: "n", s: 11 },
+        { c: 4, v: `Cập nhật phản hồi vòng lặp Bước 10 → Bước 1`, s: 19 },
+        { c: 5, v: "", s: 19 }, { c: 6, v: "", s: 19 }, { c: 7, v: "", s: 19 }
+      ]
+    });
+    rows.push({ r: sumRow + 2, h: 19, cells: [{ c: 0, v: "", s: 1 }, { c: 5, v: dateLine, s: 5 }] });
+    rows.push({ r: sumRow + 3, h: 20, cells: [{ c: 0, v: "BAN TUYỂN SINH / NGƯỜI LẬP", s: 2 }, { c: 5, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }] });
+    rows.push({ r: sumRow + 7, h: 20, cells: [{ c: 0, v: s.toTruongVPGV || s.supportAdminName || "", s: 2 }, { c: 5, v: s.giamDoc || "", s: 2 }] });
+
+    const merges = [
+      "A1:D1", "E1:H1", "A2:D2", "E2:H2", "A4:H4", "A5:H5",
+      `A${sumRow}:C${sumRow}`, `E${sumRow}:H${sumRow}`,
+      `A${sumRow + 2}:D${sumRow + 2}`, `F${sumRow + 2}:H${sumRow + 2}`,
+      `A${sumRow + 3}:D${sumRow + 3}`, `F${sumRow + 3}:H${sumRow + 3}`,
+      `A${sumRow + 7}:D${sumRow + 7}`, `F${sumRow + 7}:H${sumRow + 7}`
+    ];
+    const sheetXml = buildSheetXml(rows, [6, 17, 28, 12, 26, 22, 22, 18], merges, { landscape: true });
+    return await packMultiSheetXlsx([{ name: "KhaoSat_9Xa_B1", xml: sheetXml }]);
+  }
+
+  // =========================================================================
+  // 14. XUẤT EXCEL SỔ THEO DÕI VIỆC LÀM SAU ĐÀO TẠO 3–6 THÁNG (BƯỚC 10 • NĐ 30)
+  // =========================================================================
+  async function buildStyledEmploymentTrackingXlsx(settings, yearLabel, lop, empRows = [], stats = {}) {
+    const s = settings || {};
+    const coQuan = String(s.coQuanChuQuan || "SỞ GIÁO DỤC VÀ ĐÀO TẠO GIA LAI").toUpperCase();
+    const donVi = String(s.tenDonVi || "TRUNG TÂM GDNN-GDTX HOÀI ÂN").toUpperCase();
+    const diaDanh = s.diaDanhKy || "Hoài Ân";
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = String(now.getFullYear());
+    const dateLine = `${diaDanh}, ngày ${dd} tháng ${mm} năm ${yyyy}`;
+    const list = Array.isArray(empRows) ? empRows : [];
+    const pct = Number(stats.pct || 0);
+    const haveJob = Number(stats.haveJob || 0);
+
+    const rows = [
+      { r: 1, h: 19, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 4, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
+      { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 4, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
+      { r: 3, h: 8,  cells: [] },
+      { r: 4, h: 24, cells: [{ c: 0, v: `SỔ THEO DÕI VIỆC LÀM SAU ĐÀO TẠO (3–6 THÁNG) — LỚP ${String((lop && lop.maLop) || "").toUpperCase()}`, s: 4 }] },
+      { r: 5, h: 19, cells: [{ c: 0, v: `Nghề: ${(lop && lop.tenNgheVN) || ""} • Năm học ${yearLabel || "2026 - 2027"} • Đề án 3123 & KH 272 Gia Lai (KPI ≥ 85%)`, s: 5 }] },
+      { r: 6, h: 8,  cells: [] },
+      { r: 7, h: 30, cells: [
+        { c: 0, v: "STT", s: 15 },
+        { c: 1, v: "Họ và tên học viên", s: 15 },
+        { c: 2, v: "Số CCCD", s: 15 },
+        { c: 3, v: "Diện NĐ 338", s: 15 },
+        { c: 4, v: "Tình trạng việc làm", s: 16 },
+        { c: 5, v: "Nơi làm việc / Mô hình sản xuất", s: 16 },
+        { c: 6, v: "Thu nhập / Ghi chú", s: 18 },
+        { c: 7, v: "Ngày cập nhật", s: 18 }
+      ] }
+    ];
+
+    list.forEach((r, idx) => {
+      rows.push({
+        r: 8 + idx,
+        h: 22,
+        cells: [
+          { c: 0, v: idx + 1, t: "n", s: 8 },
+          { c: 1, v: r.hoTen || "", s: 9 },
+          { c: 2, v: r.cccd || "", s: 8 },
+          { c: 3, v: r.nhomHoTro || "LĐNT", s: 8 },
+          { c: 4, v: r.statusLabel || "", s: 9 },
+          { c: 5, v: r.noiLamViec || "", s: 9 },
+          { c: 6, v: r.thuNhap || "", s: 9 },
+          { c: 7, v: r.ngayCapNhat || `${dd}/${mm}/${yyyy}`, s: 8 }
+        ]
+      });
+    });
+
+    const sumRow = 8 + list.length;
+    rows.push({
+      r: sumRow,
+      h: 22,
+      cells: [
+        { c: 0, v: `Tổng kết KPI Đề án 3123 Gia Lai: ${haveJob}/${list.length} HV có việc làm / tăng thu nhập (${pct}% — ${pct >= 85 ? "ĐẠT KPI ≥ 85%" : "CHƯA ĐẠT KPI 85%"})`, s: 19 },
+        { c: 1, v: "", s: 19 }, { c: 2, v: "", s: 19 }, { c: 3, v: "", s: 19 },
+        { c: 4, v: "", s: 19 }, { c: 5, v: "", s: 19 }, { c: 6, v: "", s: 19 }, { c: 7, v: "", s: 19 }
+      ]
+    });
+    rows.push({ r: sumRow + 2, h: 19, cells: [{ c: 0, v: "", s: 1 }, { c: 5, v: dateLine, s: 5 }] });
+    rows.push({ r: sumRow + 3, h: 20, cells: [{ c: 0, v: "GIÁO VỤ / NGƯỜI THEO DÕI", s: 2 }, { c: 5, v: String(s.chucVuGiamDoc || "GIÁM ĐỐC").toUpperCase(), s: 2 }] });
+    rows.push({ r: sumRow + 7, h: 20, cells: [{ c: 0, v: s.toTruongVPGV || s.supportAdminName || "", s: 2 }, { c: 5, v: s.giamDoc || "", s: 2 }] });
+
+    const merges = [
+      "A1:D1", "E1:H1", "A2:D2", "E2:H2", "A4:H4", "A5:H5",
+      `A${sumRow}:H${sumRow}`,
+      `A${sumRow + 2}:D${sumRow + 2}`, `F${sumRow + 2}:H${sumRow + 2}`,
+      `A${sumRow + 3}:D${sumRow + 3}`, `F${sumRow + 3}:H${sumRow + 3}`,
+      `A${sumRow + 7}:D${sumRow + 7}`, `F${sumRow + 7}:H${sumRow + 7}`
+    ];
+    const sheetXml = buildSheetXml(rows, [6, 24, 15, 13, 24, 28, 20, 14], merges, { landscape: true });
+    return await packMultiSheetXlsx([{ name: "TheoDoi_ViecLam_B10", xml: sheetXml }]);
+  }
+
   return {
     buildNativeExamDocx,
     buildNativeCertsDocx,
@@ -2746,6 +2906,8 @@ ${wbRels}
     buildStyledStudyTimeTrackingXlsx,
     buildStyledUserAccountsXlsx,
     buildStyledStaffDirectoryXlsx,
-    buildStyledUnitPositionsXlsx
+    buildStyledUnitPositionsXlsx,
+    buildStyledSurveySummaryXlsx,
+    buildStyledEmploymentTrackingXlsx
   };
 })();

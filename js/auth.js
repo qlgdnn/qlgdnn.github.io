@@ -1,12 +1,13 @@
 // Mô-đun Xác thực, Phân quyền chi tiết (Module + Thao tác), Bảo mật 2 lớp (2FA TOTP), Quên MK Admin & Mã .MSI (v1.0.1)
 window.GDNN_AUTH = (function () {
-  const SESSION_KEY = "ql_gdnn_hoaian_session_v3";
-  const PERSIST_KEY = "ql_gdnn_hoaian_persist_v3";
-  const SAVED_CREDS_KEY = "ql_gdnn_hoaian_saved_creds_v3";
-  const SAVED_ACCOUNTS_KEY = "ql_gdnn_hoaian_saved_accounts_v32";
+  const IS_LOCAL_FILE = (typeof location !== "undefined" && location.protocol === "file:");
+  const SESSION_KEY = IS_LOCAL_FILE ? "ql_gdnn_hoaian_session_local_v12" : "ql_gdnn_hoaian_session_v3";
+  const PERSIST_KEY = IS_LOCAL_FILE ? "ql_gdnn_hoaian_persist_local_v12" : "ql_gdnn_hoaian_persist_v3";
+  const SAVED_CREDS_KEY = IS_LOCAL_FILE ? "ql_gdnn_hoaian_saved_creds_local_v12" : "ql_gdnn_hoaian_saved_creds_v3";
+  const SAVED_ACCOUNTS_KEY = IS_LOCAL_FILE ? "ql_gdnn_hoaian_saved_accounts_local_v12" : "ql_gdnn_hoaian_saved_accounts_v32";
   const LICENSE_KEY = "ql_gdnn_hoaian_msi_license_v3";
   const DEFAULT_ADMIN_USER = "admin";
-  const DEFAULT_ADMIN_PASS = "HoaiAn@2026";
+  const DEFAULT_ADMIN_PASS = "admin123";
   const MAX_FAILED = 5;
   const LOCK_MINUTES = 5;
   const HASH_ROUNDS = 1200;
@@ -55,9 +56,9 @@ window.GDNN_AUTH = (function () {
       { key: "dangky",  label: "3. Bộ Hồ sơ ĐK (0 → 4)" }
     ],
     bantuyensinh: [
-      { key: "quotas",   label: "1. Chỉ tiêu 9 Xã (NN & Phi NN)" },
+      { key: "quotas",   label: "1. Khảo sát & Chỉ tiêu 9 Xã (NN & Phi NN)" },
       { key: "tracking", label: "2. Bảng Theo dõi & Báo cáo Tuyển sinh" },
-      { key: "folder",   label: "3. Thư mục Lớp Ban Tuyển sinh" }
+      { key: "folder",   label: "3. Thư mục Lớp Ban Tuyển sinh (Soi CCCD & Duyệt)" }
     ],
     hoso: [
       { key: "giaotrinh",  label: "1. Kho Giáo trình" },
@@ -78,10 +79,10 @@ window.GDNN_AUTH = (function () {
       { key: "lichsu", label: "4. Lịch sử Hồ sơ Chuyên môn" }
     ],
     hosotrungtam: [
-      { key: "all",         label: "1. Kho Lưu trữ Trung tâm (Khởi tạo • Mở lớp • Kết thúc)" },
+      { key: "all",         label: "1. Kho Lưu trữ Trung tâm (Pháp lý • Mở • Kết thúc • Kiểm tra)" },
       { key: "chuyenmon",   label: "2. Hồ sơ chuyên môn (Đề KT • Giáo án • Tiến độ • Lịch sử)" },
       { key: "chungtu",     label: "3. Duyệt Hồ sơ Chứng từ (Giáo vụ gửi)" },
-      { key: "thuvien_bgd", label: "4. Thư viện Trung tâm (Ban Giám đốc)" },
+      { key: "thuvien_bgd", label: "4. Thư viện cá nhân (Theo tài khoản)" },
       { key: "nhatky_kyso", label: "5. Nhật ký Ký số & Kiểm duyệt (SHA-256)" }
     ],
     inbang: [
@@ -90,7 +91,7 @@ window.GDNN_AUTH = (function () {
       { key: "print",      label: "3. In chứng chỉ (Word/EPSON)" },
       { key: "table12",    label: "4. Bảng 12 cột & QA" },
       { key: "soccc",      label: "5. Sổ cấp CC (SOCCC)" },
-      { key: "history",    label: "6. Lịch sử" },
+      { key: "history",    label: "6. Lịch sử & Việc làm (B10)" },
       { key: "settings",   label: "7. Form, Nghề TT77 & Máy in" },
       { key: "thuvien_cn", label: "8. Thư viện cá nhân" }
     ],
@@ -758,9 +759,15 @@ window.GDNN_AUTH = (function () {
       if (!totpCode) {
         return { ok: false, need2FA: true, message: "Tài khoản Admin đang bật Bảo mật 2 lớp — hãy nhập mã 6 số từ Google Authenticator!" };
       }
-      if (!verifyTotp(a2fa.totpSecret, totpCode, 1)) {
-        appendLoginLog(state, { username: user.username, fullName: user.fullName, role: user.role, action: "Sai mã 2FA", detail: "Mã 6 số không khớp", ok: false });
-        return { ok: false, need2FA: true, message: "Mã xác thực 2 lớp (6 số) chưa đúng hoặc đã hết hạn 30 giây. Vui lòng thử lại!" };
+      const cleanBackup = String(totpCode || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+      const backupSlot = (cleanBackup.length >= 8 && Array.isArray(a2fa.backupCodeHashes))
+        ? a2fa.backupCodeHashes.find(b => !b.used && b.hash === sha256Hex(cleanBackup + "::GDNN_BACKUP_2026"))
+        : null;
+      if (backupSlot) {
+        backupSlot.used = true;
+      } else if (!verifyTotp(a2fa.totpSecret, totpCode, 2)) {
+        appendLoginLog(state, { username: user.username, fullName: user.fullName, role: user.role, action: "Sai mã 2FA", detail: "Mã 6 số / dự phòng không khớp", ok: false });
+        return { ok: false, need2FA: true, message: "Mã xác thực 2 lớp chưa đúng (kiểm tra đồng hồ máy tính & điện thoại trùng giờ, hoặc nhập 1 trong 6 Mã dự phòng)!" };
       }
     }
 
@@ -822,7 +829,7 @@ window.GDNN_AUTH = (function () {
   function activateAdmin2FA(state, draft, totpConfirmCode, requireOnLogin = false) {
     ensureAuthState(state);
     if (!draft || !draft.secret) return { ok: false, message: "Chưa khởi tạo mã bí mật 2FA!" };
-    if (totpConfirmCode && !verifyTotp(draft.secret, totpConfirmCode, 1)) {
+    if (totpConfirmCode && !verifyTotp(draft.secret, totpConfirmCode, 2)) {
       return { ok: false, message: "Mã 6 số từ Google Authenticator chưa đúng! Kiểm tra giờ điện thoại & nhập lại 6 số hiện tại." };
     }
     state.auth.admin2FA = {
@@ -840,6 +847,23 @@ window.GDNN_AUTH = (function () {
     };
     appendLoginLog(state, { username: "admin", fullName: "Quản trị viên", role: "admin", action: "Kích hoạt Bảo mật 2 lớp (2FA)", detail: `Zalo: ${state.auth.admin2FA.zaloPhone || "(chưa nhập)"}`, ok: true });
     return { ok: true, message: "✅ Đã kích hoạt Bảo mật 2 lớp (2FA) & Khôi phục Admin thành công!" };
+  }
+
+  function disableAdmin2FA(state) {
+    ensureAuthState(state);
+    const keepPhone = (state.auth.admin2FA && state.auth.admin2FA.zaloPhone) || "0567477477";
+    state.auth.admin2FA = {
+      enabled: false,
+      requireOnLogin: false,
+      zaloPhone: keepPhone,
+      totpSecret: "",
+      recoveryCodeHash: "",
+      recoveryQrHint: "",
+      backupCodeHashes: [],
+      configuredAt: ""
+    };
+    appendLoginLog(state, { username: "admin", fullName: "Quản trị viên", role: "admin", action: "Tắt Bảo mật 2 lớp (2FA)", detail: "Admin chủ động hủy 2FA", ok: true });
+    return { ok: true, message: "🔓 Đã tắt hẳn Bảo mật 2 lớp (2FA) cho tài khoản Admin!" };
   }
 
   function verifyAdminRecoveryAndReset(state, method, proofValue, newPassword) {
@@ -1106,7 +1130,7 @@ window.GDNN_AUTH = (function () {
     const base = u.split(".")[0] || u;
     const candidates = Array.from(new Set([
       u, u.toLowerCase(), u + "@", u + "@2026", base, base + "@2026", base + "123",
-      DEFAULT_ADMIN_PASS, "HoaiAn@2026", "Gdnn@2026", "GDNN@2026", "gdnn@2026",
+      DEFAULT_ADMIN_PASS, "admin123", "HoaiAn@2026", "Gdnn@2026", "GDNN@2026", "gdnn@2026",
       "Gv@2026", "GV@2026", "GiaoVien@2026", "123456", "12345678", "123456@", "admin@", "admin@2026"
     ].filter(Boolean)));
     for (let i = 0; i < candidates.length; i++) {
@@ -1262,7 +1286,7 @@ window.GDNN_AUTH = (function () {
     ensureAuthState, appendLoginLog,
     getSavedAccounts, saveAccountCredential, syncSavedAccountMeta, removeSavedAccount, clearAllSavedAccounts, saveRememberedCredentials, getRememberedCredentials, clearRememberedCredentials,
     getSavedSession, saveSession, clearSession, getCurrentUser, login, changePassword,
-    initAdmin2FADraft, activateAdmin2FA, verifyAdminRecoveryAndReset,
+    initAdmin2FADraft, activateAdmin2FA, disableAdmin2FA, verifyAdminRecoveryAndReset,
     createSubAccount, updateUserPermissions,
     buildTeacherInviteToken, importTeacherInviteToken,
     generateMsiLicenseKey, verifyMsiLicenseKey,

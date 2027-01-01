@@ -516,7 +516,7 @@ window.GDNN_DOCS = (function () {
     // -----------------------------------------------------------------------
     // MẪU 4: 4. Đơn xin xác nhận để hưởng trợ cấp học nghề.doc (1 trang — đúng nguyên văn)
     // -----------------------------------------------------------------------
-    const canCuTroCap = tpl.canCuTroCap || "Quyết định số 46/2015/QĐ-TTg ngày 28/9/2015 của Thủ tướng Chính phủ về việc quy định chính sách hỗ trợ đào tạo trình độ sơ cấp, đào tạo dưới 03 tháng và Thông tư 152/2016/TT-BTC ngày 17/10/2016 của Bộ Tài chính quy định quản lý và sử dụng kinh phí hỗ trợ đào tạo trình độ sơ cấp và đào tạo dưới 3 tháng";
+    const canCuTroCap = tpl.canCuTroCap || "Nghị định số 338/2025/NĐ-CP của Chính phủ quy định chính sách hỗ trợ đào tạo nghề và Thông tư số 152/2016/TT-BTC (sửa đổi, bổ sung bởi Thông tư 40/2019/TT-BTC và Thông tư 27/2026/TT-BTC) của Bộ Tài chính";
     if (showF4) pages.push(`
       <div class="${pages.length ? "page-break" : ""}">
         ${quocHieuCenter()}
@@ -526,7 +526,7 @@ window.GDNN_DOCS = (function () {
         <p>Sinh ngày ${dobP.d} tháng ${dobP.m} năm ${dobP.y} &nbsp;&nbsp;&nbsp; Số CCCD: ${fill(hv.cccd, "..........................................")}</p>
         <p>Ngày cấp: ${fill(hv.ngayCapCCCD, "........................................")}; Nơi cấp: ${fill(hv.noiCapCCCD, "....................................................")}</p>
         <p>Nơi đăng ký hộ khẩu thường trú: ${fill(hv.diaChi, "...........................................................................")}</p>
-        <p>Là đối tượng <i>(theo Quyết định 46 và Thông tư 152)</i>: ${fill(hv.doiTuong, "...............................................")}</p>
+        <p>Là đối tượng <i>(theo Nghị định 338/2025/NĐ-CP và Thông tư 152/2016, 27/2026/TT-BTC)</i>: ${fill(hv.doiTuong, "...............................................")}</p>
         <p>Kính đề nghị UBND xã (phường)/ Đơn vị quản lý: ...........................................................</p>
         <p class="indent" style="margin-top:6pt;">Xác nhận để tôi được hưởng chính sách miễn học phí và hưởng trợ cấp học nghề lao động nông thôn theo ${esc(canCuTroCap)}.</p>
         <table class="no-border" style="width:100%;margin-top:18pt;">
@@ -999,7 +999,7 @@ window.GDNN_DOCS = (function () {
       <p style="text-align:center;font-weight:bold;margin-bottom:8pt;">GIÁM ĐỐC ${esc(settings.tenDonVi)}</p>
       <p class="indent" style="font-style:italic;">Căn cứ Quyết định số 3411/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân tỉnh Gia Lai về việc thành lập Trung tâm Giáo dục nghề nghiệp – Giáo dục thường xuyên Hoài Ân trên cơ sở sáp nhập Trung tâm Giáo dục nghề nghiệp – Giáo dục thường xuyên An Lão và Trung tâm Giáo dục nghề nghiệp – Giáo dục thường xuyên Hoài Ân;</p>
       <p class="indent" style="font-style:italic;">Căn cứ Quyết định số 1076/QĐ-UBND ngày 30/3/2026 của Ủy ban nhân dân tỉnh Gia Lai Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Giáo dục nghề nghiệp - Giáo dục thường xuyên Hoài Ân;</p>
-      <p class="indent" style="font-style:italic;">Căn cứ Thông tư số 42/2015/TT-BLĐTBXH ngày 20/10/2015 của Bộ Lao động Thương binh &amp; Xã hội quy định về đào tạo trình độ sơ cấp; được sửa đổi bổ sung bởi Thông tư 34/2018/TT-BLĐTBXH ngày 26/12/2018 của Bộ Lao động Thương binh &amp; Xã hội;</p>
+      <p class="indent" style="font-style:italic;">Căn cứ Luật Giáo dục nghề nghiệp số 124/2025/QH15; Thông tư số 79/2026/TT-BGDĐT ngày 10/11/2026 của Bộ Giáo dục và Đào tạo ban hành Quy chế đào tạo và Thông tư số 77/2026/TT-BGDĐT ban hành Danh mục ngành, nghề đào tạo;</p>
       <p class="indent" style="font-style:italic;">Căn cứ Công văn số 553/SGDĐT-QLCL, GDNN-GDTX ngày 30/01/2026 của Sở Giáo dục và Đào tạo tỉnh Gia Lai về việc triển khai thực hiện công tác đào tạo nghề cho các đối tượng thuộc hộ nghèo, hộ cận nghèo, hộ mới thoát nghèo, người lao động có thu nhập thấp theo Kế hoạch thực hiện công tác giảm nghèo năm 2026 trên địa bàn tỉnh;</p>
       <p class="indent" style="font-style:italic;">Căn cứ Biên bản xét tuyển lớp sơ cấp nghề “${esc(lop.tenNgheVN)}”; Mã lớp: ${esc(lop.maLop)} của Hội đồng tuyển sinh;</p>
       <p class="indent" style="font-style:italic;">Theo đề nghị của bộ phận Chuyên môn Trung tâm GDNN-GDTX Hoài Ân,</p>
@@ -1083,7 +1083,7 @@ window.GDNN_DOCS = (function () {
       <div style="width:180px;border-bottom:1pt solid #000;margin:2pt auto 10pt auto;"></div>
       <p style="text-align:center;font-weight:bold;margin-bottom:8pt;">GIÁM ĐỐC TRUNG TÂM<br/>GIÁO DỤC NGHỀ NGHIỆP – GIÁO DỤC THƯỜNG XUYÊN HOÀI ÂN</p>
       <p class="indent" style="font-style:italic;">Căn cứ Quyết định số 1076/QĐ-UBND ngày 30/3/2026 của Ủy ban nhân dân tỉnh Gia Lai Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Giáo dục nghề nghiệp - Giáo dục thường xuyên Hoài Ân;</p>
-      <p class="indent" style="font-style:italic;">Căn cứ Thông tư số 42/2015/TT-BLĐTBXH ngày 20/10/2015 của Bộ Lao động Thương binh &amp; Xã hội quy định về đào tạo trình độ sơ cấp; được sửa đổi bổ sung bởi Thông tư 34/2018/TT-BLĐTBXH ngày 26/12/2018 của Bộ Lao động Thương binh &amp; Xã hội;</p>
+      <p class="indent" style="font-style:italic;">Căn cứ Luật Giáo dục nghề nghiệp số 124/2025/QH15; Thông tư số 79/2026/TT-BGDĐT ngày 10/11/2026 của Bộ Giáo dục và Đào tạo ban hành Quy chế đào tạo và Thông tư số 77/2026/TT-BGDĐT ban hành Danh mục ngành, nghề đào tạo;</p>
       <p class="indent" style="font-style:italic;">Căn cứ Biên bản của Hội đồng xét công nhận tốt nghiệp nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)};</p>
       <p class="indent" style="font-style:italic;">Xét đề nghị của Hội đồng xét công nhận tốt nghiệp.</p>
       <p style="text-align:center;font-weight:bold;margin:8pt 0;">QUYẾT ĐỊNH:</p>
@@ -1218,7 +1218,7 @@ window.GDNN_DOCS = (function () {
       <table style="font-size:10.5pt;">
         <thead><tr>
           <th style="width:6%;">TT</th><th>Nội dung</th><th style="width:10%;">Đơn vị tính</th><th style="width:8%;">Số lượng</th>
-          <th style="width:18%;">Đơn giá theo Thông tư 152/2016/TT-BTC, TT 55 &amp; QĐ 3966/QĐ-UBND (đồng)</th>
+          <th style="width:18%;">Đơn giá theo NĐ 338/2025, TT 152/2016, TT 27/2026/TT-BTC &amp; QĐ 3966/QĐ-UBND (đồng)</th>
           <th style="width:14%;">Đơn giá áp theo thực tế (đồng)</th><th style="width:15%;">Thành tiền (đồng)</th>
         </tr></thead>
         <tbody>
@@ -1549,7 +1549,7 @@ window.GDNN_DOCS = (function () {
       <div style="text-align:center;font-weight:bold;">Về việc thành lập Hội đồng xét công nhận tốt nghiệp<br/>nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)}</div>
       <div style="width:180px;border-bottom:1pt solid #000;margin:4pt auto 10pt auto;"></div>
       <p style="text-align:center;font-weight:bold;">GIÁM ĐỐC TRUNG TÂM<br/>GIÁO DỤC NGHỀ NGHIỆP – GIÁO DỤC THƯỜNG XUYÊN HOÀI ÂN</p>
-      <p class="indent" style="font-style:italic;">Căn cứ Quyết định số 1076/QĐ-UBND ngày 30/3/2026 của UBND tỉnh Gia Lai; Thông tư 42/2015/TT-BLĐTBXH &amp; Thông tư 34/2018/TT-BLĐTBXH; Xét đề nghị của bộ phận Chuyên môn.</p>
+      <p class="indent" style="font-style:italic;">Căn cứ Luật Giáo dục nghề nghiệp số 124/2025/QH15; Quyết định số 1076/QĐ-UBND ngày 30/3/2026 của UBND tỉnh Gia Lai; Thông tư số 79/2026/TT-BGDĐT và Quy chế đào tạo của Trung tâm; Xét đề nghị của bộ phận Chuyên môn.</p>
       <p style="text-align:center;font-weight:bold;margin:8pt 0;">QUYẾT ĐỊNH:</p>
       <p class="indent"><b>Điều 1.</b> Thành lập Hội đồng xét công nhận tốt nghiệp nghề “${esc(lop.tenNgheVN)}”, mã lớp: ${esc(lop.maLop)} – Khóa: ${esc(lop.khoaHoc)} tại ${esc(lop.diaDiem)}, gồm các Ông, Bà:</p>
       <p style="margin-left:1.0cm;">
@@ -1822,7 +1822,7 @@ window.GDNN_DOCS = (function () {
           <tr>
             <th rowspan="2">TT</th><th rowspan="2" colspan="2">Họ và Tên</th><th colspan="2">Ngày tháng năm sinh</th>
             <th rowspan="2">Trình độ<br/>văn hóa</th><th rowspan="2">Số CCCD/CMND</th><th colspan="2">Hộ khẩu thường trú</th>
-            <th rowspan="2">Đối tượng theo<br/>QĐ số 46/2015/QĐ-TTg</th><th rowspan="2">Ghi chú</th>
+            <th rowspan="2">Đối tượng theo<br/>NĐ số 338/2025/NĐ-CP</th><th rowspan="2">Ghi chú</th>
           </tr>
           <tr><th>Nam</th><th>Nữ</th><th>Thôn, xã</th><th>Tỉnh</th></tr>
         </thead>
@@ -1950,7 +1950,7 @@ window.GDNN_DOCS = (function () {
       </table>
 
       <p><b>6. Hướng dẫn sử dụng chương trình &amp; Đánh giá kết quả học tập:</b></p>
-      <p class="indent">Thực hiện theo Thông tư số 42/2015/TT-BLĐTBXH ngày 20/10/2015 và Thông tư số 34/2018/TT-BLĐTBXH ngày 26/12/2018 của Bộ LĐ-TB&amp;XH. Điểm tổng kết mỗi mô-đun = 40% điểm kiểm tra thường xuyên/định kỳ + 60% điểm kiểm tra kết thúc mô-đun; học viên đạt từ 5,0 điểm trở lên và đảm bảo thời lượng học tập được xét công nhận tốt nghiệp và cấp Chứng chỉ sơ cấp nghề.</p>
+      <p class="indent">Thực hiện theo Luật Giáo dục nghề nghiệp số 124/2025/QH15, Điều 35 Thông tư số 79/2026/TT-BGDĐT và Quy chế đào tạo của Trung tâm. Điểm tổng kết mỗi mô-đun = 40% điểm kiểm tra thường xuyên/định kỳ + 60% điểm kiểm tra kết thúc mô-đun; học viên đạt từ 5,0 điểm trở lên và đảm bảo thời lượng học tập được xét công nhận tốt nghiệp và cấp Chứng chỉ sơ cấp nghề.</p>
 
       <table class="no-border" style="width:100%;margin-top:14pt;text-align:center;">
         <tr>
@@ -1978,7 +1978,7 @@ window.GDNN_DOCS = (function () {
       </div>
 
       <p class="indent" style="font-style:italic;">Căn cứ Quyết định số 1076/QĐ-UBND ngày 30/3/2026 của Ủy ban nhân dân tỉnh Gia Lai quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm GDNN-GDTX Hoài Ân;</p>
-      <p class="indent" style="font-style:italic;">Căn cứ Thông tư số 42/2015/TT-BLĐTBXH ngày 20/10/2015 của Bộ Lao động - Thương binh và Xã hội quy định về đào tạo trình độ sơ cấp; được sửa đổi, bổ sung tại Thông tư số 34/2018/TT-BLĐTBXH ngày 26/12/2018;</p>
+      <p class="indent" style="font-style:italic;">Căn cứ Luật Giáo dục nghề nghiệp số 124/2025/QH15; Thông tư số 79/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo ban hành Quy chế đào tạo và Nghị định số 338/2025/NĐ-CP của Chính phủ;</p>
       <p class="indent" style="font-style:italic;">Xét đề nghị của Bộ phận Chuyên môn – Tuyển sinh ${esc(unitClean)}.</p>
 
       <h3 style="font-size:13pt;font-weight:bold;margin:8pt 0 6pt 0;">QUYẾT ĐỊNH:</h3>
@@ -1989,7 +1989,7 @@ window.GDNN_DOCS = (function () {
       <p style="margin:2pt 0 2pt 18pt;">4. Bà: <b>${esc(settings.toTruongVPGV)}</b> – Tổ trưởng Tổ VP-GV – Ủy viên kiêm Thư ký;</p>
       <p style="margin:2pt 0 4pt 18pt;">5. Ông/Bà: <b>${esc(lop.giaoVienCN || settings.giaoVienMacDinh)}</b> – Giáo viên phụ trách lớp – Ủy viên.</p>
 
-      <p class="indent"><b>Điều 2.</b> Hội đồng tuyển sinh có nhiệm vụ rà soát, kiểm tra hồ sơ đăng ký học nghề (đủ 6/6 thành phần theo QĐ 46/2015/QĐ-TTg), đối chiếu đối tượng ưu tiên hỗ trợ và lập danh sách người học đủ điều kiện trúng tuyển trình Giám đốc ra Quyết định mở lớp.</p>
+      <p class="indent"><b>Điều 2.</b> Hội đồng tuyển sinh có nhiệm vụ rà soát, kiểm tra hồ sơ đăng ký học nghề (đủ 6/6 thành phần &amp; không hỗ trợ trùng theo Nghị định 338/2025/NĐ-CP), đối chiếu đối tượng ưu tiên hỗ trợ và lập danh sách người học đủ điều kiện trúng tuyển trình Giám đốc ra Quyết định mở lớp.</p>
       <p class="indent">Hội đồng tự giải thể sau khi hoàn thành nhiệm vụ.</p>
       <p class="indent"><b>Điều 3.</b> Các bộ phận có liên quan của ${esc(unitClean)} và các Ông, Bà có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này./.</p>
 
@@ -2041,7 +2041,7 @@ window.GDNN_DOCS = (function () {
           <tr>
             <th rowspan="2">TT</th><th rowspan="2" colspan="2">Họ và Tên</th><th colspan="2">Ngày tháng năm sinh</th>
             <th rowspan="2">Trình độ<br/>văn hóa</th><th rowspan="2">Số CCCD/CMND</th><th colspan="2">Hộ khẩu thường trú</th>
-            <th rowspan="2">Đối tượng theo<br/>QĐ số 46/2015/QĐ-TTg</th><th rowspan="2">Ghi chú</th>
+            <th rowspan="2">Đối tượng theo<br/>NĐ số 338/2025/NĐ-CP</th><th rowspan="2">Ghi chú</th>
           </tr>
           <tr><th>Nam</th><th>Nữ</th><th>Thôn, xã</th><th>Tỉnh</th></tr>
         </thead>
