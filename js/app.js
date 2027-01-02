@@ -20,8 +20,8 @@
     admin_users: "users",
     caidat: "donvi"
   };
-  const APP_VERSION = "v1.7";
-  const APP_BUILD_CODE = 30933;
+  const APP_VERSION = "v2.0";
+  const APP_BUILD_CODE = 30960;
   let activeClassId = "";
   let adminTaskDeptFilter = "all";
   let centerAuditSearch = "";
@@ -1460,7 +1460,8 @@
               <div class="v16-menu-grp g3">
                 <div class="v16-menu-grp-title">• Tiện ích &amp; Tra cứu</div>
                 <button type="button" class="v16-p-item" onclick="window.GDNN_LUNAR && GDNN_LUNAR.openMonthModal()"><span class="v16-p-ico">📅</span><span>Lịch Vạn Niên Âm–Dương</span></button>
-                <button type="button" class="v16-p-item" onclick="GDNN_APP.openLegalFrameworkModal()"><span class="v16-p-ico">📖</span><span>Tra cứu Thông tư GDNN &amp; NĐ 338</span></button>
+                <button type="button" class="v16-p-item" onclick="GDNN_APP.openLegalFrameworkModal()"><span class="v16-p-ico">📖</span><span>Tra cứu Thông tư GDNN &amp; Định mức 21 nghề</span></button>
+                ${window.GDNN_V18 ? window.GDNN_V18.renderPortalUtilitiesMenuItems(state.settings) : ""}
               </div>
             </aside>
 
@@ -1509,8 +1510,8 @@
               <div id="v16-pub-notices" class="v16-right-card" style="background:rgba(255,255,255,0.95);">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                   <div>
-                    <b style="font-size:13.5px;color:#0e2652;">📢 Bảng Thông báo Cơ quan — Tóm tắt &amp; Bộ phận thực hiện</b>
-                    <div style="font-size:11px;color:#64748b;">Tóm tắt nhanh nội dung chính của thông báo để các bộ phận liên quan triển khai thực hiện.</div>
+                    <b style="font-size:15.5px;color:#0e2652;">📢 Bảng Thông báo Cơ quan — Tóm tắt &amp; Bộ phận thực hiện</b>
+                    <div style="font-size:13px;color:#4b5563;">Tóm tắt nhanh nội dung chính của thông báo để các bộ phận liên quan triển khai thực hiện.</div>
                   </div>
                   <span class="badge badge-ok">Đang hoạt động • ${esc((yCur && yCur.label) || "2026 - 2027")}</span>
                 </div>
@@ -1524,17 +1525,17 @@
                     <div class="v17-notice-card-pub">
                       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
                         <div style="min-width:0;flex:1;">
-                          <div style="font-size:12.8px;font-weight:800;color:#0e2652;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
-                          <div style="font-size:11px;color:#64748b;margin-top:1px;">🏛️ ${esc(n.issuerUnit || "Ban Giám đốc")} • ${esc(n.authorName || "Ban Giám đốc")} • ${esc(n.createdAt || "")}</div>
+                          <div style="font-size:15px;font-weight:700;color:#0e2652;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
+                          <div style="font-size:13px;color:#4b5563;margin-top:2px;">🏛️ ${esc(n.issuerUnit || "Ban Giám đốc")} • ${esc(n.authorName || "Ban Giám đốc")} • ${esc(n.createdAt || "")}</div>
                         </div>
                         <div style="display:flex;gap:5px;flex-shrink:0;">
-                          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11px;" onclick="GDNN_APP.openPortalNoticePreview('${esc(n.id)}')">👁️ Xem nhanh</button>
-                          <button type="button" class="btn btn-primary btn-sm" style="padding:3px 9px;font-size:11px;" onclick="GDNN_APP.switchAuthPortalView('login')">Đăng nhập →</button>
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 11px;font-size:13px;" onclick="GDNN_APP.openPortalNoticePreview('${esc(n.id)}')">👁️ Xem nhanh</button>
+                          <button type="button" class="btn btn-primary btn-sm" style="padding:5px 11px;font-size:13px;" onclick="GDNN_APP.switchAuthPortalView('login')">Đăng nhập →</button>
                         </div>
                       </div>
                       <div class="v17-notice-summary"><b>Tóm tắt chính:</b> ${esc(sumTxt)}</div>
                       <div class="v17-dept-chips">
-                        <span style="font-size:10.5px;font-weight:700;color:#475569;">Bộ phận thực hiện:</span>
+                        <span style="font-size:12.5px;font-weight:700;color:#475569;">Bộ phận thực hiện:</span>
                         ${depts.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
                       </div>
                     </div>`;
@@ -1546,8 +1547,8 @@
             <aside class="v16-right-panel">
               <div class="v16-right-card" style="background:linear-gradient(135deg,#eef7ff 0%,#eefcf9 100%);border-color:#bfdcf5;cursor:pointer;" onclick="window.GDNN_LUNAR && GDNN_LUNAR.openMonthModal()" title="Bấm để mở Lịch Vạn Niên đầy đủ cả tháng">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
-                  <b style="font-size:11.5px;color:#0e2652;text-transform:uppercase;">📅 Lịch Vạn Niên Âm–Dương</b>
-                  <span style="font-size:10.5px;color:#1877f2;font-weight:700;">Xem tháng →</span>
+                  <b style="font-size:13.2px;color:#0e2652;text-transform:uppercase;">📅 Lịch Vạn Niên Âm–Dương</b>
+                  <span style="font-size:12.5px;color:#1877f2;font-weight:700;">Xem tháng →</span>
                 </div>
                 ${todayLunar ? `
                   <div style="display:flex;align-items:center;gap:10px;">
@@ -1555,19 +1556,19 @@
                       <span style="font-size:18px;font-weight:800;line-height:1;">${todayLunar.padD}</span>
                       <span style="font-size:9px;opacity:.9;">THG ${todayLunar.padM}</span>
                     </div>
-                    <div style="font-size:11.5px;line-height:1.4;color:#1e293b;">
+                    <div style="font-size:13.5px;line-height:1.45;color:#1c1e21;">
                       <div><b>${esc(todayLunar.weekday)}</b>, ${todayLunar.padD}/${todayLunar.padM}/${todayLunar.yy}</div>
                       <div style="color:#0f766e;">🌙 ÂL: <b>${String(todayLunar.lunar.day).padStart(2,"0")}/${String(todayLunar.lunar.month).padStart(2,"0")}</b> (${esc(todayLunar.lunar.canChiYear)})</div>
-                      ${upcomingHols[0] ? `<div style="font-size:10.5px;color:#b45309;">🔔 ${esc(upcomingHols[0].name)} (${upcomingHols[0].offset === 0 ? "Hôm nay" : `còn ${upcomingHols[0].offset}N`})</div>` : ""}
+                      ${upcomingHols[0] ? `<div style="font-size:12.2px;color:#b45309;font-weight:600;">🔔 ${esc(upcomingHols[0].name)} (${upcomingHols[0].offset === 0 ? "Hôm nay" : `còn ${upcomingHols[0].offset}N`})</div>` : ""}
                     </div>
                   </div>` : `<div style="font-size:12px;">Bấm để mở Lịch Vạn Niên</div>`}
               </div>
 
               <div class="v16-right-card">
-                <div style="font-size:11px;font-weight:800;color:#4b617a;text-transform:uppercase;margin-bottom:4px;">HỖ TRỢ KỸ THUẬT</div>
-                <div style="font-size:13px;font-weight:800;color:#0e2652;">Admin: ${esc(supportName)}</div>
-                <div style="font-size:12px;font-weight:700;color:#1e56a0;margin:2px 0 4px;">☎ Hotline/Zalo: ${esc(supportPhone)}</div>
-                <div style="font-size:11px;color:#64748b;margin-bottom:8px;">Hỗ trợ miễn phí 24/7 cho cán bộ, giáo viên</div>
+                <div style="font-size:12.5px;font-weight:800;color:#4b617a;text-transform:uppercase;margin-bottom:4px;">HỖ TRỢ KỸ THUẬT</div>
+                <div style="font-size:15px;font-weight:700;color:#0e2652;">Admin: ${esc(supportName)}</div>
+                <div style="font-size:14px;font-weight:700;color:#1e56a0;margin:3px 0 5px;">☎ Hotline/Zalo: ${esc(supportPhone)}</div>
+                <div style="font-size:12.8px;color:#4b5563;margin-bottom:9px;">Hỗ trợ miễn phí 24/7 cho cán bộ, giáo viên</div>
                 <div style="display:flex;gap:6px;">
                   <a href="tel:${esc(supportPhoneDigits)}" class="btn btn-sm v16-btn-soft-blue" style="flex:1;justify-content:center;text-decoration:none;">📞 Gọi</a>
                   <a href="https://zalo.me/${esc(supportPhoneDigits)}" target="_blank" class="btn btn-sm v16-btn-soft-teal" style="flex:1;justify-content:center;text-decoration:none;">💬 Zalo</a>
@@ -1575,12 +1576,12 @@
               </div>
 
               <div class="v16-right-card v16-sogd-pastel">
-                <div style="font-size:10px;font-weight:700;letter-spacing:.05em;color:#4b617a;">CỔNG THÔNG TIN ĐIỆN TỬ</div>
-                <div style="font-size:13.5px;font-weight:800;color:#0e2652;margin:4px 0 6px;">SỞ GIÁO DỤC VÀ ĐÀO TẠO<br/>TỈNH GIA LAI</div>
+                <div style="font-size:11.8px;font-weight:700;letter-spacing:.05em;color:#4b617a;">CỔNG THÔNG TIN ĐIỆN TỬ</div>
+                <div style="font-size:15.5px;font-weight:800;color:#0e2652;margin:4px 0 7px;">SỞ GIÁO DỤC VÀ ĐÀO TẠO<br/>TỈNH GIA LAI</div>
                 <span style="display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,0.85);border:1px solid #bfdbf5;font-size:10.5px;font-weight:700;color:#1e56a0;">BỘ GIÁO DỤC VÀ ĐÀO TẠO</span>
               </div>
 
-              <div class="v16-right-card" style="font-size:11.5px;line-height:1.5;color:#334155;">
+              <div class="v16-right-card" style="font-size:13.2px;line-height:1.55;color:#1c1e21;">
                 <div style="font-weight:800;color:#92400e;margin-bottom:4px;">📌 Mốc pháp lý &amp; KPI 2026–2027</div>
                 <div>• <b>Quy chế TT 79/2026:</b> Hạn ban hành ~09/01/2027.</div>
                 <div>• <b>Chiến dịch 100 ngày đêm:</b> Chốt 10/01/2027.</div>
@@ -1611,10 +1612,7 @@
     ov.innerHTML = `
       <div class="v16-login-stage ${bannerUrl ? "" : "is-default-bg"}">
         ${bannerUrl ? `<img id="v16-login-bg-img" class="v16-login-bg-img" alt="Banner Đăng nhập QL-GDNN" style="object-fit:${esc(bannerFit)};"/>` : ""}
-        <div class="v16-login-top-left">
-          <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.58);color:#fff;border:1px solid rgba(255,255,255,0.28);backdrop-filter:blur(10px);" onclick="GDNN_APP.switchAuthPortalView('portal')">← Về Cổng ngoài</button>
-          <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.45);color:#e2e8f0;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px);" onclick="GDNN_APP.openLoginGuideModal()">? Hướng dẫn</button>
-        </div>
+        <!-- v1.8: Đã bỏ nút Về Cổng ngoài góc trái (dùng nút Quay lại của trình duyệt để thoát về Cổng ngoài) và dời Hướng dẫn xuống trong hộp Đăng nhập -->
 
         ${bannerUrl ? "" : `
           <div class="v16-login-banner-caption">
@@ -1633,11 +1631,15 @@
           </div>
 
           <div class="auth-card-body" style="padding:14px 16px;">
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:11px;">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px;">
               <button class="btn btn-sm ${authScreenTab==='login'?'btn-primary':'btn-outline'}" style="justify-content:center;padding:5px 4px;font-size:11.5px;" onclick="GDNN_APP.setAuthTab('login')">Đăng nhập</button>
               <button class="btn btn-sm ${authScreenTab==='qr'?'btn-primary':'btn-outline'}" style="justify-content:center;padding:5px 4px;font-size:11.5px;" onclick="GDNN_APP.setAuthTab('qr')">📱 QR Zalo</button>
               <button class="btn btn-sm ${authScreenTab==='invite'?'btn-primary':'btn-outline'}" style="justify-content:center;padding:5px 4px;font-size:11.5px;" onclick="GDNN_APP.setAuthTab('invite')">Mã GV</button>
               <button class="btn btn-sm ${authScreenTab==='forgot'?'btn-amber':'btn-outline'}" style="justify-content:center;padding:5px 4px;font-size:11.5px;" onclick="GDNN_APP.setAuthTab('forgot')">Quên MK</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;padding:5px 9px;border-radius:8px;background:#f0f7ff;border:1px solid #cce0f5;">
+              <span style="font-size:11px;color:#475569;">💡 Bấm nút <b>Quay lại (←)</b> trình duyệt để về Cổng ngoài</span>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11.2px;font-weight:700;color:#0b4f94;border-color:#93c5fd;background:#fff;" onclick="GDNN_APP.openLoginGuideModal()">❓ Hướng dẫn</button>
             </div>
 
             ${authLoginError ? `<div style="margin-bottom:9px;padding:8px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;font-weight:600;">⚠️ ${esc(authLoginError)}</div>` : ""}
@@ -2679,7 +2681,7 @@
             <div class="card-header" style="margin-bottom:7px;">
               <div>
                 <h3 class="card-title">📢 Thông báo Cơ quan (Tóm tắt &amp; Thực hiện)</h3>
-                <div style="font-size:11px;color:#52667d;">Tóm tắt nội dung chính giao các bộ phận liên quan thực hiện.</div>
+                <div style="font-size:13px;color:#4b5563;">Tóm tắt nội dung chính giao các bộ phận liên quan thực hiện.</div>
               </div>
               <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.go('thongbaocq')">Xem tất cả →</button>
             </div>
@@ -2690,10 +2692,10 @@
                 const deptsN = window.GDNN_HUB.resolveNoticeTargetDepts(n);
                 return `<div class="v17-notice-card-pub" style="cursor:pointer;margin-bottom:6px;padding:8px 10px;" onclick="GDNN_APP.go('thongbaocq')">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                    <div style="font-size:12.2px;font-weight:800;color:#0e2652;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
+                    <div style="font-size:14.5px;font-weight:700;color:#0e2652;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
                     <span class="badge ${isReadN ? "badge-ok" : "badge-err"}" style="font-size:10px;flex-shrink:0;">${isReadN ? "Đã xem" : "Mới"}</span>
                   </div>
-                  <div style="font-size:11.5px;color:#334155;line-height:1.4;">${esc(sumN)}</div>
+                  <div style="font-size:13.5px;color:#334155;line-height:1.48;">${esc(sumN)}</div>
                   <div class="v17-dept-chips">
                     ${deptsN.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
                   </div>
@@ -7167,7 +7169,7 @@
       // TAB 3: HỒ SƠ CHUYÊN MÔN (ĐÃ CHUYỂN TRỌN BỘ THƯ VIỆN & HS CHUYÊN MÔN VÀO TRONG HỒ SƠ TRUNG TÂM — v3.8.6)
       tabBody = viewThuVienSoSach();
     } else if (sub === "thuvien_bgd") {
-      tabBody = viewThuVienCaNhan("bgd");
+      tabBody = window.GDNN_V18 ? window.GDNN_V18.renderCenterDocLibraryView(state, y) : viewThuVienCaNhan("bgd");
     } else if (sub === "nhatky_kyso") {
       // TAB 5: NHẬT KÝ KÝ SỐ & KIỂM DUYỆT (SHA-256) — DÀNH RIÊNG BAN GIÁM ĐỐC & ADMIN (KHÔNG CẦN MỞ CÀI ĐẶT HỆ THỐNG!)
       const canAudit = window.GDNN_AUTH.isAdmin(currentUser) || window.GDNN_AUTH.isDirectorRole(currentUser) || window.GDNN_AUTH.hasPerm(currentUser, "canViewAudit");
@@ -7871,7 +7873,7 @@
         ${renderSubTabGate("hosotrungtam","all",sub,"ts-wf-pill",`<span class="ts-wf-num">1</span><div><div class="ts-wf-title">Kho Lưu trữ Trung tâm (${centerRecords.length})</div><div class="ts-wf-sub">Khởi tạo thông số • Duyệt &amp; Lưu trữ Mở lớp / Kết thúc</div></div>`)}
         ${renderSubTabGate("hosotrungtam","chuyenmon",sub,"ts-wf-pill",`<span class="ts-wf-num">2</span><div><div class="ts-wf-title">Hồ sơ chuyên môn (${profExamsSent.length + (state.bookLibrary || []).length})</div><div class="ts-wf-sub">Đề kiểm tra • Giáo án &amp; Sổ sách • Tiến độ • Lịch sử</div></div>`)}
         ${renderSubTabGate("hosotrungtam","chungtu",sub,"ts-wf-pill",`<span class="ts-wf-num">3</span><div><div class="ts-wf-title">Duyệt Hồ sơ Chứng từ (${dirVouchers.length} lớp${cntVWait ? ` • ${cntVWait} chờ` : ""})</div><div class="ts-wf-sub">Duyệt mở khóa In hoặc phản hồi sai sót Giáo vụ</div></div>`)}
-        ${renderSubTabGate("hosotrungtam","thuvien_bgd",sub,"ts-wf-pill",`<span class="ts-wf-num">4</span><div><div class="ts-wf-title">Thư viện cá nhân (${myVaultFilesCnt})</div><div class="ts-wf-sub">Kho riêng theo tài khoản đang đăng nhập</div></div>`)}
+        ${renderSubTabGate("hosotrungtam","thuvien_bgd",sub,"ts-wf-pill",`<span class="ts-wf-num">4</span><div><div class="ts-wf-title">Thư viện Hồ sơ Trung tâm (${(window.GDNN_V18 ? window.GDNN_V18.ensureCenterDocLibrary(state).filter(it => !y || !it.yearId || it.yearId === y.id).length : 0)})</div><div class="ts-wf-sub">3 kho: 1. Mở lớp &amp; Kết thúc • 2. Chuyên môn • 3. Chứng từ</div></div>`)}
         ${renderSubTabGate("hosotrungtam","nhatky_kyso",sub,"ts-wf-pill",`<span class="ts-wf-num">5</span><div><div class="ts-wf-title">Nhật ký ký số (${(state.signingAuditLog || []).length})</div><div class="ts-wf-sub">Giám sát chữ ký điện tử &amp; mã SHA-256</div></div>`, (window.GDNN_AUTH.isAdmin(currentUser) || window.GDNN_AUTH.isDirectorRole(currentUser) || window.GDNN_AUTH.hasPerm(currentUser, "canViewAudit")))}
       </div>
       ${tabBody}`;
@@ -9923,8 +9925,10 @@
           </div>
         </div>`;
     } else if (sub === "giaodien") {
-      // TAB 3: QUẢN LÝ TẬP TRUNG BANNER & 10 ẢNH TRÌNH CHIẾU CỔNG ĐĂNG NHẬP (CHỈ QUẢN TRỊ Ở ĐÂY, KHÔNG ĐỂ NGOÀI BÌA!)
-      tabBody = `
+      // TAB 4 (v1.9): CHIA 4 THẺ RIÊNG BIỆT: 1. Banner Đăng nhập | 2. Ảnh Trình chiếu | 3. Quản lý Tiện ích | 4. Kho Pháp lý
+      const gdTab = window.GDNN_V18 ? window.GDNN_V18.getPortalSettingsTab() : "banner";
+      const gdNavHtml = window.GDNN_V18 ? window.GDNN_V18.renderPortalSettingsTabStrip(state.settings, slides.length) : "";
+      const gdBannerHtml = `
         <div class="card">
           <div class="card-header">
             <div>
@@ -9974,8 +9978,8 @@
           })() : `<div style="padding:14px 16px;border-radius:10px;background:linear-gradient(112deg,#0b2247 0%,#153b70 55%,#0e3a5c 100%);color:#fff;font-size:12.5px;">
                  <b>Nền Trang Đăng nhập mặc định QL-GDNN ${APP_VERSION}:</b> Bấm <b>🎬 Tải ảnh Banner (GIF / PNG / JPG)</b> để tải ảnh động pháo hoa Chúc Mừng Năm Mới hoặc ảnh sự kiện Trung tâm làm nền trang Đăng nhập!
                </div>`}
-        </div>
-
+        </div>`;
+      const gdSlidesHtml = `
         <div class="card">
           <div class="card-header">
             <div>
@@ -10008,6 +10012,12 @@
               </div>`).join("")}
           </div>
         </div>`;
+      tabBody = gdNavHtml + (
+        gdTab === "slides" ? gdSlidesHtml :
+        gdTab === "tienich" ? (window.GDNN_V18 ? window.GDNN_V18.renderSettingsUtilitiesTab(state.settings) : "") :
+        gdTab === "phaply" ? (window.GDNN_V18 ? window.GDNN_V18.renderSettingsLegalTab(state.settings) : "") :
+        gdBannerHtml
+      );
     } else if (sub === "mauhoso") {
       // TAB 5: TRUNG TÂM QUẢN LÝ & PHÂN PHỐI MẪU HỒ SƠ (3 LOẠI: MỞ LỚP • KẾT THÚC • CHUYÊN MÔN — DUY NHẤT TẠI CÀI ĐẶT!)
       const hubStats = window.GDNN_TEMPLATES.getHubStats(state.settings);
@@ -14661,6 +14671,35 @@
         window.GDNN_CENTER.pushClassDossierToCenter(y, lop, "opening", { senderName: actorName, note: `Kết chuyển nguồn dữ liệu thông số đầu vào lúc ${nowStr}` });
         window.GDNN_CENTER.pushClassDossierToCenter(y, lop, "closing", { senderName: actorName, note: `Kết chuyển nguồn dữ liệu thông số kết thúc lúc ${nowStr}` });
       }
+      // v1.8: Luồng 2 tự động lưu vào Thư viện Hồ sơ Trung tâm (nhóm Hồ sơ Mở lớp & Hồ sơ Kết thúc)
+      if (window.GDNN_V18) {
+        try {
+          const openKeys = ["totrinh_ml","qd_hdts","bb_xettuyen","qd_trungtuyen","qd_molop","khdt_ml","tkb_ml"];
+          openKeys.forEach(dk => {
+            const meta = getOpeningDocHtmlAndMeta ? getOpeningDocHtmlAndMeta(dk, lop) : null;
+            if (meta && meta.html) {
+              window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+                group: "mo_lop", maLop: lop.maLop, tenNghe: lop.tenNgheVN, docKey: dk,
+                title: meta.title || dk, fileName: (meta.fileName || (dk + "_" + lop.maLop)) + ".doc",
+                htmlContent: meta.html, landscape: !!meta.landscape, savedBy: actorName,
+                forwardedTo: "Ban TS, GV, Tổ CM, Giáo vụ, Kế toán", note: `Tự lưu khi Lưu & Kết chuyển (${nowStr})`, yearId: y.id
+              });
+            }
+          });
+          const closeKeys = ["qd_hdtn","bb_xettn","qd_cntn","bc_239","th_diem"];
+          closeKeys.forEach(dk => {
+            const meta = getClosingDocHtmlAndMeta ? getClosingDocHtmlAndMeta(dk, lop) : null;
+            if (meta && meta.html) {
+              window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+                group: "ket_thuc", maLop: lop.maLop, tenNghe: lop.tenNgheVN, docKey: dk,
+                title: meta.title || dk, fileName: (meta.fileName || (dk + "_" + lop.maLop)) + ".doc",
+                htmlContent: meta.html, landscape: !!meta.landscape, savedBy: actorName,
+                forwardedTo: "Ban TS, GV, Tổ CM, Giáo vụ, Kế toán", note: `Tự lưu khi Lưu & Kết chuyển (${nowStr})`, yearId: y.id
+              });
+            }
+          });
+        } catch (e) { console.warn("v18 centerLib auto-capture dispatch:", e); }
+      }
 
       const summaryLine = `Lớp ${lop.maLop} (${lop.tenNgheVN}) • KG: ${lop.ngayKhaiGiang || "—"} → BG: ${lop.ngayBeGiang || "—"} • QĐ Mở lớp: ${lop.soQDMoLop || "—"} • QĐ 172: ${lop.soQDCongNhanTN || "—"} • GVCN: ${lop.giaoVienCN || "—"}.`;
       const dispatchTargets = [
@@ -14786,6 +14825,27 @@
         classCode: lop.maLop,
         hash: (kind === "opening" ? "MLD-" : "KTD-") + Date.now().toString(16).slice(-8).toUpperCase()
       });
+      if (window.GDNN_V18) {
+        try {
+          const isOp = (kind === "opening");
+          const keys = isOp
+            ? ["totrinh_ml","qd_hdts","bb_xettuyen","qd_trungtuyen","qd_molop","khdt_ml","tkb_ml"]
+            : ["qd_hdtn","bb_xettn","qd_cntn","bc_239","th_diem"];
+          keys.forEach(dk => {
+            const meta = isOp ? (getOpeningDocHtmlAndMeta && getOpeningDocHtmlAndMeta(dk, lop)) : (getClosingDocHtmlAndMeta && getClosingDocHtmlAndMeta(dk, lop));
+            if (meta && meta.html) {
+              window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+                group: isOp ? "mo_lop" : "ket_thuc",
+                subKind: isOp ? "mo_lop" : "ket_thuc",
+                maLop: lop.maLop, tenNghe: lop.tenNgheVN, docKey: dk,
+                title: meta.title || dk, fileName: (meta.fileName || (dk + "_" + lop.maLop)) + ".doc",
+                htmlContent: meta.html, landscape: !!meta.landscape, savedBy: actorName,
+                forwardedTo: "Các bộ phận liên quan", note: `Ban GĐ đã duyệt & lưu trữ (${new Date().toLocaleString("vi-VN")})`, yearId: y.id
+              });
+            }
+          });
+        } catch (e) {}
+      }
       await save();
       renderCurrentModule();
       notifyActionSuccess(
@@ -16592,6 +16652,17 @@
         classCode: res.voucher.maLop,
         hash, actorName: actor
       });
+      if (window.GDNN_V18 && typeof v !== "undefined" && v) {
+        try {
+          window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+            group: "chung_tu", maLop: v.maLop || "", tenNghe: v.tenNgheVN || "", docKey: "voucher_" + (v.lopId || v.id || ""),
+            title: `Bộ Hồ sơ Chứng từ Lớp ${v.maLop || ""} (Ban GĐ đã duyệt)`,
+            fileName: `HoSo_ChungTu_${v.maLop || "Lop"}.html`,
+            htmlContent: `<div style="font-family:'Times New Roman',serif;padding:20px;"><h2>HỒ SƠ CHỨNG TỪ LỚP ${esc(v.maLop || "")}</h2><p><b>Nghề:</b> ${esc(v.tenNgheVN || "")}</p><p><b>Trạng thái:</b> Ban Giám đốc đã duyệt &amp; kết chuyển Giáo vụ – Kế toán lúc ${new Date().toLocaleString("vi-VN")}</p><p><b>Người duyệt:</b> ${esc(getActiveActorName())}</p></div>`,
+            savedBy: getActiveActorName(), forwardedTo: "Giáo vụ – Kế toán", note: "Ban GĐ duyệt & kết chuyển Hồ sơ Chứng từ", yearId: (typeof y !== "undefined" && y) ? y.id : state.activeYearId
+          });
+        } catch (e) {}
+      }
       await save();
       renderCurrentModule();
       notifyActionSuccess(`Ban Giám đốc đã duyệt thành công Hồ sơ chứng từ lớp ${res.voucher.maLop}!`, "Trạng thái Đã duyệt đã gửi về Giáo vụ và tự động mở khóa nút In A4.");
@@ -16767,6 +16838,27 @@
       const lop = (y.lopList || []).find(l => l.id === res.rec.lopId);
       if (lop) {
         window.GDNN_CENTER.syncClassToAccounting(y, lop, { stage: res.rec.kind, senderName: getActiveActorName(), note: "Ban Giám đốc đã duyệt lưu Hồ sơ Trung tâm" });
+      }
+      if (lop && window.GDNN_V18) {
+        try {
+          const isOp = (res.rec.kind === "opening");
+          const keys = isOp
+            ? ["totrinh_ml","qd_hdts","bb_xettuyen","qd_trungtuyen","qd_molop","khdt_ml","tkb_ml"]
+            : ["qd_hdtn","bb_xettn","qd_cntn","bc_239","th_diem"];
+          keys.forEach(dk => {
+            const meta = isOp ? (getOpeningDocHtmlAndMeta && getOpeningDocHtmlAndMeta(dk, lop)) : (getClosingDocHtmlAndMeta && getClosingDocHtmlAndMeta(dk, lop));
+            if (meta && meta.html) {
+              window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+                group: isOp ? "mo_lop" : "ket_thuc",
+                subKind: isOp ? "mo_lop" : "ket_thuc",
+                maLop: lop.maLop, tenNghe: lop.tenNgheVN, docKey: dk,
+                title: meta.title || dk, fileName: (meta.fileName || (dk + "_" + lop.maLop)) + ".doc",
+                htmlContent: meta.html, landscape: !!meta.landscape, savedBy: getActiveActorName(),
+                forwardedTo: "Kế toán & Các bộ phận liên quan", note: `Ban GĐ duyệt lưu (${new Date().toLocaleString("vi-VN")})`, yearId: y.id
+              });
+            }
+          });
+        } catch (e) {}
       }
       await save();
       renderCurrentModule();
@@ -17422,6 +17514,17 @@
         classCode: res.rec.maLop,
         hash: stamp.hash, actorName, actorRole
       });
+      if (window.GDNN_V18 && typeof rec !== "undefined" && rec) {
+        try {
+          window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+            group: "chuyen_mon", maLop: rec.maLop || "", tenNghe: rec.tenNghe || "", docKey: "prof_" + (rec.id || ""),
+            title: rec.title || `Hồ sơ Chuyên môn Lớp ${rec.maLop || ""}`,
+            fileName: `HoSo_ChuyenMon_${rec.maLop || "Lop"}.doc`,
+            htmlContent: rec.html || rec.signedHtml || `<div style="font-family:'Times New Roman',serif;padding:20px;"><h2>${esc(rec.title || "Hồ sơ Chuyên môn")}</h2><p>Ban Giám đốc đã duyệt &amp; ký số lúc ${new Date().toLocaleString("vi-VN")}</p></div>`,
+            savedBy: getActiveActorName(), forwardedTo: "Giáo viên & Tổ Chuyên môn", note: "Ban GĐ duyệt & kết chuyển Hồ sơ Chuyên môn", yearId: state.activeYearId
+          });
+        } catch (e) {}
+      }
       await save();
       renderCurrentModule();
       toast(`✅ Ban Giám đốc đã ký số &amp; duyệt đề "${res.rec.title}" (${res.rec.maLop} — ${res.rec.moduleCode})!`, "ok");
@@ -19216,12 +19319,21 @@
       }
     },
 
-    switchAuthPortalView(viewMode, tab = null) {
+    switchAuthPortalView(viewMode, tab = null, fromPopState = false) {
       this.stopQrCamera();
       stopQrLoginPolling();
       authPortalView = viewMode === "login" ? "login" : "portal";
       if (tab) authScreenTab = tab;
       authLoginError = "";
+      if (!fromPopState && window.history && window.history.pushState) {
+        try {
+          if (authPortalView === "login" && (!window.history.state || window.history.state.gdnnAuthView !== "login")) {
+            window.history.pushState({ gdnnAuthView: "login" }, "", "#dang-nhap");
+          } else if (authPortalView === "portal" && window.location.hash === "#dang-nhap") {
+            window.history.replaceState({ gdnnAuthView: "portal" }, "", window.location.pathname + window.location.search);
+          }
+        } catch (e) {}
+      }
       renderAuthOverlay();
     },
 
@@ -20180,52 +20292,580 @@
     },
 
     openLegalFrameworkModal() {
-      const docs = [
-        { code: "Luật 124/2025/QH15", title: "Luật Giáo dục nghề nghiệp (sửa đổi)", desc: "Khung pháp lý cao nhất quy định tổ chức hoạt động đào tạo trình độ Sơ cấp, đào tạo nghề dưới 3 tháng và liên kết đào tạo." },
-        { code: "Nghị định 338/2025/NĐ-CP", title: "Chính sách hỗ trợ đào tạo nghề & việc làm", desc: "Quy định hỗ trợ chi phí đào tạo, tiền ăn, đi lại cho lao động nông thôn, thanh niên, đối tượng chính sách và gắn kết việc làm." },
-        { code: "Thông tư 79/2026/TT-BGDĐT", title: "Quy chế đào tạo & đánh giá kết quả GDNN", desc: "Quy định tổ chức đào tạo, kiểm tra mô-đun, xét công nhận tốt nghiệp, hồ sơ sổ sách điện tử và quy chế đào tạo nội bộ." },
-        { code: "Thông tư 77/2026/TT-BGDĐT", title: "Danh mục ngành, nghề đào tạo GDNN", desc: "Chuẩn hóa mã ngành, tên nghề nhóm Nông nghiệp & Phi nông nghiệp (22+ ngành nghề đang triển khai tại Hoài Ân – An Lão)." },
-        { code: "Thông tư 34/2018/TT-BLĐTBXH", title: "Quản lý & cấp phát phôi Chứng chỉ Sơ cấp", desc: "Quy chuẩn mẫu phôi Chứng chỉ đào tạo sơ cấp, cách ghi số hiệu, số vào sổ gốc SOCCC và lưu trữ minh bạch." },
-        { code: "Thông tư 42/2015/TT-BLĐTBXH", title: "Quy định về đào tạo trình độ sơ cấp", desc: "Chuẩn chương trình, thời lượng lý thuyết/thực hành (≥70% thực hành), điều kiện mở lớp và đánh giá kết thúc khóa học." },
-        { code: "Thông tư 39 / Nghị quyết 39", title: "Định mức & chính sách hỗ trợ tài chính GDNN", desc: "Quy định mức chi hỗ trợ tiền ăn (50.000đ/ngày thực học), chế độ giảng dạy và quyết toán kinh phí đào tạo nghề địa phương." },
-        { code: "Thông tư 38/2025/TT-BGDĐT", title: "Quản lý chất lượng & hồ sơ hoạt động GDNN", desc: "Chuẩn hóa quy trình kiểm tra, giám sát hoạt động đào tạo, kiểm định chất lượng và chuyển đổi số hồ sơ cơ sở GDNN." }
-      ];
-      openModal("⚖️ Hệ thống Văn bản Pháp lý Hoạt động GDNN (TT 79, 77, 34, 42, 39, 38 & NĐ 338)", `
-        <div style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5;">
-          Toàn bộ quy trình, biểu mẫu Mở lớp (7 mẫu), Kết thúc (5 mẫu), PPCT, Dự toán và Chứng chỉ trên hệ thống <b>QL-GDNN Hoài Ân ${APP_VERSION}</b> được chuẩn hóa đồng bộ theo các văn bản pháp lý hiện hành:
-        </div>
-        <div class="v17-legal-grid">
-          ${docs.map(d => `
-            <div class="v17-legal-card">
-              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-                <span class="badge badge-blue" style="font-size:11px;font-weight:800;">${esc(d.code)}</span>
-              </div>
-              <div style="font-size:12.8px;font-weight:800;color:#0e2652;margin-bottom:3px;">${esc(d.title)}</div>
-              <div style="font-size:11.8px;color:#334155;line-height:1.45;">${esc(d.desc)}</div>
-            </div>`).join("")}
-        </div>`,
-        `<button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`, "modal-lg");
+      if (!window.GDNN_V18) return toast("Đang tải kho văn bản pháp lý...", "info");
+      openModal(
+        "⚖️ Hệ thống Văn bản Pháp lý GDNN & Định mức Kinh tế – Kỹ thuật 21 nghề (QĐ 3966)",
+        window.GDNN_V18.renderLegalModalBody(state.settings, APP_VERSION),
+        `<button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`,
+        "modal-xl"
+      );
     },
 
-    openPortalNoticePreview(noticeId) {
+    v18SetLegalTab(tab) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setLegalTab(tab);
+      const host = document.getElementById("v18-legal-modal-host");
+      if (host) host.outerHTML = window.GDNN_V18.renderLegalModalBody(state.settings, APP_VERSION);
+    },
+
+    v18SetLegalSearch(q) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setLegalSearch(q);
+      const host = document.getElementById("v18-legal-modal-host");
+      if (host) host.outerHTML = window.GDNN_V18.renderLegalModalBody(state.settings, APP_VERSION);
+    },
+
+    v18ViewLegalDoc(docId) {
+      if (!window.GDNN_V18) return;
+      const doc = window.GDNN_V18.getMergedLegalDocs(state.settings).find(d => d.id === docId);
+      if (!doc) return toast("Không tìm thấy văn bản!", "warn");
+      openModal(
+        `📖 Xem toàn văn: ${esc(doc.code)} — ${esc(doc.title)}`,
+        window.GDNN_V18.renderLegalViewerBody(doc),
+        `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.openLegalFrameworkModal()">← Quay lại danh mục</button>
+         <button class="btn btn-primary btn-sm" onclick="GDNN_APP.v18DownloadLegalDoc('${esc(doc.id)}','pdf')">⬇️ Tải về máy</button>
+         <button class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`,
+        "modal-xl"
+      );
+    },
+
+    v18DownloadLegalDoc(docId, kind = "pdf") {
+      if (!window.GDNN_V18) return;
+      const doc = window.GDNN_V18.getMergedLegalDocs(state.settings).find(d => d.id === docId);
+      if (!doc) return toast("Không tìm thấy văn bản!", "warn");
+      const url = (kind === "docx" && doc.docxUrl) ? doc.docxUrl : (doc.dataUrl || doc.pdfUrl || doc.externalUrl || "");
+      if (!url) return toast("Văn bản chưa có tệp đính kèm!", "warn");
+      const fn = (kind === "docx" && doc.docxUrl)
+        ? doc.docxUrl.split("/").pop()
+        : (doc.fileName || (url.startsWith("data:") ? `${doc.code || "van-ban"}.pdf` : url.split("/").pop()));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fn;
+      a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast(`⬇️ Đang tải xuống: ${fn}`, "ok");
+    },
+
+    v18SetPortalSettingsTab(tab) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setPortalSettingsTab(tab);
+      renderCurrentModule();
+    },
+
+    v18ToggleModalFullscreen() {
+      const box = document.querySelector("#modal-root .modal-box");
+      if (box) box.classList.toggle("is-fullscreen");
+    },
+
+    v18PickUtilityEmoji(emoji) {
+      const inp = document.getElementById("v18-u-icon");
+      if (inp) inp.value = emoji;
+      document.querySelectorAll(".v19-emoji-btn").forEach(btn => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-emoji") === emoji);
+      });
+    },
+
+    v18PreviewUtilityImgInput(ev) {
+      const f = ev && ev.target && ev.target.files && ev.target.files[0];
+      const box = document.getElementById("v19-u-img-preview-box");
+      if (!f || !box) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        box.innerHTML = `<img src="${fr.result}" style="max-width:100%;max-height:170px;object-fit:contain;border-radius:8px;border:1px solid #cbd5e1;"/><div style="font-size:11.5px;color:#0f766e;margin-top:4px;">✓ Đã chọn ảnh minh họa: <b>${esc(f.name)}</b></div>`;
+      };
+      fr.readAsDataURL(f);
+    },
+
+    // --- MỤC 3 (CÀI ĐẶT -> GIAO DIỆN): QUẢN LÝ TIỆN ÍCH MENU CHÍNH ---
+    v18OpenUtilityFormModal(utilId = "") {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      const u = utilId ? (state.settings.portalUtilities || []).find(x => x.id === utilId) : null;
+      const curIcon = u ? (u.icon || "🛠️") : "🛠️";
+      const emojis = window.GDNN_V18.UTILITY_EMOJIS || ["🛠️","✍️","💻","📦","📄","🔧","📐","🖨️","📊","🌐","🧠","🎯","📁","⚡","🔒","🎓"];
+      openModal(u ? `✏️ Chỉnh sửa Tiện ích: ${esc(u.title)}` : "➕ Thêm Tiện ích / Phần mềm vào Menu chính", `
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div class="grid grid-2" style="gap:10px;">
+            <div>
+              <label class="field-label">Tên tiêu đề hiển thị trên Menu chính (*)</label>
+              <input id="v18-u-title" class="input" value="${esc(u ? u.title : "")}" placeholder="VD: Phần mềm chỉnh sửa chính tả"/>
+            </div>
+            <div>
+              <label class="field-label">Biểu tượng hiển thị (bấm chọn ngay bên dưới)</label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="v18-u-icon" class="input" style="width:70px;text-align:center;font-size:20px;padding:4px;" value="${esc(curIcon)}"/>
+                <span style="font-size:12px;color:#475569;">Bấm 1 biểu tượng dưới đây để chọn nhanh:</span>
+              </div>
+              <div class="v19-emoji-palette">
+                ${emojis.map(em => `<button type="button" class="v19-emoji-btn ${em === curIcon ? "is-active" : ""}" data-emoji="${em}" onclick="GDNN_APP.v18PickUtilityEmoji('${em}')" title="Chọn biểu tượng ${em}">${em}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="gap:10px;">
+            <div>
+              <label class="field-label">Đường dẫn Web ứng dụng (nếu có — VD: https://...)</label>
+              <input id="v18-u-url" class="input" value="${esc(u ? (u.webUrl || "") : "")}" placeholder="https://... (để trống nếu chỉ tải tệp cài đặt)"/>
+            </div>
+            <div>
+              <label class="field-label">Tải tệp cài đặt (.exe, .zip, .msi, .rar, .pdf, .docx)</label>
+              <input id="v18-u-file" type="file" class="input" accept=".exe,.zip,.msi,.rar,.7z,.pdf,.doc,.docx,.xls,.xlsx"/>
+              ${u && u.fileName ? `<div style="font-size:11.8px;color:#0f766e;margin-top:3px;">📦 Đang gắn tệp: <b>${esc(u.fileName)}</b> ${u.fileSizeText ? `(${esc(u.fileSizeText)})` : ""}</div>` : ""}
+            </div>
+          </div>
+
+          <!-- ẢNH MINH HỌA MÔ PHỎNG BAN ĐẦU CỦA PHẦN MỀM -->
+          <div style="background:#f8fbff;border:1px solid #cce0f5;border-radius:10px;padding:10px 12px;">
+            <label class="field-label" style="color:#0b4f94;">🖼️ Ảnh minh họa / Giao diện mô phỏng ban đầu của phần mềm (PNG, JPG, WEBP, GIF)</label>
+            <input id="v18-u-preview-img" type="file" class="input" accept="image/png,image/jpeg,image/webp,image/gif" onchange="GDNN_APP.v18PreviewUtilityImgInput(event)"/>
+            <div id="v19-u-img-preview-box" style="margin-top:8px;text-align:center;">
+              ${u && u.previewImgDataUrl
+                ? `<img src="${u.previewImgDataUrl}" style="max-width:100%;max-height:170px;object-fit:contain;border-radius:8px;border:1px solid #cbd5e1;"/><div style="font-size:11.5px;color:#0f766e;margin-top:3px;">✓ Đang có ảnh minh họa (chọn ảnh mới nếu muốn thay đổi)</div>`
+                : `<div style="font-size:12px;color:#64748b;">Tải 1 ảnh chụp màn hình phần mềm để hiện ảnh mô phỏng đẹp mắt khi mọi người mở xem tiện ích.</div>`}
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Chú thích &amp; Hướng dẫn cài đặt / Các bước thực hiện</label>
+            <textarea id="v18-u-guide" class="textarea" rows="4" placeholder="Bước 1: Bấm Tải về máy...\nBước 2: Giải nén / chạy file cài đặt...\nBước 3: Mở ứng dụng và sử dụng...">${esc(u ? (u.guide || "") : "")}</textarea>
+          </div>
+        </div>`,
+        `<button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Hủy</button>
+         <button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.v18SaveUtility('${esc(utilId)}')">💾 Lưu &amp; Hiện lên Menu chính</button>`,
+        "modal-lg"
+      );
+    },
+
+    async v18SaveUtility(utilId = "") {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      const title = (document.getElementById("v18-u-title")?.value || "").trim();
+      const icon = (document.getElementById("v18-u-icon")?.value || "🛠️").trim() || "🛠️";
+      const webUrl = (document.getElementById("v18-u-url")?.value || "").trim();
+      const guide = (document.getElementById("v18-u-guide")?.value || "").trim();
+      const fileInput = document.getElementById("v18-u-file");
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      const imgInput = document.getElementById("v18-u-preview-img");
+      const imgFile = imgInput && imgInput.files && imgInput.files[0];
+      if (!title) return toast("Vui lòng nhập Tên tiêu đề Tiện ích!", "warn");
+
+      const list = state.settings.portalUtilities;
+      const exist = utilId ? list.find(x => x.id === utilId) : null;
+      if (!file && !webUrl && !(exist && exist.fileDataUrl)) {
+        return toast("Vui lòng chọn tệp tải lên (.exe/.zip/.msi) HOẶC nhập liên kết web ứng dụng!", "warn");
+      }
+
+      let fileDataUrl = exist ? (exist.fileDataUrl || "") : "";
+      let fileName = exist ? (exist.fileName || "") : "";
+      let fileSizeText = exist ? (exist.fileSizeText || "") : "";
+      if (file) {
+        if (file.size > 35 * 1024 * 1024) return toast("Tệp vượt quá giới hạn 35 MB của trình duyệt — khuyên dùng gắn Liên kết web (Google Drive / GitHub Release)!", "warn");
+        fileDataUrl = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result || ""));
+          fr.onerror = reject;
+          fr.readAsDataURL(file);
+        });
+        fileName = file.name;
+        fileSizeText = file.size >= 1024 * 1024 ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+      }
+
+      let previewImgDataUrl = exist ? (exist.previewImgDataUrl || "") : "";
+      if (imgFile) {
+        if (imgFile.size > 8 * 1024 * 1024) return toast("Ảnh minh họa lớn hơn 8 MB, vui lòng chọn ảnh nhẹ hơn!", "warn");
+        previewImgDataUrl = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result || ""));
+          fr.onerror = reject;
+          fr.readAsDataURL(imgFile);
+        });
+      }
+
+      const nowStr = new Date().toLocaleString("vi-VN");
+      if (exist) {
+        Object.assign(exist, { title, icon, webUrl, guide, fileDataUrl, fileName, fileSizeText, previewImgDataUrl, updatedAt: nowStr });
+      } else {
+        list.push({ id: "UTIL-" + Date.now(), title, icon, webUrl, guide, fileDataUrl, fileName, fileSizeText, previewImgDataUrl, updatedAt: nowStr });
+      }
+      await save();
+      closeModal();
+      renderCurrentModule();
+      toast(`✅ Đã lưu Tiện ích "${title}" lên mục Tiện ích ở Menu chính!`, "ok");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    async v18DeleteUtility(utilId) {
+      if (!window.GDNN_V18) return;
+      if (!confirm("Xóa tiện ích này khỏi Menu chính?")) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      state.settings.portalUtilities = state.settings.portalUtilities.filter(u => u.id !== utilId);
+      await save();
+      renderCurrentModule();
+      toast("🗑️ Đã xóa tiện ích khỏi Menu chính!", "info");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    v18OpenUtilitiesHubModal() {
+      if (!window.GDNN_V18) return toast("Đang khởi tạo Kho Tiện ích...", "info");
+      openModal(
+        "🧰 Kho Tiện ích & Phần mềm Trung tâm GDNN – GDTX Hoài Ân",
+        window.GDNN_V18.renderUtilitiesHubBody(state.settings),
+        `<button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`,
+        "modal-lg"
+      );
+    },
+
+    v18OpenUtilityPreview(utilId) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      const u = (state.settings.portalUtilities || []).find(x => x.id === utilId);
+      if (!u) return toast("Không tìm thấy tiện ích!", "warn");
+      const footBtns = [];
+      if (u.fileDataUrl) footBtns.push(`<button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.v18DownloadUtility('${esc(u.id)}')">⬇️ Tải tệp (${esc(u.fileName || "tải về")})</button>`);
+      if (u.webUrl) footBtns.push(`<a href="${esc(u.webUrl)}" target="_blank" rel="noopener" class="btn btn-success btn-sm" style="text-decoration:none;">🌐 Mở ứng dụng Web ↗</a>`);
+      footBtns.push(`<button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`);
+      openModal(`${esc(u.icon || "🛠️")} ${esc(u.title)}`, window.GDNN_V18.renderUtilityPreviewBody(u), footBtns.join(" "), "modal-md");
+    },
+
+    v18DownloadUtility(utilId) {
+      if (!window.GDNN_V18) return;
+      const u = (state.settings.portalUtilities || []).find(x => x.id === utilId);
+      if (!u || !u.fileDataUrl) return toast("Không có tệp để tải!", "warn");
+      const a = document.createElement("a");
+      a.href = u.fileDataUrl;
+      a.download = u.fileName || (u.title + ".zip");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast(`⬇️ Đang tải xuống ${u.fileName || u.title}!`, "ok");
+    },
+
+    // --- MỤC 4 (CÀI ĐẶT -> GIAO DIỆN): QUẢN LÝ VĂN BẢN PHÁP LÝ ---
+    v18OpenAddLegalDocModal() {
+      openModal("➕ Thêm Văn bản Pháp lý mới lên Menu chính", `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="grid grid-2" style="gap:10px;">
+            <div>
+              <label class="field-label">Số hiệu / Mã văn bản (*)</label>
+              <input id="v18-ld-code" class="input" placeholder="VD: Thông tư 05/2026/TT-BGDĐT"/>
+            </div>
+            <div>
+              <label class="field-label">Nhóm phân loại</label>
+              <select id="v18-ld-grp" class="select">
+                <option value="phap_ly">⚖️ Luật – NĐ – Thông tư GDNN</option>
+                <option value="dinh_muc">📊 Định mức KT-KT &amp; Chi phí đào tạo</option>
+                <option value="bo_sung">📁 Văn bản bổ sung của Trung tâm</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Tên văn bản (*)</label>
+            <input id="v18-ld-title" class="input" placeholder="VD: Quy định chế độ làm việc đối với nhà giáo GDNN"/>
+          </div>
+          <div>
+            <label class="field-label">Mô tả tóm tắt nội dung</label>
+            <textarea id="v18-ld-desc" class="textarea" rows="3" placeholder="Tóm tắt ngắn gọn nội dung chính của văn bản..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Tải tệp văn bản (PDF / Word / HTML — khuyên dùng PDF để xem trực tiếp)</label>
+            <input id="v18-ld-file" type="file" class="input" accept=".pdf,.doc,.docx,.html,.htm"/>
+          </div>
+          <div>
+            <label class="field-label">Hoặc dán đường dẫn tệp / link văn bản chính thống (tùy chọn)</label>
+            <input id="v18-ld-url" class="input" placeholder="https://vanban.chinhphu.vn/..."/>
+          </div>
+        </div>`,
+        `<button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Hủy</button>
+         <button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.v18SaveNewLegalDoc()">💾 Lưu &amp; Đồng bộ lên Menu chính</button>`,
+        "modal-md"
+      );
+    },
+
+    async v18SaveNewLegalDoc() {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      const code = (document.getElementById("v18-ld-code")?.value || "").trim();
+      const group = (document.getElementById("v18-ld-grp")?.value || "phap_ly").trim();
+      const title = (document.getElementById("v18-ld-title")?.value || "").trim();
+      const desc = (document.getElementById("v18-ld-desc")?.value || "").trim();
+      const extUrl = (document.getElementById("v18-ld-url")?.value || "").trim();
+      const fileInput = document.getElementById("v18-ld-file");
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!code || !title) return toast("Vui lòng nhập đầy đủ Số hiệu và Tên văn bản!", "warn");
+      if (!file && !extUrl) return toast("Vui lòng chọn tệp văn bản tải lên hoặc dán liên kết!", "warn");
+
+      let dataUrl = "";
+      let fileName = "";
+      if (file) {
+        if (file.size > 25 * 1024 * 1024) return toast("Tệp lớn hơn 25 MB, vui lòng nén nhẹ hơn hoặc gắn link!", "warn");
+        dataUrl = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result || ""));
+          fr.onerror = reject;
+          fr.readAsDataURL(file);
+        });
+        fileName = file.name;
+      }
+
+      state.settings.customLegalDocs.unshift({
+        id: "CLDOC-" + Date.now(),
+        group, code, title, desc,
+        dataUrl, externalUrl: extUrl, fileName: fileName || (code + ".pdf"),
+        badge: "Trung tâm tải lên", isCustom: true,
+        updatedAt: new Date().toLocaleString("vi-VN")
+      });
+      await save();
+      closeModal();
+      renderCurrentModule();
+      toast(`✅ Đã thêm "${code}" vào Kho Pháp lý GDNN trên Menu chính!`, "ok");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    async v18ReplaceLegalDocFile(docId, ev) {
+      if (!window.GDNN_V18) return;
+      const file = ev && ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) return toast("Tệp lớn hơn 25 MB!", "warn");
+      const dataUrl = await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result || ""));
+        fr.onerror = reject;
+        fr.readAsDataURL(file);
+      });
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      const custom = state.settings.customLegalDocs.find(d => d.id === docId);
+      if (custom) {
+        custom.dataUrl = dataUrl;
+        custom.fileName = file.name;
+        custom.updatedAt = new Date().toLocaleString("vi-VN");
+      } else {
+        state.settings.legalDocOverrides[docId] = {
+          dataUrl, fileName: file.name, badge: "Đã cập nhật bản mới", updatedAt: new Date().toLocaleString("vi-VN")
+        };
+      }
+      await save();
+      renderCurrentModule();
+      toast(`🔄 Đã tải lại tệp "${file.name}" và đồng bộ lên Menu chính!`, "ok");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    async v18DeleteLegalDoc(docId) {
+      if (!window.GDNN_V18) return;
+      if (!confirm("Xóa văn bản pháp lý này khỏi danh sách hiển thị trên Menu chính?")) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      const isCustom = state.settings.customLegalDocs.some(d => d.id === docId);
+      if (isCustom) {
+        state.settings.customLegalDocs = state.settings.customLegalDocs.filter(d => d.id !== docId);
+      } else {
+        if (!state.settings.hiddenLegalDocIds.includes(docId)) state.settings.hiddenLegalDocIds.push(docId);
+      }
+      await save();
+      renderCurrentModule();
+      toast("🗑️ Đã xóa văn bản khỏi Kho Pháp lý!", "info");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    async v18RestoreHiddenLegalDocs() {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.ensureSettingsArrays(state.settings);
+      state.settings.hiddenLegalDocIds = [];
+      await save();
+      renderCurrentModule();
+      toast("↺ Đã khôi phục đầy đủ toàn bộ văn bản pháp lý mặc định!", "ok");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    // --- 4. THƯ VIỆN HỒ SƠ TRUNG TÂM (BAN GIÁM ĐỐC: 4 NHÓM RIÊNG DẠNG LIST) ---
+    v18SetCenterLibSubFilter(sf) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setCenterLibSubFilter(sf);
+      renderCurrentModule();
+    },
+
+    v18SetCenterLibTab(grp) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setCenterLibTab(grp);
+      renderCurrentModule();
+    },
+
+    v18SetCenterLibSearch(q) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setCenterLibSearch(q);
+      renderCurrentModule();
+    },
+
+    v18SetCenterLibClass(cls) {
+      if (!window.GDNN_V18) return;
+      window.GDNN_V18.setCenterLibClassFilter(cls);
+      renderCurrentModule();
+    },
+
+    async v18UploadCenterLibFile(groupKey, ev) {
+      if (!window.GDNN_V18) return;
+      const file = ev && ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) return toast("Tệp vượt quá 25 MB!", "warn");
+      const dataUrl = await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result || ""));
+        fr.onerror = reject;
+        fr.readAsDataURL(file);
+      });
+      const lop = getActiveClass();
+      const y = getActiveYear();
+      window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+        group: groupKey,
+        maLop: lop ? lop.maLop : "",
+        tenNghe: lop ? lop.tenNgheVN : "",
+        title: file.name.replace(/\.[^.]+$/, ""),
+        fileName: file.name,
+        dataUrl,
+        mimeType: file.type || "application/octet-stream",
+        savedBy: getActiveActorName(),
+        forwardedTo: "Lưu trực tiếp tại Thư viện Hồ sơ Trung tâm",
+        note: "Tải lên thủ công bởi Ban Giám đốc",
+        yearId: y ? y.id : state.activeYearId
+      });
+      await save();
+      renderCurrentModule();
+      toast(`✅ Đã lưu "${file.name}" vào Thư viện Hồ sơ Trung tâm!`, "ok");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    v18ViewCenterLibDoc(itemId) {
+      if (!window.GDNN_V18) return;
+      const it = window.GDNN_V18.ensureCenterDocLibrary(state).find(x => x.id === itemId);
+      if (!it) return toast("Không tìm thấy văn bản!", "warn");
+      const body = it.htmlContent
+        ? `<div class="a4-preview-stage" style="max-height:68vh;overflow-y:auto;"><div class="a4-paper-sheet ${it.landscape ? "landscape" : ""}">${it.htmlContent}</div></div>`
+        : (it.dataUrl
+          ? (/^data:image\//i.test(it.dataUrl)
+            ? `<div style="text-align:center;max-height:68vh;overflow:auto;"><img src="${it.dataUrl}" style="max-width:100%;border-radius:8px;"/></div>`
+            : `<iframe src="${it.dataUrl}" style="width:100%;height:68vh;border:1px solid #cbd5e1;border-radius:9px;background:#fff;"></iframe>`)
+          : `<div style="padding:20px;text-align:center;color:#64748b;">Không có nội dung xem trước.</div>`);
+      openModal(
+        `👁️ Thư viện Hồ sơ Trung tâm — ${esc(it.title)}`,
+        body,
+        `<button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.v18DownloadCenterLibDoc('${esc(it.id)}')">⬇️ Tải về</button>
+         <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`,
+        "modal-xl"
+      );
+    },
+
+    v18DownloadCenterLibDoc(itemId) {
+      if (!window.GDNN_V18) return;
+      const it = window.GDNN_V18.ensureCenterDocLibrary(state).find(x => x.id === itemId);
+      if (!it) return toast("Không tìm thấy văn bản!", "warn");
+      if (it.dataUrl) {
+        const a = document.createElement("a");
+        a.href = it.dataUrl;
+        a.download = it.fileName || (it.title + ".pdf");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast(`⬇️ Đang tải xuống ${it.fileName || it.title}`, "ok");
+        return;
+      }
+      if (it.htmlContent) {
+        const wordHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="vi"><head><meta charset="utf-8"><title>${esc(it.title)}</title><style>@page{size:A4 ${it.landscape ? "landscape" : "portrait"};margin:15mm;}body{font-family:"Times New Roman",serif;font-size:12pt;}</style></head><body>${it.htmlContent}</body></html>`;
+        const blob = new Blob(["﻿", wordHtml], { type: "application/msword;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (it.fileName || (it.title + ".doc")).replace(/\.html$/i, ".doc");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast(`⬇️ Đã tải xuống ${a.download}`, "ok");
+      }
+    },
+
+    async v18DeleteCenterLibDoc(itemId) {
+      if (!window.GDNN_V18) return;
+      if (!confirm("Xóa văn bản này khỏi Thư viện Hồ sơ Trung tâm?")) return;
+      state.centerDocLibrary = window.GDNN_V18.ensureCenterDocLibrary(state).filter(x => x.id !== itemId);
+      await save();
+      renderCurrentModule();
+      toast("🗑️ Đã xóa văn bản khỏi Thư viện Hồ sơ Trung tâm!", "info");
+      scheduleSupabaseAutoSync(600);
+    },
+
+    async openPortalNoticePreview(noticeId) {
       const y = getActiveYear();
       const n = (window.GDNN_HUB ? window.GDNN_HUB.ensureAgencyNotices(y) : []).find(x => x.id === noticeId);
       if (!n) return toast("Không tìm thấy thông báo!", "warn");
-      const sumTxt = window.GDNN_HUB.extractNoticeSummary(n, 400);
       const depts = window.GDNN_HUB.resolveNoticeTargetDepts(n);
+      const fullContent = String(n.content || n.body || n.summary || "").trim();
+      const sumTxt = window.GDNN_HUB.extractNoticeSummary(n, 400);
+
+      // Mở modal lớn ngay lập tức & nạp nội dung tệp đính kèm gốc tự động (không bắt buộc đăng nhập!)
       openModal(`📢 ${esc(n.title)}`, `
-        <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#1e293b;">
-          <div style="font-size:11.5px;color:#52667d;">🏛️ <b>${esc(n.issuerUnit || "Ban Giám đốc Trung tâm")}</b> • Người đăng: <b>${esc(n.authorName || "Ban Lãnh đạo")}</b> • 🕒 ${esc(n.createdAt || "")}</div>
-          <div class="v17-notice-summary" style="padding:8px 11px;"><b>📌 Tóm tắt nội dung chính:</b><br/>${esc(sumTxt)}</div>
-          <div class="v17-dept-chips">
-            <span style="font-size:11.5px;font-weight:700;color:#334155;">🎯 Bộ phận liên quan thực hiện:</span>
-            ${depts.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:#1e293b;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.8px;color:#334155;padding:8px 12px;border-radius:9px;background:#f0f7ff;border:1px solid #cce0f5;">
+            <div>🏛️ <b>${esc(n.issuerUnit || "Ban Giám đốc Trung tâm")}</b> • Người đăng: <b>${esc(n.authorName || "Ban Lãnh đạo")}</b> • 🕒 <b>${esc(n.createdAt || "")}</b></div>
+            <button type="button" class="btn btn-outline btn-sm" style="font-size:12.2px;" onclick="GDNN_APP.v18ToggleModalFullscreen()">⛶ Phóng to / Thu gọn</button>
           </div>
-          ${n.content ? `<div style="padding:10px 12px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;white-space:pre-line;line-height:1.55;max-height:240px;overflow-y:auto;">${esc(n.content)}</div>` : ""}
-          ${n.fileName ? `<div style="font-size:11.5px;color:#1e56a0;">📎 Tệp đính kèm: <b>${esc(n.fileName)}</b> (vui lòng đăng nhập để tải xuống / in A4)</div>` : ""}
+          <div class="v17-dept-chips">
+            <span style="font-size:12.8px;font-weight:800;color:#334155;">🎯 Bộ phận liên quan thực hiện:</span>
+            ${depts.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};font-size:12.2px;">${dp.icon} ${esc(dp.label)}</span>`).join("")}
+          </div>
+          <div style="padding:14px 16px;border-radius:10px;background:#ffffff;border:1px solid #cbd5e1;white-space:pre-line;line-height:1.68;font-size:14px;color:#0f172a;">
+            ${fullContent ? esc(fullContent) : esc(sumTxt)}
+          </div>
+          ${n.fileName ? `
+            <div style="border:1.5px solid #93c5fd;border-radius:11px;overflow:hidden;background:#ffffff;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 13px;background:#eff6ff;border-bottom:1px solid #bfdbfe;">
+                <span style="font-size:13.2px;font-weight:800;color:#0e2652;">📎 Nội dung chi tiết tệp đính kèm gốc: <span style="color:#1d4ed8;">${esc(n.fileName)}</span></span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" style="font-size:12.2px;" onclick="GDNN_APP.ancOpenAttachedFile('${esc(n.id)}')">⛶ Đọc toàn màn hình</button>
+                  <button type="button" class="btn btn-primary btn-sm" style="font-size:12.2px;" onclick="GDNN_APP.ancDownloadNotice('${esc(n.id)}')">⬇️ Tải tệp gốc</button>
+                </div>
+              </div>
+              <div id="v19-portal-notice-file-host" style="padding:14px;max-height:52vh;overflow-y:auto;background:#ffffff;">
+                <div style="text-align:center;color:#475569;padding:18px;font-size:13.5px;">⏳ Đang mở nội dung tệp gốc "${esc(n.fileName)}"...</div>
+              </div>
+            </div>` : ""}
         </div>`,
         `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>
-         <button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal();GDNN_APP.switchAuthPortalView('login')">Đăng nhập xử lý →</button>`);
+         ${n.fileName ? `<button class="btn btn-success btn-sm" onclick="GDNN_APP.ancDownloadNotice('${esc(n.id)}')">⬇️ Tải tệp đính kèm</button>` : ""}
+         <button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal();GDNN_APP.switchAuthPortalView('login')">Đăng nhập xử lý →</button>`,
+        "modal-xl");
+
+      if (n.fileName) {
+        const host = document.getElementById("v19-portal-notice-file-host");
+        if (!host) return;
+        try {
+          let rec = agencyNoticeBlobs.get(n.id);
+          if (!rec && n.hasBlob && window.GDNN_DB && window.GDNN_DB.getBlobFile) {
+            rec = await window.GDNN_DB.getBlobFile("anc:" + n.id);
+            if (rec) agencyNoticeBlobs.set(n.id, rec);
+          }
+          const blob = rec && rec.blob;
+          if (!blob && !n.fileDataUrl) {
+            host.innerHTML = `<div style="padding:14px;text-align:center;color:#64748b;font-size:13.2px;">Tệp đính kèm chưa có sẵn bản lưu trên trình duyệt này. Vui lòng bấm <b>Đăng nhập xử lý</b> hoặc tải từ máy đã đăng thông báo để đồng bộ.</div>`;
+            return;
+          }
+          const ext = (n.fileName.split(".").pop() || "").toLowerCase();
+          if (ext === "pdf") {
+            const url = blob ? URL.createObjectURL(blob) : n.fileDataUrl;
+            host.style.padding = "0";
+            host.innerHTML = `<iframe src="${url}" style="width:100%;height:50vh;border:0;display:block;"></iframe>`;
+          } else if (["png", "jpg", "jpeg", "webp", "gif"].includes(ext)) {
+            const url = blob ? URL.createObjectURL(blob) : n.fileDataUrl;
+            host.innerHTML = `<div style="text-align:center;"><img src="${url}" style="max-width:100%;height:auto;border-radius:8px;"/></div>`;
+          } else if (blob && window.GDNN_W2010 && window.GDNN_W2010.parseWordFileToRichHtml) {
+            const htmlDoc = await window.GDNN_W2010.parseWordFileToRichHtml(blob);
+            host.innerHTML = `<div class="a4-paper-sheet" style="width:100%;max-width:100%;min-height:auto;box-shadow:none;padding:12px 16px;margin:0;border:none;">${htmlDoc}</div>`;
+          } else {
+            host.innerHTML = `<div style="padding:14px;text-align:center;color:#334155;">Tệp <b>${esc(n.fileName)}</b> đã sẵn sàng — bấm <b>⬇️ Tải tệp gốc</b> ở trên để mở trực tiếp trên máy.</div>`;
+          }
+        } catch (err) {
+          host.innerHTML = `<div style="padding:14px;text-align:center;color:#b91c1c;font-size:13px;">Không thể hiển thị trực tiếp định dạng này (${esc(err && err.message ? err.message : "")}). Vui lòng bấm <b>⬇️ Tải tệp gốc</b> để mở bằng phần mềm trên máy.</div>`;
+        }
+      }
     },
 
     // --- TRUNG TÂM QUẢN LÝ & PHÂN PHỐI MẪU HỒ SƠ (CÀI ĐẶT -> 5. MẪU HỒ SƠ — v3.8.0) ---
@@ -21744,6 +22384,18 @@
         classCode: res.doc.maLop, hash: res.hash, actorName: actor.fullName, actorRole: getActiveActorRoleLabel(),
         method: res.actionText
       });
+      if (window.GDNN_V18 && typeof res !== "undefined" && res && res.doc) {
+        try {
+          const d = res.doc;
+          window.GDNN_V18.addOrUpdateCenterLibDoc(state, {
+            group: "chuyen_mon", maLop: d.classCode || "", tenNghe: d.vocation || "", docKey: "lib_" + (d.id || ""),
+            title: d.title || "Hồ sơ Chuyên môn đã duyệt",
+            fileName: (d.title || "HoSo_ChuyenMon").replace(/[^a-zA-Z0-9_-]+/g, "_") + ".doc",
+            htmlContent: d.signedHtml || d.htmlContent || d.html || `<div style="font-family:'Times New Roman',serif;padding:20px;"><h2>${esc(d.title || "")}</h2><p>Đã duyệt bởi ${esc(getActiveActorName())}</p></div>`,
+            savedBy: getActiveActorName(), forwardedTo: "Giáo viên & Tổ Chuyên môn", note: "Ban GĐ phê duyệt từ Thư viện Chuyên môn", yearId: state.activeYearId
+          });
+        } catch (e) {}
+      }
       await save();
       renderCurrentModule();
       toast(`✅ ${res.actionText} — Mã SHA-256: <b>${res.hash}</b> (Đã lưu Nhật ký)!`, "ok");
@@ -22570,6 +23222,8 @@
       else if (khoSub === "pv:grid") pvViewMode = "grid";
       else if (khoSub === "pv:list") pvViewMode = "list";
       else if (khoSub && khoSub.startsWith("tv:")) activeSubTab.thuvien = khoSub.slice(3);
+      else if (khoSub && khoSub.startsWith("gd:")) { if (window.GDNN_V18) window.GDNN_V18.setPortalSettingsTab(khoSub.slice(3)); }
+      else if (khoSub && khoSub.startsWith("clib:")) { if (window.GDNN_V18) window.GDNN_V18.setCenterLibTab(khoSub.slice(5)); }
       else if (khoSub) centerKhoSubTab = khoSub;
       switchModule(mod, sub || null);
     },
@@ -23241,7 +23895,14 @@
         }
       } catch {}
 
-      window.addEventListener("online", () => {
+      window.addEventListener("popstate", (ev) => {
+      if (!currentUser && authPortalView === "login") {
+        if (!ev.state || ev.state.gdnnAuthView !== "login") {
+          window.GDNN_APP && window.GDNN_APP.switchAuthPortalView("portal", null, true);
+        }
+      }
+    });
+    window.addEventListener("online", () => {
         renderSyncStatus();
         scheduleSupabaseAutoSync(800);
       });

@@ -32,7 +32,8 @@
       "taiCoSo": 1657049,
       "luuDong": 1688257,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL01-Ky-thuat-lam-banh.pdf"
     },
     {
       "stt": 2,
@@ -41,7 +42,8 @@
       "taiCoSo": 1492705,
       "luuDong": 1523912,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL02-Nghiep-vu-luu-tru.pdf"
     },
     {
       "stt": 3,
@@ -50,7 +52,8 @@
       "taiCoSo": 1565625,
       "luuDong": 1596833,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL03-Nghiep-vu-nha-hang.pdf"
     },
     {
       "stt": 4,
@@ -59,7 +62,8 @@
       "taiCoSo": 1594303,
       "luuDong": 1625511,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL04-Ky-thuat-pha-che-do-uong.pdf"
     },
     {
       "stt": 5,
@@ -88,7 +92,8 @@
         "kwh_hv": 52.3,
         "soThietBi": 29,
         "soVatTu": 36
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL05-Sua-chua-lap-rap-may-tinh.pdf"
     },
     {
       "stt": 6,
@@ -117,7 +122,8 @@
         "kwh_hv": 38.4,
         "soThietBi": 19,
         "soVatTu": 5
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL06-Cong-nghe-thong-tin.pdf"
     },
     {
       "stt": 7,
@@ -146,7 +152,8 @@
         "kwh_hv": 30.0,
         "soThietBi": 24,
         "soVatTu": 41
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL07-Dien-dan-dung.pdf"
     },
     {
       "stt": 8,
@@ -175,7 +182,8 @@
         "kwh_hv": 4.44,
         "soThietBi": 54,
         "soVatTu": 31
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL08-Ky-thuat-che-bien-mon-an.pdf"
     },
     {
       "stt": 9,
@@ -184,7 +192,8 @@
       "taiCoSo": 1603250,
       "luuDong": 1634458,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL09-San-xuat-may-tre-dan.pdf"
     },
     {
       "stt": 10,
@@ -213,7 +222,8 @@
         "kwh_hv": 22.7,
         "soThietBi": 14,
         "soVatTu": 44
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL10-May-cong-nghiep.pdf"
     },
     {
       "stt": 11,
@@ -242,7 +252,8 @@
         "kwh_hv": 13.7,
         "soThietBi": 29,
         "soVatTu": 36
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL11-Trong-cay-co-mui.pdf"
     },
     {
       "stt": 12,
@@ -271,7 +282,8 @@
         "kwh_hv": 26.1,
         "soThietBi": 26,
         "soVatTu": 31
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL12-Trong-dau-nuoi-tam.pdf"
     },
     {
       "stt": 13,
@@ -301,7 +313,8 @@
         "soThietBi": 21,
         "soVatTu": 26
       },
-      "auditNote": "Cảnh báo văn bản gốc QĐ 3966: Chi tiết PL 13 cộng đúng Tại CS = 131.233.556 đ / 105 = 1.249.843 đ/HV/tháng, nhưng bảng tổng hợp QĐ ghi nhầm 1.279.843 đ (lệch +30.000 đ, cao hơn cả Lưu động 1.277.487 đ)."
+      "auditNote": "Cảnh báo văn bản gốc QĐ 3966: Chi tiết PL 13 cộng đúng Tại CS = 131.233.556 đ / 105 = 1.249.843 đ/HV/tháng, nhưng bảng tổng hợp QĐ ghi nhầm 1.279.843 đ (lệch +30.000 đ, cao hơn cả Lưu động 1.277.487 đ).",
+      "pdfFile": "assets/pdf-dinh-muc/PL13-Nuoi-lon-rung.pdf"
     },
     {
       "stt": 14,
@@ -330,7 +343,8 @@
         "kwh_hv": 41.46,
         "soThietBi": 14,
         "soVatTu": 81
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL14-Nuoi-trau-bo.pdf"
     },
     {
       "stt": 15,
@@ -359,7 +373,8 @@
         "kwh_hv": 42.04,
         "soThietBi": 19,
         "soVatTu": 77
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL15-Nuoi-ga.pdf"
     },
     {
       "stt": 16,
@@ -368,7 +383,8 @@
       "taiCoSo": 1598554,
       "luuDong": 1629762,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL16-Sua-chua-may-nong-nghiep.pdf"
     },
     {
       "stt": 17,
@@ -397,7 +413,8 @@
         "kwh_hv": 70.0,
         "soThietBi": 23,
         "soVatTu": 65
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL17-Dien-tu-dan-dung.pdf"
     },
     {
       "stt": 18,
@@ -426,7 +443,8 @@
         "kwh_hv": 181.6,
         "soThietBi": 15,
         "soVatTu": 26
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL18-Han-dien.pdf"
     },
     {
       "stt": 19,
@@ -455,7 +473,8 @@
         "kwh_hv": 7.13,
         "soThietBi": 21,
         "soVatTu": 30
-      }
+      },
+      "pdfFile": "assets/pdf-dinh-muc/PL19-Trong-nam.pdf"
     },
     {
       "stt": 20,
@@ -486,7 +505,8 @@
         "soVatTu": 32,
         "luuY_LuuDong": "Gồm thêm mục 3: Thuê đất thực hành 500 m2 × 2.000 đ = 1.000.000 đ (tổng VI.B = 10.000.000 đ). Lưu ý trong PDF tổng Lưu động (117.507.157) cộng nhầm cả VI.A + VI.B thay vì trừ VI.A (nếu trừ VI.A thì = 111.783.939 đ)."
       },
-      "auditNote": "Cảnh báo văn bản gốc QĐ 3966: PL 20 Lưu động có thêm Thuê đất thực hành 1.000.000 đ (VI.B = 10.000.000 đ). Tổng Lưu động trên PDF (117.507.157 đ) cộng chồng cả VI.A + VI.B thay vì trừ VI.A (tính đúng = 111.783.939 đ)."
+      "auditNote": "Cảnh báo văn bản gốc QĐ 3966: PL 20 Lưu động có thêm Thuê đất thực hành 1.000.000 đ (VI.B = 10.000.000 đ). Tổng Lưu động trên PDF (117.507.157 đ) cộng chồng cả VI.A + VI.B thay vì trừ VI.A (tính đúng = 111.783.939 đ).",
+      "pdfFile": "assets/pdf-dinh-muc/PL20-Trong-rau-an-toan.pdf"
     },
     {
       "stt": 21,
@@ -495,7 +515,8 @@
       "taiCoSo": 1413560,
       "luuDong": 1442418,
       "hasDetail": false,
-      "detail": null
+      "detail": null,
+      "pdfFile": "assets/pdf-dinh-muc/PL21-Lap-dat-dien-noi-that.pdf"
     }
   ]
 }

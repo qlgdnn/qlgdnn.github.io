@@ -113,10 +113,20 @@ window.GDNN_UI_MENU = (function () {
       ]
     },
     "hosotrungtam:thuvien_bgd": {
-      header: "THƯ VIỆN CÁ NHÂN (2 CHẾ ĐỘ XEM)",
+      header: "THƯ VIỆN HỒ SƠ TRUNG TÂM (3 KHO)",
       items: [
-        { label: "Dạng Lưới (Kéo thả tệp trực quan)", badge: "Lưới", cls: "blue", jump: ["hosotrungtam", "thuvien_bgd", "pv:grid"] },
-        { label: "Dạng Bảng danh sách gọn", badge: "Bảng", cls: "teal", jump: ["hosotrungtam", "thuvien_bgd", "pv:list"] }
+        { label: "1. Kho HS Mở lớp & Hồ sơ Kết thúc", badge: "Mở/KT", cls: "blue", jump: ["hosotrungtam", "thuvien_bgd", "clib:molop_ketthuc"] },
+        { label: "2. Hồ sơ Chuyên môn", badge: "Chuyên môn", cls: "teal", jump: ["hosotrungtam", "thuvien_bgd", "clib:chuyen_mon"] },
+        { label: "3. Kho Hồ sơ Chứng từ", badge: "Chứng từ", cls: "ok", jump: ["hosotrungtam", "thuvien_bgd", "clib:chung_tu"] }
+      ]
+    },
+    "caidat:giaodien": {
+      header: "GIAO DIỆN CỔNG ĐĂNG NHẬP (4 THẺ RIÊNG)",
+      items: [
+        { label: "1. Banner Đăng nhập (GIF / PNG / JPG)", badge: "Thẻ 1", cls: "blue", jump: ["caidat", "giaodien", "gd:banner"] },
+        { label: "2. Ảnh Trình chiếu (Slides 4s)", badge: "Thẻ 2", cls: "teal", jump: ["caidat", "giaodien", "gd:slides"] },
+        { label: "3. Quản lý Kho Tiện ích (Menu chính)", badge: "Thẻ 3", cls: "ok", jump: ["caidat", "giaodien", "gd:tienich"] },
+        { label: "4. Quản lý Kho Pháp lý GDNN", badge: "Thẻ 4", cls: "warn", jump: ["caidat", "giaodien", "gd:phaply"] }
       ]
     },
     "inbang:thuvien_cn": {

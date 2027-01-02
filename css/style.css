@@ -22,7 +22,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Noto Sans", "Liberation Sans", Arial, sans-serif;
   background: var(--slate-100);
   color: var(--slate-900);
   font-size: 13.5px;
@@ -5592,4 +5592,509 @@ body { font-size: 14.8px; line-height: 1.48; }
   border-radius: 10px;
   background: #f8fbff;
   border: 1px solid #cfe0f4;
+}
+
+
+/* ============================================================================
+   QL-GDNN HOÀI ÂN v1.8 — LỊCH VẠN NIÊN 12 THÁNG & 12 CON GIÁP + THƯ VIỆN TT
+   ============================================================================ */
+.lvn-v18-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #cfe0f5;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 39, 84, 0.09);
+}
+.lvn-v18-hero {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(120deg, #0b3c8a 0%, #1559b8 55%, #0d7a78 100%);
+  color: #fff;
+  flex-wrap: wrap;
+}
+.lvn-v18-solar {
+  min-width: 122px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lvn-v18-wd { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fde68a; }
+.lvn-v18-big { font-size: 46px; font-weight: 900; line-height: 1.05; margin: 2px 0; }
+.lvn-v18-my { font-size: 13.5px; font-weight: 700; opacity: 0.95; }
+.lvn-v18-lunar { flex: 1; min-width: 240px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.lvn-v18-lhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; color: #fde68a; letter-spacing: 0.4px; }
+.lvn-v18-zodiac-pill { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.lvn-v18-lmain { font-size: 21px; font-weight: 800; color: #ffffff; line-height: 1.25; }
+.lvn-v18-canchi-row { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: #e0f2fe; }
+.lvn-v18-canchi-row span { background: rgba(15, 23, 42, 0.22); padding: 3px 10px; border-radius: 8px; }
+.lvn-v18-holiday-banner { background: rgba(254, 243, 199, 0.22); border: 1px solid rgba(253, 230, 138, 0.6); color: #fef3c7; padding: 5px 11px; border-radius: 9px; font-size: 13.5px; }
+.lvn-v18-subnote { font-size: 12.5px; color: #dbeafe; }
+
+.lvn-v18-toolbar {
+  padding: 12px 16px 10px;
+  background: #f5f9ff;
+  border-bottom: 1px solid #d9e6f6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lvn-v18-nav-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lvn-v18-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #bfd3ec;
+  background: #ffffff;
+  color: #0e2652;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.lvn-v18-btn:hover { background: #e8f2ff; border-color: #3b82f6; }
+.lvn-v18-btn.is-primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.lvn-v18-btn.is-primary:hover { background: #1e40af; }
+.lvn-v18-center-pick { display: flex; align-items: center; gap: 8px; }
+.lvn-v18-cur-label { font-size: 18px; font-weight: 900; color: #0e2652; }
+.lvn-v18-year-sel {
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1.5px solid #93c5fd;
+  background: #fff;
+  color: #0e2652;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lvn-v18-months12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+@media (max-width: 680px) {
+  .lvn-v18-months12 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.lvn-v18-mbtn {
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid #cbdcf1;
+  background: #ffffff;
+  color: #1e3a5f;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.lvn-v18-mbtn:hover { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+.lvn-v18-mbtn.is-active {
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
+  color: #ffffff;
+  border-color: #1d4ed8;
+  box-shadow: 0 3px 9px rgba(29, 78, 216, 0.28);
+}
+
+.lvn-v18-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: #edf4fc;
+  border-bottom: 1px solid #d5e3f3;
+}
+.lvn-v18-wdcell {
+  text-align: center;
+  padding: 9px 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1e3a5f;
+}
+.lvn-v18-wdcell.is-sat { color: #1d4ed8; }
+.lvn-v18-wdcell.is-sun { color: #dc2626; }
+
+.lvn-v18-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 12px 12px;
+  background: #ffffff;
+}
+.lvn-v18-cell {
+  min-height: 70px;
+  border-radius: 11px;
+  border: 1px solid #e2ebf5;
+  background: #ffffff;
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.lvn-v18-cell.is-empty { background: #f8fafd; border-style: dashed; border-color: #eef3f9; cursor: default; }
+.lvn-v18-cell:not(.is-empty):hover { border-color: #3b82f6; background: #eff6ff; transform: translateY(-1px); }
+.lvn-v18-sol { font-size: 19px; font-weight: 900; color: #0f172a; line-height: 1.1; }
+.lvn-v18-cell.is-sat .lvn-v18-sol { color: #1d4ed8; }
+.lvn-v18-cell.is-sun .lvn-v18-sol { color: #dc2626; }
+.lvn-v18-lun { font-size: 12.5px; font-weight: 700; color: #475569; display: inline-flex; align-items: center; gap: 2px; }
+.lvn-v18-lun.is-special { color: #b45309; font-weight: 900; }
+.lvn-v18-mini-ico { font-size: 12px; }
+.lvn-v18-chi-mini { font-size: 10.5px; color: #64748b; font-weight: 600; }
+.lvn-v18-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lvn-v18-tag.is-off { background: #fee2e2; color: #b91c1c; }
+.lvn-v18-cell.is-off-day { background: #fff5f5; border-color: #fecaca; }
+.lvn-v18-cell.is-today { border: 2px solid #0284c7; background: #e0f2fe; }
+.lvn-v18-cell.is-selected {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  border-color: #1e3a8a !important;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
+}
+.lvn-v18-cell.is-selected .lvn-v18-sol,
+.lvn-v18-cell.is-selected .lvn-v18-lun,
+.lvn-v18-cell.is-selected .lvn-v18-chi-mini { color: #ffffff !important; }
+
+/* Dải 12 Con Giáp */
+.lvn-v18-zodiac-bar {
+  margin: 0 12px 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+  border: 1px solid #d6e4f5;
+}
+.lvn-v18-zhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13.5px; color: #0e2652; }
+.lvn-v18-zgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; }
+@media (max-width: 760px) { .lvn-v18-zgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.lvn-v18-zitem {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #dbe6f4;
+  border-radius: 10px;
+  padding: 6px 3px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1px;
+}
+.lvn-v18-zico { font-size: 20px; line-height: 1.1; }
+.lvn-v18-zchi { font-size: 12.5px; font-weight: 800; color: #0e2652; }
+.lvn-v18-zname { font-size: 10px; color: #64748b; }
+.lvn-v18-zitem.is-year { background: #fef3c7; border: 2px solid #d97706; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22); }
+.lvn-v18-zitem.is-day { background: #dbeafe; border: 2px solid #2563eb; }
+.lvn-v18-zitem.is-year.is-day { background: linear-gradient(135deg, #fef3c7, #dbeafe); border: 2px solid #b45309; }
+.lvn-v18-ztag { font-size: 9px; font-weight: 800; padding: 0 5px; border-radius: 999px; color: #fff; margin-top: 2px; }
+.lvn-v18-ztag.y { background: #d97706; }
+.lvn-v18-ztag.d { background: #2563eb; }
+.lvn-v18-upcoming { margin: 0 12px 12px; font-size: 13px; }
+.lvn-v18-upcoming .lvn-up-head { font-size: 13.5px; }
+
+/* Thẻ Văn bản pháp lý bấm xem & tải */
+.v18-legal-card-click {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.v18-legal-card-click:hover {
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+}
+
+/* 4 nhóm Thư viện Hồ sơ Trung tâm */
+.v18-clib-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 900px) { .v18-clib-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v18-clib-tab {
+  border: 1.5px solid #d5e2f2;
+  background: #f8fbff;
+  border-radius: 11px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v18-clib-tab:hover { border-color: #3b82f6; background: #eff6ff; }
+.v18-clib-tab.is-active {
+  border-color: #1d4ed8;
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.14);
+}
+.modal-box.modal-xl { width: min(1080px, 96vw); max-width: 96vw; }
+
+
+/* ============================================================================
+   QL-GDNN HOÀI ÂN v1.8.1 — TĂNG CỠ CHỮ TO RÕ (ẢNH 2) & BỐ CỤC 3 KHO THƯ VIỆN TT
+   ============================================================================ */
+/* Tăng cỡ chữ thanh thẻ con & thanh KPI Hồ sơ Trung tâm / Toàn hệ thống */
+.win11-subtab-btn,
+.ts-wf-pill .ts-wf-title {
+  font-size: 13.8px !important;
+  font-weight: 800 !important;
+}
+.ts-wf-pill .ts-wf-sub {
+  font-size: 12.2px !important;
+}
+.ctr-kpi-chip .ctr-kpi-num {
+  font-size: 23px !important;
+}
+.ctr-kpi-chip .ctr-kpi-lbl {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+}
+.ctr-kpi-chip .ctr-kpi-sub {
+  font-size: 12.2px !important;
+}
+
+/* 3 thẻ nhỏ phía trên Thư viện Hồ sơ Trung tâm */
+.v18-clib-tabs3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 900px) { .v18-clib-tabs3 { grid-template-columns: 1fr; } }
+.v18-clib-tab-title {
+  font-size: 14.8px;
+  font-weight: 800;
+  color: #0e2652;
+  text-align: left;
+  line-height: 1.35;
+}
+.v18-clib-tab-desc {
+  font-size: 12.8px;
+  color: #475569;
+  margin-top: 5px;
+  text-align: left;
+  line-height: 1.45;
+}
+
+/* Bố cục 2 cột chuẩn Thư viện (Trái: 3 thư mục | Phải: Danh sách List chữ to rõ) */
+.v18-clib-layout {
+  display: grid;
+  grid-template-columns: 275px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 960px) { .v18-clib-layout { grid-template-columns: 1fr; } }
+.v18-clib-sidebar {
+  background: #f8fbff;
+  border: 1px solid #d5e3f3;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.v18-clib-side-head {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0e2652;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #dbe7f5;
+  margin-bottom: 2px;
+}
+.v18-clib-folder-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1.5px solid #dce7f5;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13.8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.v18-clib-folder-btn:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.v18-clib-folder-btn.is-active {
+  border-color: #1d4ed8;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  color: #0b3b8c;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.14);
+}
+.v18-clib-folder-cnt {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #e2ecf9;
+  color: #0e2652;
+  font-size: 12.8px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v18-clib-folder-btn.is-active .v18-clib-folder-cnt {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+.v18-clib-main {
+  min-width: 0;
+}
+.v18-clib-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #f5f9ff;
+  border: 1px solid #d5e3f3;
+}
+
+/* Bảng List chữ to rõ dễ đọc */
+.v18-big-table th {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 10px 10px !important;
+}
+.v18-big-table td {
+  font-size: 13.5px !important;
+  padding: 10px 10px !important;
+  vertical-align: middle;
+}
+
+
+/* ============================================================================
+   QL-GDNN HOÀI ÂN v1.9 — CHẾ ĐỘ XEM TO HƠN + 4 THẺ GIAO DIỆN + EMOJI PICKER
+   ============================================================================ */
+.modal-box.modal-xl {
+  width: min(1480px, 96vw) !important;
+  max-width: 96vw !important;
+  height: 92vh !important;
+  max-height: 92vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.modal-box.modal-xl .modal-head,
+.modal-box.modal-xl .modal-foot {
+  flex-shrink: 0 !important;
+}
+.modal-box.modal-xl .modal-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+}
+.modal-box.is-fullscreen {
+  width: 99vw !important;
+  max-width: 99vw !important;
+  height: 97vh !important;
+  max-height: 97vh !important;
+  border-radius: 6px !important;
+}
+.modal-box.is-fullscreen .v19-pdf-iframe {
+  height: 81vh !important;
+}
+.v19-legal-grid-big {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)) !important;
+  gap: 12px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 10px;
+}
+
+/* 4 thẻ riêng trong Cài đặt -> 4. Giao diện Cổng Đăng nhập */
+.v19-gd-subtabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 900px) { .v19-gd-subtabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v19-gd-subtab {
+  border: 1.5px solid #cfe0f4;
+  background: #f8fbff;
+  border-radius: 12px;
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v19-gd-subtab:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+.v19-gd-subtab.is-active {
+  border-color: #1d4ed8;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.15);
+}
+.v19-gd-subtab-title {
+  font-size: 14.2px;
+  font-weight: 800;
+  color: #0e2652;
+  line-height: 1.3;
+}
+.v19-gd-subtab-sub {
+  font-size: 12.2px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+/* Bộ chọn Emoji bấm chọn trực tiếp cho Tiện ích */
+.v19-emoji-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 7px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #d5e2f0;
+}
+.v19-emoji-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid #dce7f5;
+  background: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s ease;
+}
+.v19-emoji-btn:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  transform: scale(1.08);
+}
+.v19-emoji-btn.is-active {
+  border-color: #1d4ed8;
+  background: #dbeafe;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
 }
