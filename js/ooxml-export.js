@@ -2891,7 +2891,110 @@ ${wbRels}
     return await packMultiSheetXlsx([{ name: "TheoDoi_ViecLam_B10", xml: sheetXml }]);
   }
 
+
+  async function buildStyledCenterDossierTemplateXlsx(settings, lop, students = []) {
+    const s = settings || {};
+    const coQuan = String(s.coQuanChuQuan || "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH GIA LAI").toUpperCase();
+    const donVi = String(s.tenDonVi || "TRUNG TÂM GDNN - GDTX HOÀI ÂN").toUpperCase();
+    const l = lop || {};
+    const dm = l.docMeta || {};
+    const gn = (k, fb) => (dm[k] && dm[k].soVB) || fb || "";
+    const gd = (k, fb) => (dm[k] && dm[k].ngayKy) || fb || "";
+    const datCnt = (students || []).filter(st => window.GDNN_WORKFLOW ? window.GDNN_WORKFLOW.calcStudentCourseResult(st).dat : true).length;
+
+    const rows = [
+      { r: 1, h: 20, cells: [{ c: 0, v: coQuan, s: 1 }, { c: 3, v: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", s: 2 }] },
+      { r: 2, h: 20, cells: [{ c: 0, v: donVi, s: 3 }, { c: 3, v: "Độc lập - Tự do - Hạnh phúc", s: 3 }] },
+      { r: 3, h: 8,  cells: [] },
+      { r: 4, h: 26, cells: [{ c: 0, v: `MẪU KHAI BÁO THÔNG SỐ HỒ SƠ MỞ LỚP & KẾT THÚC LỚP — ${String(l.maLop || "LỚP NGHỀ").toUpperCase()}`, s: 4 }] },
+      { r: 5, h: 20, cells: [{ c: 0, v: `Nghề: ${l.tenNgheVN || ""} • Chỉ cần nhập/sửa cột [D] (tô màu vàng nhạt), GIỮ NGUYÊN cột [B] Mã trường rồi bấm 'Tải lên Excel' trên web!`, s: 5 }] },
+      { r: 6, h: 8,  cells: [] },
+      { r: 7, h: 28, cells: [
+        { c: 0, v: "TT", s: 15 },
+        { c: 1, v: "Mã trường\n(KHÔNG SỬA)", s: 15 },
+        { c: 2, v: "Nội dung thông số (Xếp đúng thứ tự biểu mẫu trên Web)", s: 15 },
+        { c: 3, v: "GIÁ TRỊ KHAI BÁO\n(Nhập / Sửa tại cột này)", s: 18 },
+        { c: 4, v: "Định dạng mẫu & Bộ phận liên quan nhận dữ liệu", s: 15 }
+      ] }
+    ];
+
+    const spec = [
+      { sec: "PHẦN 0. THÔNG TIN CHUNG CỦA LỚP (ĐỒNG BỘ CẢ 7 MẪU MỞ LỚP & 5 MẪU KẾT THÚC)", style: 15 },
+      { k: "ngayKhaiGiang",  lbl: "Ngày khai giảng",                   v: l.ngayKhaiGiang || "",            note: "YYYY-MM-DD hoặc DD/MM/YYYY • Giáo viên, Ban TS, Giáo vụ, Kế toán" },
+      { k: "ngayBeGiang",    lbl: "Ngày bế giảng",                     v: l.ngayBeGiang || "",              note: "YYYY-MM-DD hoặc DD/MM/YYYY • Giáo viên, Giáo vụ, Kế toán" },
+      { k: "diaDiem",        lbl: "Địa điểm đào tạo",                  v: l.diaDiem || "",                  note: "VD: Xã An Lão, tỉnh Gia Lai • Toàn bộ các bộ phận" },
+      { k: "giaoVienCN",     lbl: "Giáo viên chủ nhiệm",               v: l.giaoVienCN || "",               note: "Họ và tên đầy đủ • Giáo viên, Tổ CM, Ban GĐ" },
+
+      { sec: "PHẦN 1. TRÌNH TỰ HỒ SƠ MỞ LỚP (7 BIỂU MẪU NĐ 30 — XẾP THỨ TỰ a → e)", style: 16 },
+      { k: "so_hdts",        lbl: "a. Số QĐ Thành lập Hội đồng Tuyển sinh (Mẫu 1)",          v: gn("qd_hdts", l.soQDHoiDongTS || "....../QĐ-TTGDNN-GDTX"), note: "VD: 120/QĐ-TTGDNN-GDTX • Ban Tuyển sinh, Ban GĐ" },
+      { k: "dt_hdts",        lbl: "a. Ngày ký QĐ Thành lập HĐ Tuyển sinh",                   v: gd("qd_hdts", l.ngayQDHoiDongTS),                          note: "DD/MM/YYYY (VD: 01/10/2026) • Ban Tuyển sinh" },
+      { k: "dt_bbxt",        lbl: "b. Ngày họp Biên bản Xét tuyển học viên (Mẫu 1b)",        v: gd("bb_xettuyen", l.ngayBienBanXetTuyen),                  note: "DD/MM/YYYY (VD: 03/10/2026) • Ban Tuyển sinh" },
+      { k: "gio_bbxt",       lbl: "b. Giờ họp Biên bản Xét tuyển",                           v: (dm.bb_xettuyen && dm.bb_xettuyen.gioHop) || l.gioBienBanXetTuyen || "09h30", note: "VD: 09h30 • Ban Tuyển sinh" },
+      { k: "so_molop",       lbl: "c. Số QĐ Mở lớp, Ban Quản lý & Phân công GV (Mẫu 2)",     v: gn("qd_molop", l.soQDMoLop || "....../QĐ-TTGDNN-GDTX"),     note: "VD: 125/QĐ-TTGDNN-GDTX • Giáo viên, Giáo vụ, Kế toán" },
+      { k: "dt_molop",       lbl: "c. Ngày ký QĐ Mở lớp",                                    v: gd("qd_molop", l.ngayQDMoLop),                             note: "DD/MM/YYYY (VD: 04/10/2026) • Giáo viên, Kế toán" },
+      { k: "so_khdt",        lbl: "d. Số Kế hoạch Đào tạo nghề 4 phần (Mẫu 3)",              v: gn("kh_daotao", l.soKeHoach || "....../KH-TTGDNN-GDTX"),   note: "VD: 88/KH-TTGDNN-GDTX • Giáo viên, Tổ CM" },
+      { k: "dt_khdt",        lbl: "d. Ngày ký Kế hoạch Đào tạo nghề",                        v: gd("kh_daotao", l.ngayKeHoach),                            note: "DD/MM/YYYY (VD: 04/10/2026) • Giáo viên, Tổ CM" },
+      { k: "dt_tkb",         lbl: "e. Ngày ký Thời khóa biểu lớp học (Mẫu 4)",               v: gd("tkb_lop", l.ngayTKB),                                  note: "DD/MM/YYYY (VD: 05/10/2026) • Giáo viên, Giáo vụ" },
+      { k: "dt_dstt",        lbl: "e. Ngày ký DS Trúng tuyển & Chương trình nghề (Mẫu 0,5)", v: gd("ds_trungtuyen", l.ngayDSTrungTuyen),                  note: "DD/MM/YYYY (VD: 04/10/2026) • Ban Tuyển sinh, Giáo viên" },
+
+      { sec: `PHẦN 2. TRÌNH TỰ HỒ SƠ KẾT THÚC (5 MẪU) & CẤP CHỨNG CHỈ (KHỚP ${datCnt} HV ĐẠT TN — a → e)`, style: 17 },
+      { k: "so_qd171",       lbl: "a. Số QĐ 171 — Thành lập Hội đồng Xét tốt nghiệp (Mẫu 1)", v: gn("qd_hdtn", l.soQDHoiDongTN || "171/QĐ-TTGDNN-GDTX"),  note: "VD: 171/QĐ-TTGDNN-GDTX • Giáo vụ, Ban GĐ" },
+      { k: "dt_qd171",       lbl: "a. Ngày ký QĐ 171",                                        v: gd("qd_hdtn", l.ngayQDHoiDongTN),                          note: "DD/MM/YYYY (VD: 24/12/2026) • Giáo vụ" },
+      { k: "dt_bbtn",        lbl: "b. Ngày họp Biên bản Xét công nhận tốt nghiệp (Mẫu 2)",    v: gd("bb_xettn", l.ngayBienBanXetTN),                        note: "DD/MM/YYYY (VD: 25/12/2026) • Giáo vụ, Giáo viên" },
+      { k: "gio_bbtn_start", lbl: "b. Giờ bắt đầu họp Xét tốt nghiệp",                        v: (dm.bb_xettn && dm.bb_xettn.gioHop) || l.gioBienBanXetTN || "09h00", note: "VD: 09h00 • Giáo vụ" },
+      { k: "gio_bbtn_end",   lbl: "b. Giờ kết thúc họp Xét tốt nghiệp",                       v: (dm.bb_xettn && dm.bb_xettn.gioKetThuc) || l.gioKetThucBienBanXetTN || "09h45", note: "VD: 09h45 • Giáo vụ" },
+      { k: "so_qd172",       lbl: "c. Số QĐ 172 — Công nhận Tốt nghiệp & Cấp CC (Mẫu 3)",     v: gn("qd_cntn", l.soQDCongNhanTN || "172/QĐ-TTGDNN-GDTX"), note: "VD: 172/QĐ-TTGDNN-GDTX • Giáo vụ (In Bằng), Kế toán" },
+      { k: "dt_qd172",       lbl: "c. Ngày ký QĐ 172",                                        v: gd("qd_cntn", l.ngayQDCongNhanTN),                         note: "DD/MM/YYYY (VD: 25/12/2026) • Giáo vụ (In Bằng)" },
+      { k: "so_bc239",       lbl: "d. Số Báo cáo 239 Kết thúc / KH Bế giảng (Mẫu 4, 5)",      v: gn("bc_ketthuc", l.soBaoCaoKetThuc || "239/BC-TTGDNN-GDTX"), note: "VD: 239/BC-TTGDNN-GDTX • Ban GĐ, Kế toán" },
+      { k: "dt_bc239",       lbl: "d. Ngày ký Báo cáo 239 & DS Tiền ăn",                      v: gd("bc_ketthuc", l.ngayBaoCaoKetThuc),                     note: "DD/MM/YYYY (VD: 26/12/2026) • Kế toán, Ban GĐ" },
+      { k: "book_pref",      lbl: "e. Tiền tố Số vào sổ cấp Chứng chỉ",                       v: l.certBookPrefix !== undefined ? l.certBookPrefix : `${(l.ngayBeGiang || "2026").slice(0, 4)}/`, note: "VD: 2026/ hoặc 2027/ • Giáo vụ (SOCCC)" },
+      { k: "book_start",     lbl: "e. Số vào sổ (Bắt đầu từ số)",                             v: Number(l.certBookStart || 1),                             note: "Nhập số nguyên dương (VD: 1) • Giáo vụ (SOCCC)" },
+      { k: "code_pref",      lbl: "e. Tiền tố Số hiệu Chứng chỉ",                             v: l.certCodePrefix !== undefined ? l.certCodePrefix : "SC ", note: "VD: SC  hoặc SC26 • Giáo vụ (In Bằng)" },
+      { k: "code_start",     lbl: "e. Số hiệu Chứng chỉ (Bắt đầu từ số)",                     v: Number(l.certCodeStart || 1),                             note: "Nhập số nguyên dương (VD: 1 hoặc 301) • Giáo vụ (In Bằng)" }
+    ];
+
+    const merges = ["A1:C1", "D1:E1", "A2:C2", "D2:E2", "A4:E4", "A5:E5"];
+    let rIdx = 8;
+    let stt = 1;
+    spec.forEach(item => {
+      if (item.sec) {
+        rows.push({
+          r: rIdx, h: 24,
+          cells: [
+            { c: 0, v: item.sec, s: item.style },
+            { c: 1, v: "", s: item.style }, { c: 2, v: "", s: item.style },
+            { c: 3, v: "", s: item.style }, { c: 4, v: "", s: item.style }
+          ]
+        });
+        merges.push(`A${rIdx}:E${rIdx}`);
+        rIdx++;
+      } else {
+        rows.push({
+          r: rIdx, h: 23,
+          cells: [
+            { c: 0, v: stt++, t: "n", s: 8 },
+            { c: 1, v: item.k, s: 19 },
+            { c: 2, v: item.lbl, s: 9 },
+            { c: 3, v: item.v === undefined || item.v === null ? "" : item.v, t: typeof item.v === "number" ? "n" : "s", s: 18 },
+            { c: 4, v: item.note, s: 9 }
+          ]
+        });
+        rIdx++;
+      }
+    });
+
+    rows.push({
+      r: rIdx + 1, h: 22,
+      cells: [{ c: 0, v: "Lưu ý: Sau khi điền xong, bấm Lưu trong Excel → quay lại mục Hồ sơ Trung tâm → bấm '📤 Tải lên Excel' và '🚀 Lưu cuối cùng & Kết chuyển các bộ phận liên quan'!", s: 6 }]
+    });
+    merges.push(`A${rIdx + 1}:E${rIdx + 1}`);
+
+    const sheetXml = buildSheetXml(rows, [6, 18, 44, 28, 42], merges, { landscape: true });
+    return await packMultiSheetXlsx([{ name: "ThongSo_MoLop_KetThuc", xml: sheetXml }]);
+  }
+
   return {
+    buildStyledCenterDossierTemplateXlsx,
     buildNativeExamDocx,
     buildNativeCertsDocx,
     buildStyledMasterClassFormXlsx,

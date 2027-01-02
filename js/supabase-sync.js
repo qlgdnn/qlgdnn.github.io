@@ -532,6 +532,7 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
         extraTemplates: s.extraTemplates || [],
         unauthorizedMenuMode: s.unauthorizedMenuMode === "hide" ? "hide" : "lock",
         step0Legal: s.step0Legal || null,
+        showPortalSlideCaptions: Boolean(s.showPortalSlideCaptions),
         latestAppVersion: s.latestAppVersion || "",
         latestAppBuildCode: Number(s.latestAppBuildCode || 0),
         _updatedAt: s._sharedUpdatedAt || nowIso
@@ -569,6 +570,52 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
           deleted: false,
           updated_by: actorUsername,
           updated_at: state.settings._bannerUpdatedAt
+        });
+      }
+    }
+
+    // 3c. Bộ Ảnh Trình chiếu Cổng Ngoài (`portal_slides_meta` + từng ảnh `portal_slide` để nhẹ & bền vững)
+    if (state.settings && state.settings._slidesUpdatedAt && Array.isArray(state.settings.loginSlides) && state.settings.loginSlides.length > 0) {
+      const validSlides = state.settings.loginSlides.filter(sl => sl && sl.src && String(sl.src).length <= 2600000);
+      if (validSlides.length > 0) {
+        const slideOrder = validSlides.map((sl, i) => String(sl.id || `sl_${i + 1}`));
+        rows.push({
+          pk: makePk("GLOBAL", "portal_slides_meta", "main_v1"),
+          year_id: "GLOBAL",
+          table_name: "portal_slides_meta",
+          record_id: "main_v1",
+          owner_username: "",
+          payload: {
+            order: slideOrder,
+            count: validSlides.length,
+            showPortalSlideCaptions: Boolean(state.settings.showPortalSlideCaptions),
+            _updatedAt: state.settings._slidesUpdatedAt
+          },
+          deleted: false,
+          updated_by: actorUsername,
+          updated_at: state.settings._slidesUpdatedAt
+        });
+        validSlides.forEach((sl, i) => {
+          const sid = slideOrder[i];
+          rows.push({
+            pk: makePk("GLOBAL", "portal_slide", sid),
+            year_id: "GLOBAL",
+            table_name: "portal_slide",
+            record_id: sid,
+            owner_username: "",
+            payload: {
+              id: sid,
+              src: String(sl.src || ""),
+              isBuiltIn: Boolean(sl.isBuiltIn),
+              group: String(sl.group || ""),
+              title: String(sl.title || ""),
+              desc: String(sl.desc || ""),
+              _updatedAt: state.settings._slidesUpdatedAt
+            },
+            deleted: false,
+            updated_by: actorUsername,
+            updated_at: state.settings._slidesUpdatedAt
+          });
         });
       }
     }
@@ -722,12 +769,18 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
           state.settings.loginBannerDataUrl = String(rPayload.dataUrl || "");
           state.settings.loginBannerPureImage = !!rPayload.pureImage;
           state.settings.loginBannerFit = String(rPayload.fitMode || "cover");
+          state.settings.loginBannerResetDefault = !state.settings.loginBannerDataUrl;
           state.settings._bannerUpdatedAt = rPayload._updatedAt || r.updated_at || new Date().toISOString();
           if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
             window.GDNN_DB.saveLoginBannerPersistent(state.settings.loginBannerDataUrl, state.settings.loginBannerPureImage, state.settings.loginBannerFit);
           }
           pulledUpdated++;
         }
+        return;
+      }
+
+      if (r.year_id === "GLOBAL" && (r.table_name === "portal_slides_meta" || r.table_name === "portal_slide")) {
+        // Được gom bộ xử lý đồng bộ toàn cụm ngay sau vòng lặp để giữ đúng thứ tự 100%!
         return;
       }
 
@@ -809,6 +862,41 @@ create policy "gdnn_records_all" on public.gdnn_records for all to anon, authent
         else if (rMs > parseTsMs(mp[r.record_id]._updatedAt)) { mp[r.record_id] = rPayload; pulledUpdated++; }
       }
     });
+
+    // Đồng bộ cụm Bộ Ảnh Trình chiếu Cổng Ngoài (giữ đúng 100% thứ tự ảnh Admin đã sắp xếp trên Cloud!)
+    try {
+      const metaRow = (remoteRows || []).find(r => r && !r.deleted && r.year_id === "GLOBAL" && r.table_name === "portal_slides_meta");
+      if (metaRow) {
+        const mPayload = (metaRow.payload && typeof metaRow.payload === "object") ? metaRow.payload : {};
+        const mIso = mPayload._updatedAt || metaRow.updated_at || "";
+        const mMs = parseTsMs(mIso);
+        if (mMs > parseTsMs(state.settings && state.settings._slidesUpdatedAt) && Array.isArray(mPayload.order) && mPayload.order.length > 0) {
+          const slideMap = new Map();
+          (remoteRows || []).forEach(r => {
+            if (r && !r.deleted && r.year_id === "GLOBAL" && r.table_name === "portal_slide" && r.payload && r.payload.src) {
+              slideMap.set(String(r.record_id), r.payload);
+            }
+          });
+          const rebuilt = mPayload.order.map(id => slideMap.get(String(id))).filter(Boolean).map(p => ({
+            id: String(p.id || ("sl_" + Math.random().toString(36).slice(2, 6))),
+            src: String(p.src || ""),
+            isBuiltIn: Boolean(p.isBuiltIn),
+            group: String(p.group || ""),
+            title: String(p.title || ""),
+            desc: String(p.desc || "")
+          }));
+          if (rebuilt.length > 0) {
+            state.settings.loginSlides = rebuilt;
+            state.settings._slidesUpdatedAt = mIso || new Date().toISOString();
+            if (mPayload.showPortalSlideCaptions !== undefined) state.settings.showPortalSlideCaptions = Boolean(mPayload.showPortalSlideCaptions);
+            if (window.GDNN_DB && window.GDNN_DB.saveLoginSlidesPersistent) {
+              window.GDNN_DB.saveLoginSlidesPersistent(rebuilt);
+            }
+            pulledUpdated++;
+          }
+        }
+      }
+    } catch {}
 
     return { pulledNew, pulledUpdated };
   }

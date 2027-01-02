@@ -1,4 +1,4 @@
-// Bộ điều phối trung tâm Phần mềm QL-GDNN Hoài Ân v1.6 (Build 30931)
+// Bộ điều phối trung tâm Phần mềm QL-GDNN Hoài Ân v1.7 (Build 30933)
 (function () {
   function ensurePdfWorker() {
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
@@ -20,8 +20,8 @@
     admin_users: "users",
     caidat: "donvi"
   };
-  const APP_VERSION = "v1.6";
-  const APP_BUILD_CODE = 30931;
+  const APP_VERSION = "v1.7";
+  const APP_BUILD_CODE = 30933;
   let activeClassId = "";
   let adminTaskDeptFilter = "all";
   let centerAuditSearch = "";
@@ -182,21 +182,27 @@
   let portalSlidePaused = false;
 
   const DEFAULT_PORTAL_SLIDES = [
-    { id: "def_01", src: "./assets/slides/slide_01.svg", isBuiltIn: true, group: "Tổng quan", title: "Hệ thống Hồ sơ số QL-GDNN Hoài Ân", desc: "Chuyển đổi số đồng bộ Tuyển sinh, Đào tạo, Ký số & Cấp chứng chỉ." },
-    { id: "def_02", src: "./assets/slides/slide_02.svg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Tuyển sinh Đào tạo nghề GDNN trình độ Sơ cấp", desc: "22+ ngành nghề Nông nghiệp & Phi nông nghiệp, hỗ trợ QĐ 46 & NQ 39 Gia Lai." },
-    { id: "def_03", src: "./assets/slides/slide_03.svg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nghề Kỹ năng sử dụng CNTT cơ bản & Ứng dụng AI", desc: "Thực hành trực tiếp trên máy tính, làm chủ kỹ năng số và công cụ AI." },
-    { id: "def_04", src: "./assets/slides/slide_04.svg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nghề Điện dân dụng, Hàn điện & May công nghiệp", desc: "70% thời lượng thực hành xưởng, vững tay nghề, kết nối việc làm ngay." },
-    { id: "def_05", src: "./assets/slides/slide_05.svg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nghề Kỹ thuật Chế biến món ăn", desc: "Đào tạo bài bản kỹ thuật bếp chuyên nghiệp, mở cơ hội khởi nghiệp dịch vụ ẩm thực." },
-    { id: "def_06", src: "./assets/slides/slide_06.svg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nhóm nghề Nông nghiệp sạch: Trồng nấm, Rau an toàn", desc: "Chuyển giao kỹ thuật VietGAP tại 4 xã An Toàn, An Hòa, An Lão, An Vinh." },
-    { id: "def_07", src: "./assets/slides/slide_07.svg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nhóm nghề Chăn nuôi Thú y: Lợn rừng, Trâu bò, Gia cầm", desc: "Chăn nuôi an toàn sinh học, nâng cao thu nhập bền vững cho người lao động nông thôn." },
-    { id: "def_08", src: "./assets/slides/slide_08.svg", isBuiltIn: true, group: "Hệ GDTX 10-11-12", title: "Tuyển sinh Hệ GDTX cấp THPT (Lớp 10, 11, 12)", desc: "Học văn hóa THPT chuẩn Bộ GD&ĐT song song học nghề — Vững kiến thức, chắc tương lai." },
-    { id: "def_09", src: "./assets/slides/slide_09.svg", isBuiltIn: true, group: "Liên kết Đào tạo", title: "Hệ Liên kết Đào tạo Trung cấp – Cao đẳng – Đại học", desc: "Liên kết các trường uy tín, lịch học linh hoạt cho học sinh và người đang đi làm." },
-    { id: "def_10", src: "./assets/slides/slide_10.svg", isBuiltIn: true, group: "Tốt nghiệp", title: "Lễ Bế giảng & Trao Chứng chỉ Sơ cấp / Tốt nghiệp", desc: "Quản lý sổ gốc minh bạch, in phôi chuẩn Thông tư 34, đồng hành học tập suốt đời." }
+    { id: "def_01", src: "./assets/slides/banner_01.jpg", isBuiltIn: true, group: "Tổng quan", title: "Hồ sơ số GDNN & Tổng quan Trung tâm", desc: "Trung tâm GDNN - GDTX Hoài Ân • Sở GD&ĐT Gia Lai" },
+    { id: "def_02", src: "./assets/slides/banner_02.jpg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nghề Kỹ năng sử dụng CNTT cơ bản & AI", desc: "Thực hành 100% trên máy tính Windows 11 hiện đại." },
+    { id: "def_03", src: "./assets/slides/banner_03.jpg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nghề May công nghiệp JUKI", desc: "70% thực hành xưởng, kết nối việc làm ngay." },
+    { id: "def_04", src: "./assets/slides/banner_04.jpg", isBuiltIn: true, group: "Nông nghiệp sạch", title: "Nghề Trồng và nhân giống nấm an toàn", desc: "Cầm tay chỉ việc tại mô hình sản xuất VietGAP." },
+    { id: "def_05", src: "./assets/slides/banner_05.jpg", isBuiltIn: true, group: "GDNN Sơ cấp", title: "Nghề Điện dân dụng an toàn – chuyên nghiệp", desc: "Lắp đặt tủ điện, đấu nối mạch & sửa chữa chuẩn kỹ thuật." },
+    { id: "def_06", src: "./assets/slides/banner_06.jpg", isBuiltIn: true, group: "Dịch vụ – Ẩm thực", title: "Nghề Kỹ thuật Chế biến món ăn", desc: "Thực hành bếp chuyên nghiệp, mở cơ hội khởi nghiệp." },
+    { id: "def_07", src: "./assets/slides/banner_07.jpg", isBuiltIn: true, group: "Liên kết Trung cấp", title: "Liên kết Đào tạo Trung cấp & Doanh nghiệp", desc: "Thực tập doanh nghiệp, lịch học linh hoạt tại Gia Lai." },
+    { id: "def_08", src: "./assets/slides/banner_08.jpg", isBuiltIn: true, group: "Đội ngũ GV", title: "Khai giảng Trung cấp & Đội ngũ Giảng viên", desc: "Chuẩn Luật GDNN 124/2025 & Thông tư 79/2026." },
+    { id: "def_09", src: "./assets/slides/banner_09.jpg", isBuiltIn: true, group: "Chuyên môn", title: "Hoạt động Chuyên môn & Tập huấn số hóa", desc: "Thẩm định CTĐT, duyệt hồ sơ 2 cấp & đổi mới giảng dạy." },
+    { id: "def_10", src: "./assets/slides/banner_10.jpg", isBuiltIn: true, group: "Tốt nghiệp", title: "Bế giảng & Trao Chứng chỉ các lớp Sơ cấp", desc: "Cấp chứng chỉ chuẩn TT 34, theo dõi KPI việc làm ≥ 85%." },
+    { id: "def_11", src: "./assets/slides/banner_11.jpg", isBuiltIn: true, group: "Chăn nuôi – Thú y", title: "Nghề Nuôi lợn rừng, lợn nuôi thả", desc: "Chăn nuôi an toàn sinh học, nâng cao thu nhập bền vững." },
+    { id: "def_12", src: "./assets/slides/banner_12.jpg", isBuiltIn: true, group: "Chăn nuôi – Thú y", title: "Nghề Nuôi & phòng trị bệnh trâu, bò", desc: "Chủ động phòng dịch, thực hành khám thú y tại chuồng." },
+    { id: "def_13", src: "./assets/slides/banner_13.jpg", isBuiltIn: true, group: "Nông nghiệp sạch", title: "Nghề Trồng rau an toàn chuẩn VietGAP", desc: "Canh tác nhà lưới sạch, hệ thống tưới tiết kiệm." }
   ];
 
   function getPortalSlides() {
     const custom = state && state.settings && Array.isArray(state.settings.loginSlides) ? state.settings.loginSlides : null;
-    if (custom && custom.length) return custom;
+    if (custom && custom.length) {
+      const onlyLegacySvg = custom.every(s => s && typeof s.src === "string" && s.src.includes("/assets/slides/slide_") && s.src.endsWith(".svg"));
+      if (!onlyLegacySvg) return custom;
+    }
     return DEFAULT_PORTAL_SLIDES.map(x => Object.assign({}, x));
   }
 
@@ -1391,7 +1397,7 @@
     const supportName = (state.settings && state.settings.supportAdminName) || "Huỳnh Khánh Nhi";
     const supportPhone = (state.settings && state.settings.supportPhone) || "0567477477";
     const supportPhoneDigits = String(supportPhone).replace(/\D/g, "");
-    const bannerUrl = (state.settings && state.settings.loginBannerDataUrl) || "";
+    const bannerUrl = (state.settings && state.settings.loginBannerDataUrl) || ((state.settings && state.settings.loginBannerResetDefault) ? "" : "./assets/banner-tet-2027-tapthe.gif");
     const bannerFit = (state.settings && state.settings.loginBannerFit) || "cover";
     const slides = getPortalSlides();
     if (portalSlideIndex >= slides.length) portalSlideIndex = 0;
@@ -1418,9 +1424,9 @@
                 <div class="auth-portal-brand-sub">${esc((state.settings && state.settings.tenDonVi) || "Trung tâm GDNN - GDTX Hoài Ân")} • ${esc((state.settings && state.settings.coQuanChuQuan) || "Sở GD&ĐT Gia Lai")} • ${APP_VERSION}</div>
               </div>
             </div>
-            <div class="auth-portal-top-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.openLoginGuideModal()">? Hướng dẫn sử dụng</button>
-              <button type="button" class="btn btn-primary btn-sm" style="padding:6px 15px;font-weight:700;" onclick="GDNN_APP.switchAuthPortalView('login')">🔐 Đăng nhập</button>
+            <div class="auth-portal-top-actions" style="gap:10px;">
+              <button type="button" class="btn btn-outline v17-btn-guide-hero" onclick="GDNN_APP.openLoginGuideModal()">? Hướng dẫn sử dụng</button>
+              <button type="button" class="btn btn-primary v17-btn-login-hero" onclick="GDNN_APP.switchAuthPortalView('login')">Đăng nhập</button>
             </div>
           </div>
 
@@ -1442,19 +1448,19 @@
               </div>
 
               <div class="v16-menu-grp g2">
-                <div class="v16-menu-grp-title">• Hệ đào tạo &amp; Chức năng</div>
+                <div class="v16-menu-grp-title">• Hệ đào tạo &amp; Pháp lý GDNN</div>
                 <button type="button" class="v16-p-item" onclick="document.getElementById('v16-pub-notices')?.scrollIntoView({behavior:'smooth'})"><span class="v16-p-ico">🔔</span><span>Thông báo cơ quan</span></button>
-                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(0)"><span class="v16-p-ico">🎓</span><span>Đào tạo nghề Sơ cấp (≥3T)</span></button>
-                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(1)"><span class="v16-p-ico">🛠️</span><span>Đào tạo nghề khác (&lt;3T)</span></button>
-                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(Math.min(7,${slides.length - 1}))"><span class="v16-p-ico">📘</span><span>Hệ GDTX THPT (10, 11, 12)</span></button>
-                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(Math.min(8,${slides.length - 1}))"><span class="v16-p-ico">🏛️</span><span>Hệ Liên kết TC–CĐ–ĐH</span></button>
+                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(Math.min(1,${slides.length - 1}))"><span class="v16-p-ico">🎓</span><span>Đào tạo nghề Sơ cấp (≥3T)</span></button>
+                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(Math.min(2,${slides.length - 1}))"><span class="v16-p-ico">🛠️</span><span>Đào tạo nghề khác (&lt;3T)</span></button>
+                <button type="button" class="v16-p-item" onclick="GDNN_APP.openLegalFrameworkModal()"><span class="v16-p-ico">⚖️</span><span>Pháp lý GDNN (TT 79, 77, 34, 42, 39, 38 &amp; NĐ 338)</span></button>
+                <button type="button" class="v16-p-item" onclick="GDNN_APP.portalSlideGo(Math.min(6,${slides.length - 1}))"><span class="v16-p-ico">🏛️</span><span>Hệ Liên kết TC–CĐ–ĐH</span></button>
                 <button type="button" class="v16-p-item" onclick="GDNN_APP.switchAuthPortalView('login','qr')"><span class="v16-p-ico">📱</span><span>Đăng nhập nhanh QR Zalo</span></button>
               </div>
 
               <div class="v16-menu-grp g3">
-                <div class="v16-menu-grp-title">• Tiện ích</div>
+                <div class="v16-menu-grp-title">• Tiện ích &amp; Tra cứu</div>
                 <button type="button" class="v16-p-item" onclick="window.GDNN_LUNAR && GDNN_LUNAR.openMonthModal()"><span class="v16-p-ico">📅</span><span>Lịch Vạn Niên Âm–Dương</span></button>
-                <button type="button" class="v16-p-item" onclick="GDNN_APP.openLoginGuideModal()"><span class="v16-p-ico">📖</span><span>Cẩm nang TT 79 &amp; NĐ 338</span></button>
+                <button type="button" class="v16-p-item" onclick="GDNN_APP.openLegalFrameworkModal()"><span class="v16-p-ico">📖</span><span>Tra cứu Thông tư GDNN &amp; NĐ 338</span></button>
               </div>
             </aside>
 
@@ -1466,11 +1472,11 @@
                     ${slides.map((sl, i) => `
                       <div class="portal-slide ${sl.isBuiltIn ? "builtin-slide" : ""}">
                         <img src="${sl.src}" alt="${esc(sl.title || ("Ảnh hoạt động " + (i + 1)))}"/>
-                        ${!sl.isBuiltIn ? `
+                        ${(!sl.isBuiltIn && (state.settings && state.settings.showPortalSlideCaptions === true) && ((sl.title && sl.title.trim()) || (sl.desc && sl.desc.trim()))) ? `
                           <div class="portal-slide-caption">
                             ${sl.group ? `<span class="portal-slide-cat">${esc(sl.group)}</span>` : ""}
-                            <div class="portal-slide-title">${esc(sl.title || "Hoạt động Trung tâm GDNN - GDTX Hoài Ân")}</div>
-                            ${sl.desc ? `<div class="portal-slide-desc">${esc(sl.desc)}</div>` : ""}
+                            ${sl.title && sl.title.trim() ? `<div class="portal-slide-title">${esc(sl.title)}</div>` : ""}
+                            ${sl.desc && sl.desc.trim() ? `<div class="portal-slide-desc">${esc(sl.desc)}</div>` : ""}
                           </div>` : ""}
                       </div>`).join("")}
                   </div>
@@ -1485,37 +1491,54 @@
               </div>
 
               <div class="portal-pillars-grid" style="margin:0;">
-                <div class="portal-pillar-card" onclick="GDNN_APP.portalSlideGo(0)">
+                <div class="portal-pillar-card" onclick="GDNN_APP.portalSlideGo(Math.min(1, ${slides.length - 1}))">
                   <div class="portal-pillar-title">🎓 Đào tạo nghề Sơ cấp &amp; &lt;3T</div>
                   <div class="portal-pillar-desc">22+ nghề NN &amp; Phi NN • 9 Xã Hoài Ân &amp; An Lão (TT 77 &amp; NĐ 338).</div>
                 </div>
-                <div class="portal-pillar-card p2" onclick="GDNN_APP.portalSlideGo(Math.min(7, ${slides.length - 1}))">
-                  <div class="portal-pillar-title">📘 Hệ GDTX THPT (10, 11, 12)</div>
-                  <div class="portal-pillar-desc">Chương trình văn hóa chuẩn Bộ GD&amp;ĐT kết hợp hướng nghiệp.</div>
+                <div class="portal-pillar-card p2" onclick="GDNN_APP.openLegalFrameworkModal()">
+                  <div class="portal-pillar-title">⚖️ Văn bản Pháp lý GDNN</div>
+                  <div class="portal-pillar-desc">Chuẩn TT 79, 77, 34, 42, 39, 38 &amp; Nghị định 338/2025/NĐ-CP.</div>
                 </div>
-                <div class="portal-pillar-card p3" onclick="GDNN_APP.portalSlideGo(Math.min(8, ${slides.length - 1}))">
+                <div class="portal-pillar-card p3" onclick="GDNN_APP.portalSlideGo(Math.min(6, ${slides.length - 1}))">
                   <div class="portal-pillar-title">🏛️ Hệ Liên kết TC–CĐ–ĐH</div>
                   <div class="portal-pillar-desc">Liên kết nâng cao trình độ linh hoạt ngay tại tỉnh Gia Lai.</div>
                 </div>
               </div>
 
-              <!-- BẢNG THÔNG BÁO CƠ QUAN -->
-              <div id="v16-pub-notices" class="v16-right-card" style="background:rgba(255,255,255,0.94);">
+              <!-- BẢNG THÔNG BÁO CƠ QUAN (TÓM TẮT NỘI DUNG CHÍNH & BỘ PHẬN LIÊN QUAN THỰC HIỆN) -->
+              <div id="v16-pub-notices" class="v16-right-card" style="background:rgba(255,255,255,0.95);">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                  <b style="font-size:13.5px;color:#0e2652;">📢 Bảng Thông báo Cơ quan — Trung tâm GDNN - GDTX Hoài Ân</b>
+                  <div>
+                    <b style="font-size:13.5px;color:#0e2652;">📢 Bảng Thông báo Cơ quan — Tóm tắt &amp; Bộ phận thực hiện</b>
+                    <div style="font-size:11px;color:#64748b;">Tóm tắt nhanh nội dung chính của thông báo để các bộ phận liên quan triển khai thực hiện.</div>
+                  </div>
                   <span class="badge badge-ok">Đang hoạt động • ${esc((yCur && yCur.label) || "2026 - 2027")}</span>
                 </div>
                 ${pubNotices.length === 0 ? `
                   <div style="padding:10px 12px;border-radius:9px;background:#f8fafd;border:1px solid #dce7f5;font-size:12px;color:#475569;">
-                    🔔 Chào mừng năm học mới ${esc((yCur && yCur.label) || "2026 - 2027")} — Cán bộ, giáo viên bấm <b>🔐 Đăng nhập</b> ở góc trên phải để xem đầy đủ thông báo nội bộ và lịch công tác.
-                  </div>` : pubNotices.map(n => `
-                  <div style="padding:8px 10px;border-radius:9px;background:#f8fbff;border:1px solid #dbe7f5;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <div style="min-width:0;flex:1;">
-                      <div style="font-size:12.5px;font-weight:700;color:#0e2652;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
-                      <div style="font-size:11px;color:#64748b;">${esc(n.authorName || "Ban Giám đốc")} • ${esc(n.createdAt || "")}</div>
-                    </div>
-                    <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;" onclick="GDNN_APP.switchAuthPortalView('login')">Đăng nhập xem →</button>
-                  </div>`).join("")}
+                    🔔 Chào mừng năm học mới ${esc((yCur && yCur.label) || "2026 - 2027")} — Cán bộ, giáo viên bấm <b>Đăng nhập</b> ở góc trên phải để xem đầy đủ thông báo nội bộ và lịch công tác.
+                  </div>` : pubNotices.map(n => {
+                    const sumTxt = (window.GDNN_HUB && window.GDNN_HUB.extractNoticeSummary) ? window.GDNN_HUB.extractNoticeSummary(n, 175) : (n.content || "");
+                    const depts = (window.GDNN_HUB && window.GDNN_HUB.resolveNoticeTargetDepts) ? window.GDNN_HUB.resolveNoticeTargetDepts(n) : [];
+                    return `
+                    <div class="v17-notice-card-pub">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                        <div style="min-width:0;flex:1;">
+                          <div style="font-size:12.8px;font-weight:800;color:#0e2652;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
+                          <div style="font-size:11px;color:#64748b;margin-top:1px;">🏛️ ${esc(n.issuerUnit || "Ban Giám đốc")} • ${esc(n.authorName || "Ban Giám đốc")} • ${esc(n.createdAt || "")}</div>
+                        </div>
+                        <div style="display:flex;gap:5px;flex-shrink:0;">
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11px;" onclick="GDNN_APP.openPortalNoticePreview('${esc(n.id)}')">👁️ Xem nhanh</button>
+                          <button type="button" class="btn btn-primary btn-sm" style="padding:3px 9px;font-size:11px;" onclick="GDNN_APP.switchAuthPortalView('login')">Đăng nhập →</button>
+                        </div>
+                      </div>
+                      <div class="v17-notice-summary"><b>Tóm tắt chính:</b> ${esc(sumTxt)}</div>
+                      <div class="v17-dept-chips">
+                        <span style="font-size:10.5px;font-weight:700;color:#475569;">Bộ phận thực hiện:</span>
+                        ${depts.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
+                      </div>
+                    </div>`;
+                  }).join("")}
               </div>
             </section>
 
@@ -2209,7 +2232,11 @@
                 <span style="font-size:11.5px;color:#52667d;">🕒 ${esc(n.createdAt)} • 👁️ ${readCount} lượt xem</span>
               </div>
               <div style="font-size:15px;font-weight:800;color:#0e2652;margin-top:7px;cursor:pointer;" onclick="GDNN_APP.ancViewNotice('${n.id}')">${esc(n.title)}</div>
-              <div style="font-size:12.5px;color:#334155;margin-top:4px;line-height:1.5;white-space:pre-line;">${esc((n.content || "").slice(0, 340))}${(n.content || "").length > 340 ? "..." : ""}</div>
+              <div class="v17-notice-summary" style="margin-top:6px;"><b>📌 Tóm tắt nội dung chính:</b> ${esc(window.GDNN_HUB.extractNoticeSummary(n, 260))}</div>
+              <div class="v17-dept-chips" style="margin-top:6px;">
+                <span style="font-size:11px;font-weight:700;color:#475569;">🎯 Bộ phận liên quan thực hiện:</span>
+                ${window.GDNN_HUB.resolveNoticeTargetDepts(n).map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
+              </div>
               ${n.fileName ? `<div style="margin-top:6px;"><span class="badge badge-blue">📎 Tệp đính kèm: <b>${esc(n.fileName)}</b> ${n.fileSize ? `(${esc(n.fileSize)})` : ""}</span></div>` : ""}
               <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #dce6f2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:11.5px;color:#52667d;">🏛️ <b>${esc(n.issuerUnit)}</b> • Người đăng: <b>${esc(n.authorName)}</b> (${esc(n.authorRole)})</span>
@@ -2475,258 +2502,126 @@
       teacher:        { bg: "linear-gradient(135deg,#134e4a 0%,#0f766e 100%)", title: "👨‍🏫 Tổng quan Giảng dạy & Lớp chủ nhiệm — Giáo viên", sub: `Năm học ${y.label} • Chỉ hiển thị dữ liệu các lớp do bạn phụ trách/chủ nhiệm.` }
     }[role] || { bg: "linear-gradient(135deg,#0e2652 0%,#1b4f8a 100%)", title: "Tổng quan dữ liệu hệ thống", sub: `Năm học ${y.label}` };
 
-    const adminModeBar = isAdminCur ? `
-      <div style="margin-bottom:12px;padding:9px 13px;border-radius:10px;background:#f4f8fd;border:1px solid #cbdcf0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#1b3452;">
-        <span>🛡️ <b>Chế độ Quản trị (Admin):</b> Theo quy trình phân cấp, chỉ Giáo viên mới khởi tạo danh sách lớp đầu vào. Bật chế độ kiêm nhiệm nếu Admin trực tiếp đứng lớp giảng dạy.</span>
-        <button type="button" class="btn btn-sm ${adminTeacherMode ? "btn-success" : "btn-outline"}" onclick="GDNN_APP.toggleAdminTeacherMode()">👨‍🏫 Chế độ GV kiêm nhiệm: <b>${adminTeacherMode ? "ĐANG BẬT" : "ĐANG TẮT"}</b></button>
+    const allLops = y.lopList || [];
+    const allProg = window.GDNN_CENTER ? window.GDNN_CENTER.computeProfProgressReport(y, state) : [];
+    const dirVouchersAll = window.GDNN_VOUCHERS ? window.GDNN_VOUCHERS.getDirectorVisibleVouchers(y) : [];
+    const rawVouchersMap = (y.classVouchers && typeof y.classVouchers === "object") ? y.classVouchers : {};
+    const budgetsMap = (y.accountingBudgets && typeof y.accountingBudgets === "object") ? y.accountingBudgets : {};
+    const effectiveViewRole = isAdminCur ? (adminTaskDeptFilter || "all") : role;
+
+    const deptTasks = [];
+    const wantRole = (rk) => effectiveViewRole === "all" || effectiveViewRole === rk || (rk === "giam_doc" && effectiveViewRole === "pho_giam_doc") || (rk === "to_truong" && effectiveViewRole === "to_pho");
+
+    if (wantRole("teacher")) {
+      const gvProg = isAdminCur
+        ? allProg
+        : allProg.filter(r => window.GDNN_AUTH.isOwnedByUser(currentUser, { ownerUsername: r.ownerUsername, giaoVienCN: r.giaoVienCN }, "ownerUsername", "giaoVienCN"));
+      gvProg.forEach(r => {
+        if (!r.lessonTrack.done && (r.lessonTrack.isAlertRed || r.lessonTrack.stateKey === "soon")) {
+          deptTasks.push({
+            dept: "Giáo viên", sev: r.lessonTrack.isAlertRed ? "red" : "warn",
+            icon: r.lessonTrack.isAlertRed ? "🔴" : "🟠",
+            title: `Nhắc nộp Giáo án theo PPCT — Lớp ${r.maLop}`,
+            sub: `Trạng thái: ${r.lessonTrack.label} • Hạn đối chiếu PPCT: ${r.lessonTrack.deadlineIso || "Theo lịch"} (${r.tenNgheVN}).`,
+            btnLabel: "Mở Giáo án", mod: "hoso", subTab: "giaoan"
+          });
+        }
+        if (!r.examTrack.done && (r.examTrack.isAlertRed || r.examTrack.stateKey === "soon")) {
+          deptTasks.push({
+            dept: "Giáo viên", sev: r.examTrack.isAlertRed ? "red" : "warn",
+            icon: r.examTrack.isAlertRed ? "🔴" : "🟠",
+            title: `Nhắc gửi Đề kiểm tra 25% — Lớp ${r.maLop}`,
+            sub: `Trạng thái: ${r.examTrack.label} • Hạn đối chiếu PPCT: ${r.examTrack.deadlineIso || "Theo lịch"}.`,
+            btnLabel: "Mở Đề KT", mod: "hoso", subTab: "dekt"
+          });
+        }
+      });
+      const myGvClasses = isAdminCur ? allLops : visibleLops;
+      myGvClasses.forEach(l => {
+        const stCls = (y.hocVienList || []).filter(h => h.lopId === l.id);
+        const missingScore = stCls.filter(h => !window.GDNN_WORKFLOW.calcStudentCourseResult(h).dtb).length;
+        if (stCls.length > 0 && missingScore > 0) {
+          deptTasks.push({
+            dept: "Giáo viên", sev: "blue", icon: "📊",
+            title: `Hoàn thiện Bảng điểm 5 Mô-đun — Lớp ${l.maLop}`,
+            sub: `Còn ${missingScore}/${stCls.length} học viên chưa đủ điểm tổng hợp cuối khóa.`,
+            btnLabel: "Nhập điểm", mod: "hoso", subTab: "bangdiem"
+          });
+        }
+      });
+    }
+
+    if (wantRole("giao_vu")) {
+      const vNeedFix = Object.values(rawVouchersMap).filter(v => v && v.status === "yeu_cau_sua").length;
+      const vDraft = allLops.filter(l => !rawVouchersMap[l.id] || rawVouchersMap[l.id].status === "nhap").length;
+      const unprintedCertLops = allLops.filter(l => {
+        const stCls = (y.hocVienList || []).filter(h => h.lopId === l.id);
+        return stCls.length > 0 && stCls.some(h => window.GDNN_WORKFLOW.calcStudentCourseResult(h).dat && !h.daInBang);
+      }).length;
+      if (vNeedFix > 0) deptTasks.push({ dept: "Giáo vụ", sev: "red", icon: "🛠️", title: `${vNeedFix} bộ Chứng từ lớp Ban Giám đốc yêu cầu sửa`, sub: "Mở mục Hồ sơ Chứng từ để chỉnh sửa theo phản hồi và gửi duyệt lại.", btnLabel: "Sửa Chứng từ", mod: "inbang", subTab: "chungtu" });
+      if (vDraft > 0) deptTasks.push({ dept: "Giáo vụ", sev: "warn", icon: "🧾", title: `${vDraft} lớp chưa hoàn thiện VPP / Chứng từ gửi Ban GĐ`, sub: "Lập danh sách ký nhận VPP và hoàn thiện bộ hồ sơ chứng từ lớp học.", btnLabel: "Mở Chứng từ", mod: "inbang", subTab: "chungtu" });
+      if (unprintedCertLops > 0) deptTasks.push({ dept: "Giáo vụ", sev: "blue", icon: "🎓", title: `${unprintedCertLops} lớp có học viên đạt TN chưa in Chứng chỉ / chốt SOCCC`, sub: "Rà soát Bảng 12 cột QA, xuất phôi Word .docx và vào Sổ cấp chứng chỉ.", btnLabel: "In Chứng chỉ", mod: "inbang", subTab: "print" });
+    }
+
+    if (wantRole("ke_toan")) {
+      const needBudget = allLops.filter(l => !budgetsMap[l.id]).length;
+      if (needBudget > 0) deptTasks.push({ dept: "Kế toán", sev: "warn", icon: "💼", title: `${needBudget} lớp chưa chốt Dự toán 3 phần QĐ 3966 & Tiền ăn NQ 39`, sub: "Kiểm tra cân đối Trần A – Phần B và quyết toán tiền ăn thực học 50.000đ/ngày.", btnLabel: "Mở Dự toán", mod: "chiphi", subTab: "dutoan" });
+    }
+
+    if (wantRole("ban_tuyen_sinh")) {
+      if (admPendingCnt > 0) deptTasks.push({ dept: "Ban Tuyển sinh", sev: "red", icon: "📥", title: `${admPendingCnt} lớp Giáo viên gửi đang chờ Ban Tuyển sinh duyệt`, sub: "Đối soát CCCD, Chỉ tiêu 9 Xã (Hoài Ân & An Lão) và ký ban hành DS Trúng tuyển.", btnLabel: "Duyệt Tuyển sinh", mod: "bantuyensinh", subTab: "pending" });
+    }
+
+    if (wantRole("to_truong")) {
+      const examWaitTo = profExamsSent.filter(e => e.status === "cho_to_cm").length;
+      if (libWaitOrg + examWaitTo > 0) deptTasks.push({ dept: "Tổ CM", sev: "warn", icon: "📋", title: `${libWaitOrg} Giáo án/Sổ sách & ${examWaitTo} Đề KT chờ Tổ Chuyên môn duyệt`, sub: "Kiểm duyệt chuyên môn cấp Tổ rồi chuyển trình Ban Giám đốc phê duyệt.", btnLabel: "Duyệt cấp Tổ", mod: "hosotrungtam", subTab: "chuyenmon" });
+    }
+
+    if (wantRole("giam_doc")) {
+      const ctrWait = centerRecords.filter(r => r.status === "cho_bgd_luu").length;
+      const vWaitBgd = dirVouchersAll.filter(v => v.status === "cho_bgd_duyet").length;
+      const examWaitBgd = profExamsSent.filter(e => e.status === "cho_pgd_cm" || e.status === "cho_duyet").length;
+      if (ctrWait > 0) deptTasks.push({ dept: "Ban Giám đốc", sev: "warn", icon: "🏛️", title: `${ctrWait} bộ Hồ sơ Mở lớp / Kết thúc lớp chờ Ban Giám đốc duyệt lưu`, sub: "Kiểm tra biểu mẫu NĐ 30 và ký duyệt lưu trữ điện tử TT 79/2026.", btnLabel: "Duyệt Lưu trữ", mod: "hosotrungtam", subTab: "all" });
+      if (vWaitBgd > 0) deptTasks.push({ dept: "Ban Giám đốc", sev: "red", icon: "🧾", title: `${vWaitBgd} bộ Chứng từ Giáo vụ gửi chờ duyệt mở khóa in`, sub: "Xem biểu mẫu chứng từ lớp học, duyệt mở khóa in hoặc phản hồi sửa.", btnLabel: "Duyệt Chứng từ", mod: "hosotrungtam", subTab: "chungtu" });
+      if (libWaitDir + examWaitBgd > 0) deptTasks.push({ dept: "Ban Giám đốc", sev: "blue", icon: "📚", title: `${libWaitDir} Giáo án/Sổ sách & ${examWaitBgd} Đề KT chờ ký duyệt cuối`, sub: "Phê duyệt cấp cuối hồ sơ chuyên môn đã qua Tổ chuyên môn.", btnLabel: "Mở Chuyên môn", mod: "hosotrungtam", subTab: "chuyenmon" });
+    }
+
+    const myVault = window.GDNN_HUB ? window.GDNN_HUB.ensurePersonalVault(y, currentUser) : { personalReminders: [] };
+    if (!Array.isArray(myVault.personalReminders)) myVault.personalReminders = [];
+    const myRems = myVault.personalReminders;
+    const sharedNotices = window.GDNN_HUB ? window.GDNN_HUB.ensureAgencyNotices(y).filter(n => n.status !== "recalled").slice(0, 4) : [];
+    const uKeyDash = (currentUser && currentUser.username) || "guest";
+    const roleLabelDisp = window.GDNN_AUTH.getRoleMeta(role).label;
+    const adminFilterBar = isAdminCur ? `
+      <div class="admin-dept-pills" style="margin-bottom:8px;">
+        ${[
+          ["all", "🛡️ Tất cả"],
+          ["teacher", "👨‍🏫 Giáo viên"],
+          ["giam_doc", "🏛️ Ban GĐ"],
+          ["to_truong", "📋 Tổ CM"],
+          ["ban_tuyen_sinh", "📥 Tuyển sinh"],
+          ["giao_vu", "🗂️ Giáo vụ"],
+          ["ke_toan", "💼 Kế toán"]
+        ].map(([k, lb]) => `<button type="button" class="admin-dept-pill ${effectiveViewRole === k ? "active" : ""}" onclick="GDNN_APP.setAdminTaskDeptFilter('${k}')">${lb}</button>`).join("")}
       </div>` : "";
 
+    const qaPassCnt = audits.filter(a => a.ok).length;
+
     return `
-      <div class="role-hero-banner">
-        <div>
+      <!-- 1. THANH ĐIỀU HÀNH GỌN 1 HÀNG -->
+      <div class="v17-dash-exec-bar">
+        <div style="min-width:0;">
           <div style="font-size:15.5px;font-weight:800;color:#0e2652;">${roleHeroCfg.title}</div>
-          <div class="role-hero-banner-sub" style="font-size:12px;margin-top:3px;">${roleHeroCfg.sub}</div>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">${roleHeroCfg.sub}</div>
         </div>
-        <div style="font-size:12px;background:#ffffff;border:1px solid #c5daf1;color:#1b3452;padding:6px 12px;border-radius:9px;">
-          📢 Thông báo cơ quan: <b>${unAncDash ? `${unAncDash} chưa đọc` : "Đã đọc đủ"}</b> • 🏫 Lớp hiển thị: <b>${totalLop} lớp</b>
+        <div class="v17-dash-exec-meta">
+          <span class="v17-dash-pill" style="cursor:pointer;" onclick="GDNN_APP.go('thongbaocq')">📢 Thông báo: <b>${unAncDash ? `${unAncDash} mới` : "Đã đọc đủ"}</b></span>
+          <span class="v17-dash-pill">🏫 Hiển thị: <b>${totalLop} lớp</b> (${totalHV} HV)</span>
+          ${isAdminCur ? `<button type="button" class="btn btn-sm ${adminTeacherMode ? "btn-success" : "btn-outline"}" onclick="GDNN_APP.toggleAdminTeacherMode()" title="Bật nếu Admin trực tiếp đứng lớp giảng dạy">👨‍🏫 GV kiêm nhiệm: <b>${adminTeacherMode ? "BẬT" : "TẮT"}</b></button>` : ""}
         </div>
       </div>
-      ${adminModeBar}
 
-      ${(() => {
-        const allLops = y.lopList || [];
-        const allProg = window.GDNN_CENTER ? window.GDNN_CENTER.computeProfProgressReport(y, state) : [];
-        const dirVouchersAll = window.GDNN_VOUCHERS ? window.GDNN_VOUCHERS.getDirectorVisibleVouchers(y) : [];
-        const rawVouchersMap = (y.classVouchers && typeof y.classVouchers === "object") ? y.classVouchers : {};
-        const budgetsMap = (y.accountingBudgets && typeof y.accountingBudgets === "object") ? y.accountingBudgets : {};
-        const effectiveViewRole = isAdminCur ? (adminTaskDeptFilter || "all") : role;
-
-        const deptTasks = [];
-        const wantRole = (rk) => effectiveViewRole === "all" || effectiveViewRole === rk || (rk === "giam_doc" && effectiveViewRole === "pho_giam_doc") || (rk === "to_truong" && effectiveViewRole === "to_pho");
-
-        if (wantRole("teacher")) {
-          const gvProg = isAdminCur
-            ? allProg
-            : allProg.filter(r => window.GDNN_AUTH.isOwnedByUser(currentUser, { ownerUsername: r.ownerUsername, giaoVienCN: r.giaoVienCN }, "ownerUsername", "giaoVienCN"));
-          gvProg.forEach(r => {
-            if (!r.lessonTrack.done && (r.lessonTrack.isAlertRed || r.lessonTrack.stateKey === "soon")) {
-              deptTasks.push({
-                dept: "Giáo viên",
-                sev: r.lessonTrack.isAlertRed ? "red" : "warn",
-                icon: r.lessonTrack.isAlertRed ? "🔴" : "🟠",
-                title: `Nhắc nộp Giáo án theo PPCT — Lớp ${r.maLop}`,
-                sub: `Trạng thái: ${r.lessonTrack.label} • Hạn đối chiếu PPCT: ${r.lessonTrack.deadlineIso || "Theo lịch"} (${r.tenNgheVN}).`,
-                btnLabel: "Mở Giáo án",
-                mod: "hoso", subTab: "giaoan"
-              });
-            }
-            if (!r.examTrack.done && (r.examTrack.isAlertRed || r.examTrack.stateKey === "soon")) {
-              deptTasks.push({
-                dept: "Giáo viên",
-                sev: r.examTrack.isAlertRed ? "red" : "warn",
-                icon: r.examTrack.isAlertRed ? "🔴" : "🟠",
-                title: `Nhắc gửi Đề kiểm tra 25% — Lớp ${r.maLop}`,
-                sub: `Trạng thái: ${r.examTrack.label} • Hạn đối chiếu PPCT: ${r.examTrack.deadlineIso || "Theo lịch"}.`,
-                btnLabel: "Mở Đề KT",
-                mod: "hoso", subTab: "dekt"
-              });
-            }
-          });
-          const myGvClasses = isAdminCur ? allLops : visibleLops;
-          myGvClasses.forEach(l => {
-            const stCls = (y.hocVienList || []).filter(h => h.lopId === l.id);
-            const missingScore = stCls.filter(h => !window.GDNN_WORKFLOW.calcStudentCourseResult(h).dtb).length;
-            if (stCls.length > 0 && missingScore > 0) {
-              deptTasks.push({
-                dept: "Giáo viên",
-                sev: "blue",
-                icon: "📊",
-                title: `Hoàn thiện Bảng điểm 5 Mô-đun — Lớp ${l.maLop}`,
-                sub: `Còn ${missingScore}/${stCls.length} học viên chưa đủ điểm tổng hợp cuối khóa.`,
-                btnLabel: "Nhập điểm",
-                mod: "hoso", subTab: "bangdiem"
-              });
-            }
-          });
-        }
-
-        if (wantRole("giao_vu")) {
-          const vNeedFix = Object.values(rawVouchersMap).filter(v => v && v.status === "yeu_cau_sua").length;
-          const vDraft = allLops.filter(l => !rawVouchersMap[l.id] || rawVouchersMap[l.id].status === "nhap").length;
-          const unprintedCertLops = allLops.filter(l => {
-            const stCls = (y.hocVienList || []).filter(h => h.lopId === l.id);
-            return stCls.length > 0 && stCls.some(h => window.GDNN_WORKFLOW.calcStudentCourseResult(h).dat && !h.daInBang);
-          }).length;
-          if (vNeedFix > 0) {
-            deptTasks.push({ dept: "Giáo vụ", sev: "red", icon: "↩️", title: `${vNeedFix} hồ sơ Chứng từ lớp bị Ban GĐ yêu cầu chỉnh sửa`, sub: "Kiểm tra phản hồi, chỉnh sửa chứng từ và trình duyệt lại để mở khóa in.", btnLabel: "Xử lý ngay", mod: "inbang", subTab: "chungtu" });
-          }
-          if (vDraft > 0) {
-            deptTasks.push({ dept: "Giáo vụ", sev: "warn", icon: "🧾", title: `${vDraft} lớp chưa hoàn thiện VPP / Chứng từ gửi Ban GĐ`, sub: "Lập danh sách ký nhận VPP và hoàn thiện bộ hồ sơ chứng từ lớp học.", btnLabel: "Mở Chứng từ", mod: "inbang", subTab: "vpp" });
-          }
-          if (unprintedCertLops > 0) {
-            deptTasks.push({ dept: "Giáo vụ", sev: "blue", icon: "🎓", title: `${unprintedCertLops} lớp có học viên đạt TN chưa in Chứng chỉ / chốt SOCCC`, sub: "Rà soát Bảng 12 cột QA, xuất phôi Word .docx và vào Sổ cấp chứng chỉ.", btnLabel: "In Chứng chỉ", mod: "inbang", subTab: "print" });
-          }
-        }
-
-        if (wantRole("ke_toan")) {
-          const noBudgetCnt = allLops.filter(l => !budgetsMap[l.id]).length;
-          const accPending = (accountingRecords || []).filter(r => r.status !== "da_giai_ngan").length;
-          if (noBudgetCnt > 0) {
-            deptTasks.push({ dept: "Kế toán", sev: "warn", icon: "💼", title: `${noBudgetCnt} lớp chưa khởi tạo Dự toán QĐ 3966`, sub: "Khởi tạo dự toán 3 phần và kiểm tra định mức KT-KT 21 nghề tương ứng.", btnLabel: "Khởi tạo DT", mod: "chiphi", subTab: "khoitao_dt" });
-          }
-          if (accPending > 0) {
-            deptTasks.push({ dept: "Kế toán", sev: "blue", icon: "📑", title: `${accPending} hồ sơ Kế toán đang chờ đối chiếu giải ngân 9 Xã`, sub: "Kiểm tra đủ chứng từ và quyết toán tiền ăn hỗ trợ học viên (NQ 39).", btnLabel: "Mở Kế toán", mod: "chiphi", subTab: "ketoan" });
-          }
-        }
-
-        if (wantRole("ban_tuyen_sinh")) {
-          if (admPendingCnt > 0) {
-            deptTasks.push({ dept: "Ban Tuyển sinh", sev: "red", icon: "📥", title: `${admPendingCnt} lớp tuyển sinh mới đang chờ Ban Tuyển sinh duyệt ký`, sub: "Đối soát chỉ tiêu 9 xã (NN/Phi NN), duyệt ký và ban hành DS Trúng tuyển.", btnLabel: "Duyệt ngay", mod: "bantuyensinh", subTab: "folder" });
-          }
-          if (admTarget > 0 && admEnrolled < admTarget) {
-            deptTasks.push({ dept: "Ban Tuyển sinh", sev: "blue", icon: "🎯", title: `Tiến độ chỉ tiêu 9 Xã: mới đạt ${admEnrolled}/${admTarget} HV (${admPct}%)`, sub: `Còn thiếu ${admTarget - admEnrolled} học viên cần đôn đốc tuyển sinh tại 5 xã Hoài Ân & 4 xã An Lão.`, btnLabel: "Xem Chỉ tiêu", mod: "bantuyensinh", subTab: "quotas" });
-          }
-        }
-
-        if (wantRole("to_truong")) {
-          const examWaitOrg = profExamsSent.filter(e => e.status === "cho_duyet" || e.status === "cho_to_truong").length;
-          const lateGvCnt = allProg.filter(r => r.hasAnyRedAlert).length;
-          if (libWaitOrg + examWaitOrg > 0) {
-            deptTasks.push({ dept: "Tổ Chuyên môn", sev: "warn", icon: "📋", title: `${libWaitOrg} Giáo án/Sổ sách & ${examWaitOrg} Đề KT chờ duyệt cấp Tổ`, sub: "Rà soát chuyên môn, ký duyệt cấp Tổ để chuyển lên Ban Giám đốc.", btnLabel: "Duyệt Tổ CM", mod: "hosotrungtam", subTab: "chuyenmon" });
-          }
-          if (lateGvCnt > 0) {
-            deptTasks.push({ dept: "Tổ Chuyên môn", sev: "red", icon: "⏰", title: `${lateGvCnt} lớp có Giáo viên đang trễ hạn nộp Giáo án / Đề KT`, sub: "Mở bảng theo dõi tiến độ báo đỏ để nhắc nhở trực tiếp giáo viên phụ trách.", btnLabel: "Xem Tiến độ", mod: "hosotrungtam", subTab: "chuyenmon" });
-          }
-        }
-
-        if (wantRole("giam_doc")) {
-          const ctrWait = centerRecords.filter(r => r.status === "cho_bgd_luu").length;
-          const vWaitBgd = dirVouchersAll.filter(v => v.status === "cho_bgd_duyet").length;
-          const examWaitBgd = profExamsSent.filter(e => e.status === "cho_pgd_cm" || e.status === "cho_duyet").length;
-          if (ctrWait > 0) {
-            deptTasks.push({ dept: "Ban Giám đốc", sev: "warn", icon: "🏛️", title: `${ctrWait} bộ Hồ sơ Mở lớp / Kết thúc lớp chờ Ban Giám đốc duyệt lưu`, sub: "Kiểm tra đầy đủ biểu mẫu NĐ 30 và ký duyệt lưu trữ điện tử TT 79/2026.", btnLabel: "Duyệt Lưu trữ", mod: "hosotrungtam", subTab: "all" });
-          }
-          if (vWaitBgd > 0) {
-            deptTasks.push({ dept: "Ban Giám đốc", sev: "red", icon: "🧾", title: `${vWaitBgd} bộ Hồ sơ Chứng từ Giáo vụ gửi chờ duyệt mở khóa in`, sub: "Xem biểu mẫu chứng từ lớp học, duyệt mở khóa in hoặc gửi phản hồi chỉnh sửa.", btnLabel: "Duyệt Chứng từ", mod: "hosotrungtam", subTab: "chungtu" });
-          }
-          if (libWaitDir + examWaitBgd > 0) {
-            deptTasks.push({ dept: "Ban Giám đốc", sev: "blue", icon: "📚", title: `${libWaitDir} Giáo án/Sổ sách & ${examWaitBgd} Đề KT chờ Ban Giám đốc ký duyệt cuối`, sub: "Phê duyệt cấp cuối hồ sơ chuyên môn đã qua Tổ chuyên môn.", btnLabel: "Mở Chuyên môn", mod: "hosotrungtam", subTab: "chuyenmon" });
-          }
-          deptTasks.push({
-            dept: "Ban Giám đốc",
-            sev: "ok",
-            icon: "🛡️",
-            title: `Nhật ký Ký số & Kiểm duyệt SHA-256 (${(state.signingAuditLog || []).length} lượt)`,
-            sub: "Ban Giám đốc được xem trực tiếp toàn bộ lịch sử ký số toàn Trung tâm (không cần mở Cài đặt hệ thống).",
-            btnLabel: "Xem Nhật ký",
-            mod: "hosotrungtam", subTab: "nhatky_kyso"
-          });
-        }
-
-        const myVault = window.GDNN_HUB ? window.GDNN_HUB.ensurePersonalVault(y, currentUser) : { personalReminders: [] };
-        if (!Array.isArray(myVault.personalReminders)) myVault.personalReminders = [];
-        const myRems = myVault.personalReminders;
-        const sharedNotices = window.GDNN_HUB ? window.GDNN_HUB.ensureAgencyNotices(y).slice(0, 4) : [];
-        const uKeyDash = (currentUser && currentUser.username) || "guest";
-        const roleLabelDisp = window.GDNN_AUTH.getRoleMeta(role).label;
-        const adminFilterBar = isAdminCur ? `
-          <div class="admin-dept-pills">
-            ${[
-              ["all", "🛡️ Tất cả bộ phận"],
-              ["teacher", "👨‍🏫 Giáo viên"],
-              ["giam_doc", "🏛️ Ban Giám đốc"],
-              ["to_truong", "📋 Tổ CM"],
-              ["ban_tuyen_sinh", "📥 Ban Tuyển sinh"],
-              ["giao_vu", "🗂️ Giáo vụ"],
-              ["ke_toan", "💼 Kế toán"]
-            ].map(([k, lb]) => `<button type="button" class="admin-dept-pill ${effectiveViewRole === k ? "active" : ""}" onclick="GDNN_APP.setAdminTaskDeptFilter('${k}')">${lb}</button>`).join("")}
-          </div>` : "";
-
-        return `
-          <div class="role-hub-grid">
-            <div class="card" style="margin-bottom:0;border-top:3px solid #2563eb;">
-              <div class="card-header" style="margin-bottom:8px;">
-                <div>
-                  <h3 class="card-title">📌 Nhiệm vụ chuyên môn &amp; Nhắc việc tự động — ${esc(isAdminCur ? "Giám sát toàn đơn vị (Admin)" : roleLabelDisp)}</h3>
-                  <div style="font-size:11.5px;color:#52667d;">Hệ thống tự nhận diện chức vụ được phân quyền để sắp xếp đúng đầu việc cần xử lý (dữ liệu riêng theo vị trí — không trộn chéo bộ phận).</div>
-                </div>
-                <span class="badge ${deptTasks.some(t => t.sev === "red") ? "badge-err" : "badge-blue"}">${deptTasks.length} đầu việc</span>
-              </div>
-              ${adminFilterBar}
-              <div class="role-task-list">
-                ${deptTasks.length === 0 ? `
-                  <div class="role-task-item sev-ok">
-                    <div class="role-task-main">
-                      <div class="role-task-title">🟢 Không có nhiệm vụ tồn đọng hoặc trễ hạn</div>
-                      <div class="role-task-sub">Toàn bộ công việc theo vị trí <b>${esc(roleLabelDisp)}</b> trong năm học ${esc(y.label)} hiện đang đúng tiến độ.</div>
-                    </div>
-                  </div>
-                ` : deptTasks.slice(0, 8).map(t => `
-                  <div class="role-task-item sev-${t.sev}">
-                    <div class="role-task-main">
-                      <div class="role-task-title">${t.icon} ${isAdminCur ? `<span class="badge badge-blue" style="font-size:10px;margin-right:4px;">${esc(t.dept)}</span>` : ""}${esc(t.title)}</div>
-                      <div class="role-task-sub">${esc(t.sub)}</div>
-                    </div>
-                    <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" onclick="GDNN_APP.go('${t.mod}','${t.subTab}')">${esc(t.btnLabel)} →</button>
-                  </div>`).join("")}
-              </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="card" style="margin-bottom:0;border-top:3px solid #0f766e;">
-                <div class="card-header" style="margin-bottom:8px;">
-                  <div>
-                    <h3 class="card-title">📝 Lời nhắc cá nhân của tôi (${myRems.filter(x => !x.done).length} việc)</h3>
-                    <div style="font-size:11px;color:#52667d;">🔒 Vùng riêng tư của <b>${esc((currentUser && currentUser.fullName) || "bạn")}</b> — chỉ mình bạn nhìn thấy &amp; đồng bộ đa máy.</div>
-                  </div>
-                </div>
-                <div style="display:flex;gap:5px;margin-bottom:8px;">
-                  <input id="personal-rem-text" class="input" style="flex:1;padding:5px 8px;font-size:12px;" placeholder="Thêm lời nhắc việc cần làm..." onkeydown="if(event.key==='Enter')GDNN_APP.addPersonalReminder()"/>
-                  <input id="personal-rem-date" type="date" class="input" style="width:128px;padding:4px 6px;font-size:11.5px;" title="Hạn nhắc (tùy chọn)"/>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.addPersonalReminder()">+ Thêm</button>
-                </div>
-                <div style="max-height:175px;overflow-y:auto;">
-                  ${myRems.length === 0 ? `<div style="font-size:11.5px;color:#64748b;text-align:center;padding:10px;">Chưa có lời nhắc cá nhân nào. Gõ việc cần nhớ ở ô trên rồi bấm <b>+ Thêm</b>.</div>`
-                    : myRems.map(rm => `
-                      <div class="personal-rem-row ${rm.done ? "is-done" : ""}">
-                        <label style="display:flex;align-items:flex-start;gap:7px;cursor:pointer;flex:1;min-width:0;font-size:12px;">
-                          <input type="checkbox" ${rm.done ? "checked" : ""} onchange="GDNN_APP.togglePersonalReminder('${esc(rm.id)}')" style="margin-top:2px;"/>
-                          <div>
-                            <div class="personal-rem-text" style="font-weight:600;color:#1e293b;">${esc(rm.text)}</div>
-                            ${rm.dueDate ? `<div style="font-size:10.5px;color:#64748b;">📅 Hạn: ${esc(rm.dueDate)}</div>` : ""}
-                          </div>
-                        </label>
-                        <button type="button" onclick="GDNN_APP.deletePersonalReminder('${esc(rm.id)}')" title="Xóa lời nhắc" style="border:none;background:none;color:#94a3b8;cursor:pointer;font-size:12px;padding:1px 4px;">🗑️</button>
-                      </div>`).join("")}
-                </div>
-              </div>
-
-              <div class="card" style="margin-bottom:0;border-top:3px solid #d97706;">
-                <div class="card-header" style="margin-bottom:7px;">
-                  <div>
-                    <h3 class="card-title">📢 Thông báo Cơ quan (Vùng dữ liệu chung)</h3>
-                    <div style="font-size:11px;color:#52667d;">Mọi cán bộ, giáo viên toàn Trung tâm đều nhìn thấy thông báo chung này.</div>
-                  </div>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.go('thongbaocq')">Xem tất cả →</button>
-                </div>
-                ${sharedNotices.length === 0 ? `<div style="font-size:11.5px;color:#64748b;text-align:center;padding:8px;">Chưa có thông báo cơ quan nào trong năm học ${esc(y.label)}.</div>`
-                  : sharedNotices.map(n => {
-                    const isReadN = Boolean(n.readBy && n.readBy[uKeyDash]);
-                    return `<div class="shared-notice-mini" onclick="GDNN_APP.go('thongbaocq')">
-                      <div style="min-width:0;flex:1;">
-                        <div style="font-size:12.2px;font-weight:700;color:#0e2652;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
-                        <div style="font-size:11px;color:#64748b;">${esc(n.authorName || "Ban Giám đốc")} • ${esc(n.createdAt || "")}</div>
-                      </div>
-                      <span class="badge ${isReadN ? "badge-ok" : "badge-err"}" style="font-size:10px;flex-shrink:0;">${isReadN ? "Đã xem" : "Mới"}</span>
-                    </div>`;
-                  }).join("")}
-              </div>
-            </div>
-          </div>`;
-      })()}
-
-      ${window.GDNN_FLOW12 ? window.GDNN_FLOW12.renderDashboard11StepStrip(state, y, lop, currentUser) : ""}
-      <!-- 4 THẺ KPI SỐ LIỆU TỔNG QUAN (KHÔNG CÓ NÚT TAG NGANG!) -->
+      <!-- 2. 4 THẺ CHỈ SỐ KPI TRỌNG TÂM -->
       <div class="grid grid-4" style="margin-bottom:12px;">
         <div class="kpi-card blue">
           <div class="kpi-label">${isTeacherCur ? "Lớp chủ nhiệm / Giảng dạy" : "Chỉ tiêu 9 Xã (" + esc(y.label) + ")"}</div>
@@ -2739,9 +2634,9 @@
           <div class="kpi-sub">Đã duyệt ban hành: <b>${admApprovedCnt} lớp</b></div>
         </div>
         <div class="kpi-card emerald">
-          <div class="kpi-label">Hồ sơ chuyên môn &amp; Trung tâm</div>
+          <div class="kpi-label">Hồ sơ Chuyên môn &amp; Trung tâm</div>
           <div class="kpi-val">${libAll.length + profExamsSent.length} <span style="font-size:14px;color:#52667d;">hồ sơ</span></div>
-          <div class="kpi-sub">Chờ Tổ CM: ${libWaitOrg} • Chờ Ban GĐ: ${libWaitDir} • Đã duyệt: ${libDone}</div>
+          <div class="kpi-sub">Chờ Tổ: ${libWaitOrg} • Chờ Ban GĐ: ${libWaitDir} • Đã duyệt: ${libDone}</div>
         </div>
         <div class="kpi-card indigo">
           <div class="kpi-label">${isTeacherCur ? "Giáo án &amp; PPCT đã lập" : "Tổng Dự toán lớp mở"}</div>
@@ -2750,12 +2645,98 @@
         </div>
       </div>
 
-      <!-- BẢNG TỔNG HỢP TIẾN ĐỘ VÒNG ĐỜI CÁC LỚP TRONG NĂM HỌC (THUẦN DỮ LIỆU — 0 NÚT TAG NGANG) -->
+      <!-- 3. BỐ CỤC LÀM VIỆC 2 CỘT KHOA HỌC -->
+      <div class="v17-dash-main-grid">
+        <div class="card" style="margin-bottom:0;border-top:3px solid #3465a1;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title">📌 Nhiệm vụ cần xử lý — ${esc(isAdminCur ? "Giám sát toàn đơn vị" : roleLabelDisp)}</h3>
+              <div style="font-size:11.5px;color:#52667d;">Tự động phân lọc đúng nhiệm vụ theo chức vụ để xử lý ngay không bỏ sót.</div>
+            </div>
+            <span class="badge ${deptTasks.some(t => t.sev === "red") ? "badge-err" : "badge-blue"}">${deptTasks.length} đầu việc</span>
+          </div>
+          ${adminFilterBar}
+          <div class="role-task-list">
+            ${deptTasks.length === 0 ? `
+              <div class="role-task-item sev-ok">
+                <div class="role-task-main">
+                  <div class="role-task-title">🟢 Toàn bộ đầu việc đang đúng tiến độ</div>
+                  <div class="role-task-sub">Không có nhiệm vụ tồn đọng hoặc trễ hạn cho vị trí <b>${esc(roleLabelDisp)}</b> trong năm học ${esc(y.label)}.</div>
+                </div>
+              </div>` : deptTasks.slice(0, 7).map(t => `
+              <div class="role-task-item sev-${t.sev}">
+                <div class="role-task-main">
+                  <div class="role-task-title">${t.icon} ${isAdminCur ? `<span class="badge badge-blue" style="font-size:10px;margin-right:4px;">${esc(t.dept)}</span>` : ""}${esc(t.title)}</div>
+                  <div class="role-task-sub">${esc(t.sub)}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" onclick="GDNN_APP.go('${t.mod}','${t.subTab}')">${esc(t.btnLabel)} →</button>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card" style="margin-bottom:0;border-top:3px solid #d97706;">
+            <div class="card-header" style="margin-bottom:7px;">
+              <div>
+                <h3 class="card-title">📢 Thông báo Cơ quan (Tóm tắt &amp; Thực hiện)</h3>
+                <div style="font-size:11px;color:#52667d;">Tóm tắt nội dung chính giao các bộ phận liên quan thực hiện.</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.go('thongbaocq')">Xem tất cả →</button>
+            </div>
+            ${sharedNotices.length === 0 ? `<div style="font-size:11.5px;color:#64748b;text-align:center;padding:8px;">Chưa có thông báo cơ quan nào trong năm học ${esc(y.label)}.</div>`
+              : sharedNotices.map(n => {
+                const isReadN = Boolean(n.readBy && n.readBy[uKeyDash]);
+                const sumN = window.GDNN_HUB.extractNoticeSummary(n, 130);
+                const deptsN = window.GDNN_HUB.resolveNoticeTargetDepts(n);
+                return `<div class="v17-notice-card-pub" style="cursor:pointer;margin-bottom:6px;padding:8px 10px;" onclick="GDNN_APP.go('thongbaocq')">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <div style="font-size:12.2px;font-weight:800;color:#0e2652;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned ? "📌 " : ""}${esc(n.title)}</div>
+                    <span class="badge ${isReadN ? "badge-ok" : "badge-err"}" style="font-size:10px;flex-shrink:0;">${isReadN ? "Đã xem" : "Mới"}</span>
+                  </div>
+                  <div style="font-size:11.5px;color:#334155;line-height:1.4;">${esc(sumN)}</div>
+                  <div class="v17-dept-chips">
+                    ${deptsN.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
+                  </div>
+                </div>`;
+              }).join("")}
+          </div>
+
+          <div class="card" style="margin-bottom:0;border-top:3px solid #2b796d;">
+            <div class="card-header" style="margin-bottom:7px;">
+              <div>
+                <h3 class="card-title">📝 Lời nhắc cá nhân (${myRems.filter(x => !x.done).length} việc)</h3>
+                <div style="font-size:11px;color:#52667d;">🔒 Riêng tư của <b>${esc((currentUser && currentUser.fullName) || "bạn")}</b> • Tự đồng bộ đa máy.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;margin-bottom:7px;">
+              <input id="personal-rem-text" class="input" style="flex:1;padding:5px 8px;font-size:12px;" placeholder="Thêm việc cần nhớ..." onkeydown="if(event.key==='Enter')GDNN_APP.addPersonalReminder()"/>
+              <input id="personal-rem-date" type="date" class="input" style="width:124px;padding:4px 6px;font-size:11.5px;"/>
+              <button type="button" class="btn btn-primary btn-sm" onclick="GDNN_APP.addPersonalReminder()">+ Thêm</button>
+            </div>
+            <div style="max-height:138px;overflow-y:auto;">
+              ${myRems.length === 0 ? `<div style="font-size:11.5px;color:#64748b;text-align:center;padding:8px;">Chưa có lời nhắc cá nhân nào.</div>`
+                : myRems.map(rm => `
+                  <div class="personal-rem-row ${rm.done ? "is-done" : ""}">
+                    <label style="display:flex;align-items:flex-start;gap:7px;cursor:pointer;flex:1;min-width:0;font-size:12px;">
+                      <input type="checkbox" ${rm.done ? "checked" : ""} onchange="GDNN_APP.togglePersonalReminder('${esc(rm.id)}')" style="margin-top:2px;"/>
+                      <div>
+                        <div class="personal-rem-text" style="font-weight:600;color:#1e293b;">${esc(rm.text)}</div>
+                        ${rm.dueDate ? `<div style="font-size:10.5px;color:#64748b;">📅 Hạn: ${esc(rm.dueDate)}</div>` : ""}
+                      </div>
+                    </label>
+                    <button type="button" onclick="GDNN_APP.deletePersonalReminder('${esc(rm.id)}')" style="border:none;background:none;color:#94a3b8;cursor:pointer;font-size:12px;padding:1px 4px;">🗑️</button>
+                  </div>`).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. BẢNG TỔNG HỢP TIẾN ĐỘ VÒNG ĐỜI LỚP HỌC -->
       <div class="card" style="margin-bottom:12px;">
         <div class="card-header">
           <div>
-            <h3 class="card-title">📊 Bảng Tổng hợp Dữ liệu &amp; Tiến độ Vòng đời Lớp học — Năm học ${esc(y.label)}</h3>
-            <div style="font-size:12px;color:#52667d;">Sử dụng thanh danh mục bên trái để truy cập chi tiết từng phân hệ nghiệp vụ.</div>
+            <h3 class="card-title">📊 Tiến độ Vòng đời Lớp học — Năm học ${esc(y.label)}</h3>
+            <div style="font-size:11.5px;color:#52667d;">Theo dõi tập trung sĩ số, nguồn hồ sơ Mở lớp (7 mẫu), Kết thúc (5 mẫu) và trạng thái kết chuyển.</div>
           </div>
           <span class="badge badge-blue">${totalLop} lớp • ${totalHV} học viên</span>
         </div>
@@ -2763,18 +2744,18 @@
           <table class="data-table" style="font-size:12.5px;">
             <thead>
               <tr>
-                <th style="width:40px;text-align:center;">TT</th>
+                <th style="width:38px;text-align:center;">TT</th>
                 <th>Mã lớp &amp; Ngành nghề</th>
                 <th>Giáo viên phụ trách</th>
                 <th style="text-align:center;">Sĩ số / Đạt TN</th>
                 <th style="text-align:center;">Hồ sơ Mở lớp (7)</th>
                 <th style="text-align:center;">Hồ sơ Kết thúc (5)</th>
-                <th>Trạng thái hiện hành</th>
+                <th>Trạng thái &amp; Kết chuyển</th>
               </tr>
             </thead>
             <tbody>
               ${visibleLops.length === 0 ? `
-                <tr><td colspan="7" style="text-align:center;color:#64748b;padding:20px;">Chưa có lớp nào trong năm học ${esc(y.label)}.</td></tr>
+                <tr><td colspan="7" style="text-align:center;color:#64748b;padding:18px;">Chưa có lớp nào trong năm học ${esc(y.label)}.</td></tr>
               ` : visibleLops.map((l, idx) => {
                 const rd = window.GDNN_CENTER.computeClassDossierReadiness(y, l, state);
                 return `<tr>
@@ -2784,7 +2765,10 @@
                   <td style="text-align:center;"><b>${rd.hvCount}</b> HV (${rd.datCnt} đạt)</td>
                   <td style="text-align:center;"><span class="badge ${rd.openReady === rd.openTotal ? "badge-ok" : "badge-warn"}">${rd.openReady}/${rd.openTotal} đủ dữ liệu</span></td>
                   <td style="text-align:center;"><span class="badge ${rd.closeReady === rd.closeTotal ? "badge-ok" : "badge-warn"}">${rd.closeReady}/${rd.closeTotal} đủ dữ liệu</span></td>
-                  <td><span class="badge badge-blue" style="font-size:11px;">${esc(l.trangThai || "Đang triển khai")}</span></td>
+                  <td>
+                    <span class="badge badge-blue" style="font-size:11px;">${esc(l.trangThai || "Đang triển khai")}</span>
+                    ${l.lastDossierDispatchAt ? `<div style="font-size:10.5px;color:#0f766e;margin-top:2px;">🚀 Đã kết chuyển: ${esc(l.lastDossierDispatchAt)}</div>` : ""}
+                  </td>
                 </tr>`;
               }).join("")}
             </tbody>
@@ -2792,21 +2776,52 @@
         </div>
       </div>
 
-      <!-- KIỂM TOÁN CHÉO TỰ ĐỘNG (QA) -->
+      <!-- 5. KIỂM TOÁN CHÉO DỮ LIỆU TỰ ĐỘNG (QA) — BỐ CỤC 2x2 KHOA HỌC -->
       ${lop ? `
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">🔍 Kiểm toán chéo dữ liệu tự động (QA) — Lớp ${esc(lop.maLop)}</h3>
-            <span class="badge ${audits.every(a => a.ok) ? "badge-ok" : "badge-warn"}">${audits.filter(a => a.ok).length}/${audits.length} tiêu chí đạt</span>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">🔍 Kiểm toán chéo dữ liệu tự động (QA) — Lớp ${esc(lop.maLop)}</h3>
+              <div style="font-size:11.5px;color:#52667d;">Tự động đối soát Tuyển sinh, Giờ giảng dạy, Số hiệu Chứng chỉ &amp; Dự toán — bấm nút bên phải mỗi thẻ để xử lý ngay.</div>
+            </div>
+            <span class="badge ${qaPassCnt === audits.length ? "badge-ok" : "badge-warn"}" style="font-size:12px;padding:4px 10px;">${qaPassCnt}/${audits.length} tiêu chí đạt</span>
           </div>
-          <div class="grid grid-2" style="gap:9px;">
-            ${audits.map(a => `
-              <div style="padding:10px 12px;border-radius:9px;border:1px solid ${a.ok ? "#a7f3d0" : "#fecaca"};background:${a.ok ? "#f0fdf4" : "#fef2f2"};font-size:12.5px;">
-                <b style="color:${a.ok ? "#14532d" : "#991b1b"};">${a.ok ? "✓" : "✕"} [${esc(a.area)}]</b>
-                <div style="margin-top:3px;color:#334155;">${esc(a.msg)}</div>
-              </div>`).join("")}
+          <div class="v17-qa-grid">
+            ${audits.map(a => {
+              const cls = a.ok ? "is-ok" : (a.level === "warn" ? "is-warn" : "is-err");
+              const badgeCls = a.ok ? "badge-ok" : (a.level === "warn" ? "badge-warn" : "badge-err");
+              const badgeTxt = a.ok ? "✓ Đạt chuẩn" : (a.level === "warn" ? "⚠️ Cần bổ sung" : "✕ Cần xử lý");
+              return `
+                <div class="v17-qa-card ${cls}">
+                  <div class="v17-qa-head">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <b style="font-size:13px;color:#0e2652;">${esc(a.area || a.module || "Tiêu chí QA")}</b>
+                      <span class="badge ${badgeCls}" style="font-size:10.5px;">${badgeTxt}</span>
+                    </div>
+                    ${a.jumpMod ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;white-space:nowrap;" onclick="GDNN_APP.go('${esc(a.jumpMod)}','${esc(a.jumpSub || "")}')">${esc(a.btnLabel || "Mở xử lý")} →</button>` : ""}
+                  </div>
+                  <div style="font-size:12.2px;color:#334155;line-height:1.45;">${esc(a.msg)}</div>
+                  ${Array.isArray(a.detailList) && a.detailList.length > 0 ? `
+                    <details class="v17-qa-details">
+                      <summary>Xem danh sách ${a.detailList.length} mã bị trùng (bấm mở rộng / thu gọn)</summary>
+                      <div class="v17-qa-code-box">${esc(a.detailList.join(", "))}</div>
+                    </details>` : ""}
+                </div>`;
+            }).join("")}
           </div>
-        </div>` : ""}`;
+        </div>` : ""}
+
+      <!-- 6. LUỒNG 11 BƯỚC & GIÁM SÁT PHÁP LÝ 2026-2027 (THU GỌN THÔNG MINH) -->
+      ${window.GDNN_FLOW12 ? `
+        <details class="v17-flow-collapse">
+          <summary>
+            <span>🔄 Mở rộng: Luồng Dữ Liệu Khép Kín 11 Bước (Bước 0 → Bước 10) &amp; Chiến dịch KPI 2026–2027</span>
+            <span class="badge badge-blue" style="font-size:11px;">Bấm để xem / thu gọn</span>
+          </summary>
+          <div style="margin-top:11px;">
+            ${window.GDNN_FLOW12.renderDashboard11StepStrip(state, y, lop, currentUser)}
+          </div>
+        </details>` : ""}`;
   }
 
   function canManageAllStaff() {
@@ -7516,9 +7531,22 @@
                   <div style="font-size:11.5px;color:#52667d;">Nhập 1 lần toàn bộ Ngày ký (dd/mm/yyyy), Số QĐ, Giờ họp biên bản và dải Số vào sổ / Số hiệu Chứng chỉ; bấm <b>Tạo hồ sơ</b> để tự động điền vào tất cả trang Word/Excel rồi chuyển thẳng sang Bước 2 hoặc Bước 3 duyệt lưu trữ.</div>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.centerSaveDossierInputs('${lop.id}')">💾 Lưu thông số</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.centerSaveDossierInputs('${lop.id}')">💾 Lưu nháp</button>
                   <button type="button" class="btn btn-primary btn-sm" style="font-weight:700;" onclick="GDNN_APP.centerCreateAndReviewDossier('${lop.id}','opening')">⚡ Tạo hồ sơ Mở lớp (7 mẫu) →</button>
                   <button type="button" class="btn btn-success btn-sm" style="font-weight:700;" onclick="GDNN_APP.centerCreateAndReviewDossier('${lop.id}','closing')">⚡ Tạo hồ sơ Kết thúc (5 mẫu) →</button>
+                </div>
+              </div>
+
+              <!-- THANH CÔNG CỤ EXCEL CHUẨN TÔ MÀU & KẾT CHUYỂN NGUỒN DỮ LIỆU ĐẾN CÁC BỘ PHẬN LIÊN QUAN (v1.7) -->
+              <div class="v17-dossier-excel-bar">
+                <div style="font-size:12px;color:#0e2652;line-height:1.45;">
+                  <b>📊 Nạp nhanh từ Excel chuẩn &amp; Kết chuyển liên bộ phận:</b> Tải mẫu Excel tô màu chuẩn đúng thứ tự mục bên dưới, điền xong tải lên rồi bấm <b>Lưu &amp; Kết chuyển</b> để nguồn dữ liệu chuyển thẳng đến <b>Ban Tuyển sinh, Giáo viên, Tổ CM, Giáo vụ &amp; Kế toán</b> thực hiện.
+                  ${lop.lastDossierDispatchAt ? `<div style="font-size:11px;color:#0f766e;margin-top:2px;">✅ Đã kết chuyển nguồn dữ liệu lúc <b>${esc(lop.lastDossierDispatchAt)}</b> (bởi ${esc(lop.lastDossierDispatchBy || "Ban Giám đốc")}) tới tất cả bộ phận liên quan.</div>` : ""}
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn btn-outline btn-sm" style="background:#fff;font-weight:700;" onclick="GDNN_APP.centerDownloadDossierExcelTemplate('${lop.id}')" title="Tải file Excel (.xlsx) tô màu chuẩn theo đúng thứ tự Hồ sơ Mở lớp &amp; Kết thúc">📥 Tải mẫu Excel (.xlsx)</button>
+                  <label class="btn btn-amber btn-sm" style="cursor:pointer;font-weight:700;" title="Tải lên file Excel thông số đã điền để tự nạp vào toàn bộ ô bên dưới">📤 Tải lên Excel<input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="GDNN_APP.centerUploadDossierExcel('${lop.id}', event)"/></label>
+                  <button type="button" class="btn btn-success btn-sm" style="font-weight:800;" onclick="GDNN_APP.centerSaveAndDispatchDossierInputs('${lop.id}')" title="Lưu cuối cùng &amp; kết chuyển nguồn dữ liệu + thông báo tới tất cả các bộ phận liên quan để xem và thực hiện">🚀 Lưu &amp; Kết chuyển bộ phận liên quan</button>
                 </div>
               </div>
 
@@ -7719,6 +7747,13 @@
                     <button type="button" class="btn btn-success btn-sm" style="font-weight:700;" onclick="GDNN_APP.centerCreateAndReviewDossier('${lop.id}','closing')">⚡ Tạo hồ sơ Kết thúc (5 mẫu) →</button>
                   </div>
                 </div>
+              </div>
+
+              <div style="margin-top:10px;padding:10px 13px;border-radius:10px;background:#f0fdf8;border:1px solid #a7e3c5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div style="font-size:12px;color:#14532d;">
+                  <b>✅ Hoàn tất khai báo Thông số lớp ${esc(lop.maLop)}:</b> Lưu đồng bộ toàn bộ 7 mẫu Mở lớp + 5 mẫu Kết thúc và kết chuyển ngay nguồn dữ liệu tới <b>Ban Tuyển sinh, Giáo viên, Tổ CM, Giáo vụ &amp; Kế toán</b>.
+                </div>
+                <button type="button" class="btn btn-success" style="font-weight:800;padding:8px 16px;" onclick="GDNN_APP.centerSaveAndDispatchDossierInputs('${lop.id}')">🚀 Lưu cuối cùng &amp; Kết chuyển các bộ phận liên quan</button>
               </div>
             </div>`;
         })()}
@@ -9949,7 +9984,8 @@
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <label class="btn btn-primary btn-sm" style="cursor:pointer;">➕ Thêm nhiều ảnh mới<input type="file" accept="image/gif,image/png,image/jpeg,image/webp,.gif" multiple style="display:none;" onchange="GDNN_APP.portalAddSlides(event)"/></label>
-              <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.portalResetDefaultSlides()">↺ Khôi phục 10 ảnh mặc định</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.toggleShowPortalSlideCaptions()" title="Mặc định đang tắt dải chữ đen đè dưới ảnh để banner tự thiết kế sạch đẹp">${s.showPortalSlideCaptions ? "🧹 Ẩn khung chú thích đè ảnh" : "👁️ Hiện khung chú thích trên ảnh"}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="GDNN_APP.portalResetDefaultSlides()">↺ Khôi phục 13 banner GDNN mặc định</button>
             </div>
           </div>
           <div class="cd-slides-grid">
@@ -13695,7 +13731,20 @@
               <input id="anc-f-unit" class="input" value="${esc(ex ? ex.issuerUnit : (roleLbl.includes("Tổ") ? "Tổ Chuyên môn" : "Ban Giám đốc Trung tâm"))}"/>
             </div>
           </div>
-          <div><label class="field-label">Nội dung thông báo (nhập trực tiếp)</label><textarea id="anc-f-content" class="textarea" style="min-height:120px;" placeholder="Nhập nội dung chi tiết thông báo cho toàn thể cán bộ, giáo viên, nhân viên...">${esc(ex ? ex.content : "")}</textarea></div>
+          <div>
+            <label class="field-label">📌 Tóm tắt nội dung chính (hiển thị nổi bật trên Cổng ngoài &amp; Tổng quan cho các bộ phận thực hiện)</label>
+            <textarea id="anc-f-summary" class="textarea" style="min-height:58px;" placeholder="VD: Yêu cầu Ban Tuyển sinh và Giáo viên hoàn tất hồ sơ tuyển sinh đợt 1 trước ngày 10/01/2027... (để trống sẽ tự trích từ nội dung chi tiết)">${esc(ex ? (ex.summary || "") : "")}</textarea>
+          </div>
+          <div>
+            <label class="field-label">🎯 Bộ phận liên quan thực hiện (tích chọn để gắn nhãn nhắc việc)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;border-radius:8px;background:#f8fafd;border:1px solid #d5e2f0;">
+              ${window.GDNN_HUB.NOTICE_TARGET_DEPTS.map(dp => {
+                const checked = ex && Array.isArray(ex.targetDepts) ? ex.targetDepts.includes(dp.key) : (dp.key === "toan_trung_tam");
+                return `<label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:${dp.bg};color:${dp.color};cursor:pointer;"><input type="checkbox" class="anc-f-dept-chk" value="${esc(dp.key)}" ${checked ? "checked" : ""}/> ${dp.icon} ${esc(dp.label)}</label>`;
+              }).join("")}
+            </div>
+          </div>
+          <div><label class="field-label">Nội dung thông báo chi tiết (nhập trực tiếp)</label><textarea id="anc-f-content" class="textarea" style="min-height:110px;" placeholder="Nhập nội dung chi tiết thông báo cho toàn thể cán bộ, giáo viên, nhân viên...">${esc(ex ? ex.content : "")}</textarea></div>
           <div>
             <label class="field-label">Đính kèm tệp văn bản / công văn / hình ảnh (tùy chọn — .pdf, .docx, .xlsx, .png/.jpg)</label>
             <input id="anc-f-file" type="file" accept=".pdf,.docx,.doc,.xlsx,.xls,.png,.jpg,.jpeg,.webp,.txt" class="input"/>
@@ -13715,13 +13764,15 @@
       if (!title) return toast("Vui lòng nhập tiêu đề thông báo!", "warn");
       const category = document.getElementById("anc-f-cat")?.value || "chidao";
       const issuerUnit = (document.getElementById("anc-f-unit")?.value || "").trim() || "Ban Giám đốc Trung tâm";
+      const summary = (document.getElementById("anc-f-summary")?.value || "").trim();
+      const targetDepts = Array.from(document.querySelectorAll(".anc-f-dept-chk:checked")).map(el => el.value);
       const content = (document.getElementById("anc-f-content")?.value || "").trim();
       const pinned = Boolean(document.getElementById("anc-f-pin")?.checked);
       const fileInp = document.getElementById("anc-f-file");
       const f = fileInp && fileInp.files && fileInp.files[0];
 
       const y = getActiveYear();
-      const payload = { id: editId, title, category, issuerUnit, content, pinned, authorRole: getActiveActorRoleLabel() };
+      const payload = { id: editId, title, category, issuerUnit, summary, targetDepts, content, pinned, authorRole: getActiveActorRoleLabel() };
       if (f) {
         payload.fileName = f.name;
         payload.fileSize = f.size >= 1048576 ? `${(f.size / 1048576).toFixed(2)} MB` : `${(f.size / 1024).toFixed(1)} KB`;
@@ -14450,6 +14501,195 @@
       renderTopbarClassSelect();
       renderCurrentModule();
       toast(`💾 Đã lưu thông số đầu vào cho lớp ${lop.maLop}! Toàn bộ 7 mẫu Mở lớp & 5 mẫu Kết thúc đã cập nhật ngày/số mới.`, "ok");
+    },
+
+    async toggleShowPortalSlideCaptions() {
+      state.settings.showPortalSlideCaptions = !state.settings.showPortalSlideCaptions;
+      state.settings._sharedUpdatedAt = new Date().toISOString();
+      state.settings._slidesUpdatedAt = new Date().toISOString();
+      await save();
+      scheduleSupabaseAutoSync(500);
+      renderCurrentModule();
+      toast(state.settings.showPortalSlideCaptions ? "👁️ Đã bật hiển thị khung chú thích dưới ảnh trình chiếu." : "🧹 Đã ẩn khung chữ chú thích đè trên ảnh trình chiếu!", "ok");
+    },
+
+    async centerDownloadDossierExcelTemplate(lopId) {
+      const y = getActiveYear();
+      const lop = (y.lopList || []).find(l => l.id === lopId) || getActiveClass();
+      if (!lop) return toast("Chưa chọn lớp làm việc!", "warn");
+      if (lop.id === activeClassId) this._collectCenterDossierInputsToClass(lop);
+      const students = (y.hocVienList || []).filter(h => h.lopId === lop.id);
+      try {
+        if (!window.GDNN_OOXML || !window.GDNN_OOXML.buildStyledCenterDossierTemplateXlsx) {
+          return toast("Mô-đun xuất Excel chưa sẵn sàng!", "err");
+        }
+        const blob = await window.GDNN_OOXML.buildStyledCenterDossierTemplateXlsx(state.settings, lop, students);
+        const fn = `Mau_ThongSo_MoLop_KetThuc_${String(lop.maLop || "Lop").replace(/[^a-zA-Z0-9._-]+/g, "_")}.xlsx`;
+        if (window.GDNN_SAVER && window.GDNN_SAVER.downloadBlob) {
+          window.GDNN_SAVER.downloadBlob(blob, fn);
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = fn;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+        toast(`📥 Đã tải mẫu Excel tô màu chuẩn "${fn}" — điền cột [D] màu vàng rồi bấm '📤 Tải lên Excel'!`, "ok");
+      } catch (err) {
+        toast("Lỗi xuất mẫu Excel: " + (err.message || err), "err");
+      }
+    },
+
+    async centerUploadDossierExcel(lopId, e) {
+      const f = e && e.target && e.target.files && e.target.files[0];
+      if (!f) return;
+      e.target.value = "";
+      const y = getActiveYear();
+      const lop = (y.lopList || []).find(l => l.id === lopId) || getActiveClass();
+      if (!lop) return toast("Chưa chọn lớp làm việc!", "warn");
+      if (!window.XLSX) return toast("Thư viện đọc Excel (SheetJS) đang tải — vui lòng thử lại sau 2 giây!", "warn");
+      try {
+        const ab = await f.arrayBuffer();
+        const wb = window.XLSX.read(ab, { type: "array", cellDates: false });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+
+        const fmtCellDate = (val, wantIso = false) => {
+          if (val === null || val === undefined || val === "") return "";
+          if (typeof val === "number" && val > 20000 && val < 80000) {
+            const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+            const dd = String(dt.getUTCDate()).padStart(2, "0");
+            const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+            const yy = dt.getUTCFullYear();
+            return wantIso ? `${yy}-${mm}-${dd}` : `${dd}/${mm}/${yy}`;
+          }
+          const s = String(val).trim();
+          const mDMY = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+          if (mDMY) {
+            const dd = mDMY[1].padStart(2, "0"), mm = mDMY[2].padStart(2, "0"), yy = mDMY[3];
+            return wantIso ? `${yy}-${mm}-${dd}` : `${dd}/${mm}/${yy}`;
+          }
+          const mYMD = s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/);
+          if (mYMD) {
+            const yy = mYMD[1], mm = mYMD[2].padStart(2, "0"), dd = mYMD[3].padStart(2, "0");
+            return wantIso ? `${yy}-${mm}-${dd}` : `${dd}/${mm}/${yy}`;
+          }
+          return s;
+        };
+
+        const kv = {};
+        rows.forEach(r => {
+          if (!Array.isArray(r) || r.length < 4) return;
+          const key = String(r[1] || "").trim();
+          const val = r[3];
+          if (key && /^[a-z0-9_]+$/i.test(key) && val !== "" && val !== null && val !== undefined) {
+            kv[key] = val;
+          }
+        });
+
+        const appliedKeys = Object.keys(kv);
+        if (!appliedKeys.length) {
+          return toast("⚠️ Không đọc được mã trường ở cột [B] — vui lòng dùng đúng file tải từ nút '📥 Tải mẫu Excel (.xlsx)'!", "warn");
+        }
+
+        lop.docMeta = lop.docMeta || {};
+        const putMeta = (mKey, field, val) => {
+          if (!val) return;
+          lop.docMeta[mKey] = lop.docMeta[mKey] || {};
+          lop.docMeta[mKey][field] = val;
+        };
+
+        if (kv.ngayKhaiGiang !== undefined) lop.ngayKhaiGiang = fmtCellDate(kv.ngayKhaiGiang, true);
+        if (kv.ngayBeGiang !== undefined) lop.ngayBeGiang = fmtCellDate(kv.ngayBeGiang, true);
+        if (kv.diaDiem !== undefined) lop.diaDiem = String(kv.diaDiem).trim();
+        if (kv.giaoVienCN !== undefined) lop.giaoVienCN = String(kv.giaoVienCN).trim();
+
+        if (kv.so_hdts !== undefined) { const v = String(kv.so_hdts).trim(); putMeta("qd_hdts", "soVB", v); lop.soQDHoiDongTS = v; }
+        if (kv.dt_hdts !== undefined) { const v = fmtCellDate(kv.dt_hdts); putMeta("qd_hdts", "ngayKy", v); lop.ngayQDHoiDongTS = v; }
+        if (kv.dt_bbxt !== undefined) { const v = fmtCellDate(kv.dt_bbxt); putMeta("bb_xettuyen", "ngayKy", v); lop.ngayBienBanXetTuyen = v; }
+        if (kv.gio_bbxt !== undefined) { const v = String(kv.gio_bbxt).trim(); putMeta("bb_xettuyen", "gioHop", v); lop.gioBienBanXetTuyen = v; }
+        if (kv.so_molop !== undefined) { const v = String(kv.so_molop).trim(); putMeta("qd_molop", "soVB", v); lop.soQDMoLop = v; }
+        if (kv.dt_molop !== undefined) { const v = fmtCellDate(kv.dt_molop); putMeta("qd_molop", "ngayKy", v); lop.ngayQDMoLop = v; }
+        if (kv.so_khdt !== undefined) { const v = String(kv.so_khdt).trim(); putMeta("kh_daotao", "soVB", v); lop.soKeHoach = v; }
+        if (kv.dt_khdt !== undefined) { const v = fmtCellDate(kv.dt_khdt); putMeta("kh_daotao", "ngayKy", v); lop.ngayKeHoach = v; }
+        if (kv.dt_tkb !== undefined) { const v = fmtCellDate(kv.dt_tkb); putMeta("tkb_lop", "ngayKy", v); lop.ngayTKB = v; }
+        if (kv.dt_dstt !== undefined) { const v = fmtCellDate(kv.dt_dstt); putMeta("ds_trungtuyen", "ngayKy", v); putMeta("pl17_ctdt", "ngayKy", v); lop.ngayDSTrungTuyen = v; }
+
+        if (kv.so_qd171 !== undefined) { const v = String(kv.so_qd171).trim(); putMeta("qd_hdtn", "soVB", v); lop.soQDHoiDongTN = v; }
+        if (kv.dt_qd171 !== undefined) { const v = fmtCellDate(kv.dt_qd171); putMeta("qd_hdtn", "ngayKy", v); lop.ngayQDHoiDongTN = v; }
+        if (kv.dt_bbtn !== undefined) { const v = fmtCellDate(kv.dt_bbtn); putMeta("bb_xettn", "ngayKy", v); lop.ngayBienBanXetTN = v; }
+        if (kv.gio_bbtn_start !== undefined) { const v = String(kv.gio_bbtn_start).trim(); putMeta("bb_xettn", "gioHop", v); lop.gioBienBanXetTN = v; }
+        if (kv.gio_bbtn_end !== undefined) { const v = String(kv.gio_bbtn_end).trim(); putMeta("bb_xettn", "gioKetThuc", v); lop.gioKetThucBienBanXetTN = v; }
+        if (kv.so_qd172 !== undefined) { const v = String(kv.so_qd172).trim(); putMeta("qd_cntn", "soVB", v); lop.soQDCongNhanTN = v; }
+        if (kv.dt_qd172 !== undefined) { const v = fmtCellDate(kv.dt_qd172); putMeta("qd_cntn", "ngayKy", v); lop.ngayQDCongNhanTN = v; }
+        if (kv.so_bc239 !== undefined) { const v = String(kv.so_bc239).trim(); putMeta("bc_ketthuc", "soVB", v); putMeta("tien_an", "ngayKy", fmtCellDate(kv.dt_bc239 || "")); lop.soBaoCaoKetThuc = v; }
+        if (kv.dt_bc239 !== undefined) { const v = fmtCellDate(kv.dt_bc239); putMeta("bc_ketthuc", "ngayKy", v); putMeta("tien_an", "ngayKy", v); lop.ngayBaoCaoKetThuc = v; }
+
+        if (kv.book_pref !== undefined) lop.certBookPrefix = String(kv.book_pref);
+        if (kv.book_start !== undefined) lop.certBookStart = Math.max(1, parseInt(kv.book_start, 10) || 1);
+        if (kv.code_pref !== undefined) lop.certCodePrefix = String(kv.code_pref);
+        if (kv.code_start !== undefined) lop.certCodeStart = Math.max(1, parseInt(kv.code_start, 10) || 1);
+
+        if (state.openingDocEdits) Object.keys(state.openingDocEdits).forEach(k => { if (k.startsWith(lop.id + "::")) delete state.openingDocEdits[k]; });
+        if (state.closingDocEdits) Object.keys(state.closingDocEdits).forEach(k => { if (k.startsWith(lop.id + "::")) delete state.closingDocEdits[k]; });
+
+        await save();
+        renderTopbarClassSelect();
+        renderCurrentModule();
+        toast(`📤 Đã nạp thành công ${appliedKeys.length} thông số từ file "${f.name}" vào lớp ${lop.maLop}! Kiểm tra lại rồi bấm '🚀 Lưu cuối cùng & Kết chuyển các bộ phận liên quan'.`, "ok");
+      } catch (err) {
+        toast("Lỗi đọc file Excel: " + (err.message || err), "err");
+      }
+    },
+
+    async centerSaveAndDispatchDossierInputs(lopId) {
+      const y = getActiveYear();
+      const lop = (y.lopList || []).find(l => l.id === lopId) || getActiveClass();
+      if (!lop) return toast("Chưa chọn lớp làm việc!", "warn");
+      if (lop.id === activeClassId) this._collectCenterDossierInputsToClass(lop);
+
+      if (state.openingDocEdits) Object.keys(state.openingDocEdits).forEach(k => { if (k.startsWith(lop.id + "::")) delete state.openingDocEdits[k]; });
+      if (state.closingDocEdits) Object.keys(state.closingDocEdits).forEach(k => { if (k.startsWith(lop.id + "::")) delete state.closingDocEdits[k]; });
+
+      const actorName = getActiveActorName();
+      const nowStr = new Date().toLocaleString("vi-VN");
+      lop.lastDossierDispatchAt = nowStr;
+      lop.lastDossierDispatchBy = actorName;
+      lop.dossierDispatchedDepts = ["Ban Tuyển sinh", "Giáo viên", "Tổ Chuyên môn", "Giáo vụ", "Kế toán", "Ban Giám đốc"];
+
+      if (window.GDNN_CENTER && window.GDNN_CENTER.pushClassDossierToCenter) {
+        window.GDNN_CENTER.pushClassDossierToCenter(y, lop, "opening", { senderName: actorName, note: `Kết chuyển nguồn dữ liệu thông số đầu vào lúc ${nowStr}` });
+        window.GDNN_CENTER.pushClassDossierToCenter(y, lop, "closing", { senderName: actorName, note: `Kết chuyển nguồn dữ liệu thông số kết thúc lúc ${nowStr}` });
+      }
+
+      const summaryLine = `Lớp ${lop.maLop} (${lop.tenNgheVN}) • KG: ${lop.ngayKhaiGiang || "—"} → BG: ${lop.ngayBeGiang || "—"} • QĐ Mở lớp: ${lop.soQDMoLop || "—"} • QĐ 172: ${lop.soQDCongNhanTN || "—"} • GVCN: ${lop.giaoVienCN || "—"}.`;
+      const dispatchTargets = [
+        { ch: "gv_bts",  roles: ["ban_tuyen_sinh"], label: "Ban Tuyển sinh",  cat: "tuyensinh", task: "Đối chiếu QĐ Hội đồng TS, Biên bản xét tuyển & DS Trúng tuyển." },
+        { ch: "gv_tocm", roles: ["teacher", "to_truong", "to_pho"], label: "Giáo viên & Tổ Chuyên môn", cat: "ppct", task: "Cập nhật ngày/số QĐ vào KHGD, PPCT, Giáo án & Sổ sách GV." },
+        { ch: "gvu_bgd", roles: ["giao_vu"],        label: "Giáo vụ – Văn phòng", cat: "chungtu", task: "Cập nhật dải Số vào sổ/Số hiệu CC, QĐ 171/172, VPP & Chứng từ." },
+        { ch: "kt_bgd",  roles: ["ke_toan"],        label: "Bộ phận Kế toán", cat: "ketoan", task: "Đối chiếu QĐ Mở lớp, BC 239, Dự toán 3 phần & DS Tiền ăn." }
+      ];
+      dispatchTargets.forEach(t => {
+        emitSystemNotif({
+          channel: t.ch,
+          category: t.cat,
+          targetRoles: t.roles,
+          targetLabel: t.label,
+          title: `🚀 Kết chuyển nguồn dữ liệu Lớp ${lop.maLop} (${t.label})`,
+          body: `${summaryLine}\nNhiệm vụ thực hiện: ${t.task}`,
+          lopId: lop.id,
+          maLop: lop.maLop
+        });
+      });
+
+      await save();
+      renderTopbarClassSelect();
+      renderCurrentModule();
+      notifyActionSuccess(
+        `Đã Lưu & Kết chuyển nguồn dữ liệu Lớp ${lop.maLop} tới tất cả bộ phận liên quan!`,
+        `Ban Tuyển sinh, Giáo viên, Tổ Chuyên môn, Giáo vụ và Kế toán đã nhận đầy đủ thông số mới và thông báo thực hiện.`
+      );
+      scheduleSupabaseAutoSync(500);
     },
 
     async centerAutoAssignCertNumbers(lopId) {
@@ -19775,10 +20015,12 @@
 
     async _persistPortalSlides(slides) {
       state.settings.loginSlides = slides;
+      state.settings._slidesUpdatedAt = new Date().toISOString();
       if (window.GDNN_DB && window.GDNN_DB.saveLoginSlidesPersistent) {
         await window.GDNN_DB.saveLoginSlidesPersistent(slides);
       }
       await save();
+      scheduleSupabaseAutoSync(500);
       const ov = document.getElementById("auth-overlay");
       if (ov && !ov.classList.contains("hidden")) renderAuthOverlay();
       else if (activeModule === "caidat") renderCurrentModule();
@@ -19915,18 +20157,75 @@
     openLoginGuideModal() {
       const supportName = (state.settings && state.settings.supportAdminName) || "Huỳnh Khánh Nhi";
       const supportPhone = (state.settings && state.settings.supportPhone) || "0567477477";
-      openModal("📖 Hướng dẫn sử dụng nhanh Hệ thống QL-GDNN Hoài Ân", `
-        <div style="font-size:12.5px;line-height:1.6;color:#243b53;">
-          <p style="margin-top:0;"><b>1. Đăng nhập tài khoản:</b> Nhập Tên đăng nhập &amp; Mật khẩu do Admin cấp. Nếu là Giáo viên nhận mã kích hoạt từ Zalo, bấm thẻ <b>📥 Mã kích hoạt GV</b> để dán mã <code>GDNN-ACC-...</code>.</p>
-          <p><b>2. Quy trình 4 giai đoạn công việc:</b></p>
+      openModal("📖 Hướng dẫn sử dụng Hệ thống QL-GDNN Hoài Ân " + APP_VERSION, `
+        <div style="font-size:12.5px;line-height:1.62;color:#243b53;">
+          <p style="margin-top:0;"><b>1. Đăng nhập tài khoản (Mật khẩu hoặc QR Zalo):</b></p>
           <ul style="margin:4px 0 10px 18px;padding:0;">
-            <li><b>Đầu vào &amp; Tuyển sinh:</b> Nạp file thô (Ảnh/Word/PDF/Excel) → Form 30 cột → GV duyệt gửi Ban Tuyển sinh đối soát Chỉ tiêu 4 Xã.</li>
-            <li><b>Xử lý &amp; Giảng dạy:</b> Kho Giáo trình, Giáo án, Chấm công, Đề KT 25%, Bảng điểm, 6 file GV &amp; nộp duyệt lên Thư viện Sổ sách.</li>
-            <li><b>Hoàn thành &amp; Kết thúc:</b> Xuất Word <code>.docx</code> In Chứng chỉ (EPSON L310 / Canon 2900) &amp; Quyết toán Dự toán QĐ 3966 / NQ 39.</li>
+            <li>Bấm nút <b>Đăng nhập</b> ở góc trên bên phải → nhập Tên đăng nhập &amp; Mật khẩu do Admin cấp (hoặc chọn tab <b>📱 QR Zalo</b> để mở app Zalo trên điện thoại quét đăng nhập tức thì).</li>
+            <li>Giáo viên mới nhận mã kích hoạt <code>GDNN-ACC-...</code> qua Zalo chọn tab <b>Mã GV</b> để nạp tài khoản và phân quyền tự động.</li>
           </ul>
-          <p style="margin-bottom:0;"><b>3. Hỗ trợ kỹ thuật:</b> Liên hệ Quản trị viên <b>${esc(supportName)}</b> — ĐT / Zalo: <b>${esc(supportPhone)}</b>.</p>
+          <p><b>2. Quy trình nghiệp vụ 4 giai đoạn khép kín:</b></p>
+          <ul style="margin:4px 0 10px 18px;padding:0;">
+            <li><b>Đầu vào &amp; Tuyển sinh:</b> Nạp file thô (Ảnh/Word/PDF/Excel) → Chuẩn hóa Form 30 cột → Ban Tuyển sinh đối soát Chỉ tiêu 9 Xã (5 xã Hoài Ân + 4 xã An Lão).</li>
+            <li><b>Hồ sơ Trung tâm (Ban Giám đốc):</b> Tải mẫu Excel thông số chuẩn tô màu → Tải lên &amp; bấm <b>Lưu &amp; Kết chuyển</b> để đẩy nguồn dữ liệu tới tất cả bộ phận liên quan.</li>
+            <li><b>Xử lý &amp; Giảng dạy:</b> Kho Giáo trình, PPCT 60 ngày, Giáo án AI, Đề KT cân bằng 25%, Chấm công, Bảng điểm 5 Mô-đun &amp; Trình ký duyệt 2 cấp.</li>
+            <li><b>Hoàn thành &amp; Kết thúc:</b> Xuất Word <code>.docx</code> In Chứng chỉ (EPSON L310 / Canon 2900), Sổ gốc SOCCC &amp; Dự toán QĐ 3966 / NQ 39.</li>
+          </ul>
+          <div style="padding:9px 11px;border-radius:9px;background:#eef6ff;border:1px solid #c7dff5;">
+            <b>☎ Hỗ trợ kỹ thuật 24/7:</b> Quản trị viên <b>${esc(supportName)}</b> — ĐT / Zalo: <b>${esc(supportPhone)}</b>
+          </div>
         </div>`,
-        `<button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">Đã hiểu</button>`);
+        `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.openLegalFrameworkModal()">⚖️ Xem Văn bản Pháp lý GDNN</button>
+         <button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">Đã hiểu</button>`);
+    },
+
+    openLegalFrameworkModal() {
+      const docs = [
+        { code: "Luật 124/2025/QH15", title: "Luật Giáo dục nghề nghiệp (sửa đổi)", desc: "Khung pháp lý cao nhất quy định tổ chức hoạt động đào tạo trình độ Sơ cấp, đào tạo nghề dưới 3 tháng và liên kết đào tạo." },
+        { code: "Nghị định 338/2025/NĐ-CP", title: "Chính sách hỗ trợ đào tạo nghề & việc làm", desc: "Quy định hỗ trợ chi phí đào tạo, tiền ăn, đi lại cho lao động nông thôn, thanh niên, đối tượng chính sách và gắn kết việc làm." },
+        { code: "Thông tư 79/2026/TT-BGDĐT", title: "Quy chế đào tạo & đánh giá kết quả GDNN", desc: "Quy định tổ chức đào tạo, kiểm tra mô-đun, xét công nhận tốt nghiệp, hồ sơ sổ sách điện tử và quy chế đào tạo nội bộ." },
+        { code: "Thông tư 77/2026/TT-BGDĐT", title: "Danh mục ngành, nghề đào tạo GDNN", desc: "Chuẩn hóa mã ngành, tên nghề nhóm Nông nghiệp & Phi nông nghiệp (22+ ngành nghề đang triển khai tại Hoài Ân – An Lão)." },
+        { code: "Thông tư 34/2018/TT-BLĐTBXH", title: "Quản lý & cấp phát phôi Chứng chỉ Sơ cấp", desc: "Quy chuẩn mẫu phôi Chứng chỉ đào tạo sơ cấp, cách ghi số hiệu, số vào sổ gốc SOCCC và lưu trữ minh bạch." },
+        { code: "Thông tư 42/2015/TT-BLĐTBXH", title: "Quy định về đào tạo trình độ sơ cấp", desc: "Chuẩn chương trình, thời lượng lý thuyết/thực hành (≥70% thực hành), điều kiện mở lớp và đánh giá kết thúc khóa học." },
+        { code: "Thông tư 39 / Nghị quyết 39", title: "Định mức & chính sách hỗ trợ tài chính GDNN", desc: "Quy định mức chi hỗ trợ tiền ăn (50.000đ/ngày thực học), chế độ giảng dạy và quyết toán kinh phí đào tạo nghề địa phương." },
+        { code: "Thông tư 38/2025/TT-BGDĐT", title: "Quản lý chất lượng & hồ sơ hoạt động GDNN", desc: "Chuẩn hóa quy trình kiểm tra, giám sát hoạt động đào tạo, kiểm định chất lượng và chuyển đổi số hồ sơ cơ sở GDNN." }
+      ];
+      openModal("⚖️ Hệ thống Văn bản Pháp lý Hoạt động GDNN (TT 79, 77, 34, 42, 39, 38 & NĐ 338)", `
+        <div style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5;">
+          Toàn bộ quy trình, biểu mẫu Mở lớp (7 mẫu), Kết thúc (5 mẫu), PPCT, Dự toán và Chứng chỉ trên hệ thống <b>QL-GDNN Hoài Ân ${APP_VERSION}</b> được chuẩn hóa đồng bộ theo các văn bản pháp lý hiện hành:
+        </div>
+        <div class="v17-legal-grid">
+          ${docs.map(d => `
+            <div class="v17-legal-card">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                <span class="badge badge-blue" style="font-size:11px;font-weight:800;">${esc(d.code)}</span>
+              </div>
+              <div style="font-size:12.8px;font-weight:800;color:#0e2652;margin-bottom:3px;">${esc(d.title)}</div>
+              <div style="font-size:11.8px;color:#334155;line-height:1.45;">${esc(d.desc)}</div>
+            </div>`).join("")}
+        </div>`,
+        `<button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>`, "modal-lg");
+    },
+
+    openPortalNoticePreview(noticeId) {
+      const y = getActiveYear();
+      const n = (window.GDNN_HUB ? window.GDNN_HUB.ensureAgencyNotices(y) : []).find(x => x.id === noticeId);
+      if (!n) return toast("Không tìm thấy thông báo!", "warn");
+      const sumTxt = window.GDNN_HUB.extractNoticeSummary(n, 400);
+      const depts = window.GDNN_HUB.resolveNoticeTargetDepts(n);
+      openModal(`📢 ${esc(n.title)}`, `
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#1e293b;">
+          <div style="font-size:11.5px;color:#52667d;">🏛️ <b>${esc(n.issuerUnit || "Ban Giám đốc Trung tâm")}</b> • Người đăng: <b>${esc(n.authorName || "Ban Lãnh đạo")}</b> • 🕒 ${esc(n.createdAt || "")}</div>
+          <div class="v17-notice-summary" style="padding:8px 11px;"><b>📌 Tóm tắt nội dung chính:</b><br/>${esc(sumTxt)}</div>
+          <div class="v17-dept-chips">
+            <span style="font-size:11.5px;font-weight:700;color:#334155;">🎯 Bộ phận liên quan thực hiện:</span>
+            ${depts.map(dp => `<span class="v17-dept-chip" style="background:${dp.bg};color:${dp.color};">${dp.icon} ${esc(dp.label)}</span>`).join("")}
+          </div>
+          ${n.content ? `<div style="padding:10px 12px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;white-space:pre-line;line-height:1.55;max-height:240px;overflow-y:auto;">${esc(n.content)}</div>` : ""}
+          ${n.fileName ? `<div style="font-size:11.5px;color:#1e56a0;">📎 Tệp đính kèm: <b>${esc(n.fileName)}</b> (vui lòng đăng nhập để tải xuống / in A4)</div>` : ""}
+        </div>`,
+        `<button class="btn btn-outline btn-sm" onclick="GDNN_APP.closeModal()">Đóng</button>
+         <button class="btn btn-primary btn-sm" onclick="GDNN_APP.closeModal();GDNN_APP.switchAuthPortalView('login')">Đăng nhập xử lý →</button>`);
     },
 
     // --- TRUNG TÂM QUẢN LÝ & PHÂN PHỐI MẪU HỒ SƠ (CÀI ĐẶT -> 5. MẪU HỒ SƠ — v3.8.0) ---
@@ -20226,6 +20525,7 @@
         }
 
         state.settings.loginBannerDataUrl = finalUrl;
+        state.settings.loginBannerResetDefault = false;
         state.settings.loginBannerFit = state.settings.loginBannerFit || "cover";
         state.settings._bannerUpdatedAt = new Date().toISOString();
         if (window.GDNN_DB && window.GDNN_DB.saveLoginBannerPersistent) {
@@ -20308,6 +20608,7 @@
     async resetLoginBanner() {
       if (!confirm("Khôi phục lại nền Trang Đăng nhập QL-GDNN mặc định?")) return;
       state.settings.loginBannerDataUrl = "";
+      state.settings.loginBannerResetDefault = true;
       state.settings.loginBannerPureImage = false;
       state.settings.loginBannerFit = "cover";
       state.settings._bannerUpdatedAt = new Date().toISOString();
@@ -22930,6 +23231,8 @@
                   if ((r.pulledNew || 0) + (r.pulledUpdated || 0) + (r.usersPulled || 0) > 0) {
                     renderTopbarClassSelect();
                     renderCurrentModule();
+                    const ovSync = document.getElementById("auth-overlay");
+                    if (ovSync && !ovSync.classList.contains("hidden")) renderAuthOverlay();
                   }
                 }
               }).catch(() => {});
@@ -22963,6 +23266,8 @@
               if ((r.pulledNew || 0) + (r.pulledUpdated || 0) + (r.usersPulled || 0) > 0) {
                 renderTopbarClassSelect();
                 renderCurrentModule();
+                const ovSyncHb = document.getElementById("auth-overlay");
+                if (ovSyncHb && !ovSyncHb.classList.contains("hidden")) renderAuthOverlay();
               }
             }
           }).catch(() => {}).finally(() => { supaSyncBusy = false; });

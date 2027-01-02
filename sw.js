@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ql-gdnn-hoaian-v1.6-gif';
+const CACHE_NAME = 'ql-gdnn-hoaian-v1.7-r2';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,19 @@ const ASSETS = [
   "./assets/slides/slide_08.svg",
   "./assets/slides/slide_09.svg",
   "./assets/slides/slide_10.svg",
+  "./assets/slides/banner_01.jpg",
+  "./assets/slides/banner_02.jpg",
+  "./assets/slides/banner_03.jpg",
+  "./assets/slides/banner_04.jpg",
+  "./assets/slides/banner_05.jpg",
+  "./assets/slides/banner_06.jpg",
+  "./assets/slides/banner_07.jpg",
+  "./assets/slides/banner_08.jpg",
+  "./assets/slides/banner_09.jpg",
+  "./assets/slides/banner_10.jpg",
+  "./assets/slides/banner_11.jpg",
+  "./assets/slides/banner_12.jpg",
+  "./assets/slides/banner_13.jpg",
   './icons/icon.svg',
   './js/data-catalog.js',
   './js/tt77-catalog.js',

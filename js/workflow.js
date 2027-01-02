@@ -169,32 +169,39 @@ window.GDNN_WORKFLOW = (function () {
     const issues = [];
     const missingDocs = students.filter(h => countChecklistDone(h) < 6);
     issues.push(missingDocs.length > 0
-      ? { level: "warn", module: "Tuyển sinh", msg: `${missingDocs.length}/${students.length} học viên chưa đủ 6/6 hồ sơ đăng ký.` }
-      : { level: "ok", module: "Tuyển sinh", msg: `100% học viên (${students.length}/${students.length}) đã đủ 6/6 hồ sơ tuyển sinh.` });
+      ? { ok: false, level: "warn", module: "Tuyển sinh", area: "Hồ sơ Tuyển sinh", jumpMod: "tuyensinh", jumpSub: "hocvien", btnLabel: "Bổ sung HS", msg: `${missingDocs.length}/${students.length} học viên chưa đủ 6/6 hồ sơ đăng ký.` }
+      : { ok: true,  level: "ok",   module: "Tuyển sinh", area: "Hồ sơ Tuyển sinh", jumpMod: "tuyensinh", jumpSub: "hocvien", btnLabel: "Xem DS HV", msg: `100% học viên (${students.length}/${students.length}) đã đủ 6/6 hồ sơ tuyển sinh.` });
 
     const tongGioKH = Number(lop.soGioLT || 0) + Number(lop.soGioTH || 0) + Number(lop.soGioKT || 0);
     const tongGioGV = Number(lop.gioGV1 || 0) + Number(lop.gioGV2 || 0);
     issues.push(tongGioKH !== tongGioGV
-      ? { level: "error", module: "Hồ sơ GV", msg: `Lệch giờ giảng: Kế hoạch ${tongGioKH}h ≠ Phân công GV (${tongGioGV}h).` }
-      : { level: "ok", module: "Hồ sơ GV", msg: `Khớp 100% giờ giảng dạy: ${tongGioKH} giờ (GV1: ${lop.gioGV1}h, GV2: ${lop.gioGV2}h).` });
+      ? { ok: false, level: "error", module: "Hồ sơ GV", area: "Giờ giảng dạy & PPCT", jumpMod: "hoso", jumpSub: "ppct", btnLabel: "Chỉnh giờ", msg: `Lệch giờ giảng: Kế hoạch ${tongGioKH}h ≠ Phân công GV (${tongGioGV}h).` }
+      : { ok: true,  level: "ok",    module: "Hồ sơ GV", area: "Giờ giảng dạy & PPCT", jumpMod: "hoso", jumpSub: "ppct", btnLabel: "Mở PPCT", msg: `Khớp 100% giờ giảng dạy: ${tongGioKH} giờ (GV1: ${lop.gioGV1}h, GV2: ${lop.gioGV2}h).` });
 
     const serialSet = new Set(), dupSerial = [];
     students.forEach(s => { if (s.soHieuCC) { if (serialSet.has(s.soHieuCC)) dupSerial.push(s.soHieuCC); serialSet.add(s.soHieuCC); } });
+    const uniqDup = Array.from(new Set(dupSerial));
+    const dupPreview = uniqDup.length > 4 ? `${uniqDup.slice(0, 3).join(", ")} … ${uniqDup[uniqDup.length - 1]}` : uniqDup.join(", ");
     issues.push(dupSerial.length > 0
-      ? { level: "error", module: "In Bằng", msg: `Trùng Số hiệu chứng chỉ: ${dupSerial.join(", ")}.` }
-      : { level: "ok", module: "In Bằng", msg: `Không trùng Số hiệu CC; ${students.filter(s => calcStudentCourseResult(s).dat).length}/${students.length} HV đạt tốt nghiệp.` });
+      ? {
+          ok: false, level: "error", module: "In Bằng", area: "Số hiệu Chứng chỉ",
+          jumpMod: "hosotrungtam", jumpSub: "all", btnLabel: "Cấp lại số CC",
+          msg: `Phát hiện ${dupSerial.length} lượt trùng Số hiệu chứng chỉ (${uniqDup.length} mã: ${dupPreview}).`,
+          detailList: uniqDup
+        }
+      : { ok: true, level: "ok", module: "In Bằng", area: "Số hiệu Chứng chỉ", jumpMod: "inbang", jumpSub: "print", btnLabel: "Mở In Bằng", msg: `Không trùng Số hiệu CC • ${students.filter(s => calcStudentCourseResult(s).dat).length}/${students.length} HV đạt tốt nghiệp.` });
 
     const fin = calculateClassFinance2026(yearData, lopId);
     if (fin) {
       issues.push(fin.phanB.vuotTranA
-        ? { level: "error", module: "Dự toán", msg: `Phần B (${fmtMoney(fin.phanB.tong)}) vượt Trần A (${fmtMoney(fin.tongPhanA)})!` }
-        : { level: "ok", module: "Dự toán", msg: `Cân đối đạt chuẩn (B=${fmtMoney(fin.phanB.tong)} / Trần A=${fmtMoney(fin.tongPhanA)}); Tiền ăn thực chi ${fmtMoney(fin.phanC.quyetToanTienAn)} (${fin.tongNgayCongThucTe} ngày).` });
+        ? { ok: false, level: "error", module: "Dự toán", area: "Dự toán & Tiền ăn", jumpMod: "chiphi", jumpSub: "dutoan", btnLabel: "Rà soát", msg: `Phần B (${fmtMoney(fin.phanB.tong)}) vượt Trần A (${fmtMoney(fin.tongPhanA)})!` }
+        : { ok: true,  level: "ok",    module: "Dự toán", area: "Dự toán & Tiền ăn", jumpMod: "chiphi", jumpSub: "dutoan", btnLabel: "Xem Dự toán", msg: `Cân đối đạt chuẩn (B = ${fmtMoney(fin.phanB.tong)} / Trần A = ${fmtMoney(fin.tongPhanA)}) • Tiền ăn ${fmtMoney(fin.phanC.quyetToanTienAn)} (${fin.tongNgayCongThucTe} ngày).` });
     }
 
     const gas = (yearData.giaoAnList || []).filter(g => g.lopId === lopId);
     const badGa = gas.filter(g => Math.abs(calcLessonPlanMinutes(g) - Number(g.thoiLuongGio || 0) * 60) > 15);
-    if (badGa.length > 0) issues.push({ level: "warn", module: "Giáo án", msg: `${badGa.length} giáo án lệch tổng phút so với tiêu đề.` });
-    else if (gas.length > 0) issues.push({ level: "ok", module: "Giáo án", msg: `${gas.length} giáo án khớp thời lượng tiêu chuẩn.` });
+    if (badGa.length > 0) issues.push({ ok: false, level: "warn", module: "Giáo án", area: "Thời lượng Giáo án", jumpMod: "hoso", jumpSub: "giaoan", btnLabel: "Kiểm tra GA", msg: `${badGa.length} giáo án lệch tổng phút so với tiêu đề.` });
+    else if (gas.length > 0) issues.push({ ok: true, level: "ok", module: "Giáo án", area: "Thời lượng Giáo án", jumpMod: "hoso", jumpSub: "giaoan", btnLabel: "Xem Giáo án", msg: `${gas.length} giáo án khớp thời lượng tiêu chuẩn.` });
     return issues;
   }
 

@@ -11,6 +11,47 @@ window.GDNN_HUB = (function () {
     lichhop:   { label: "Lịch họp & Sự kiện",   icon: "📅", color: "#b45309", bg: "#fffbeb", border: "#fde68a" }
   };
 
+  const NOTICE_TARGET_DEPTS = [
+    { key: "toan_trung_tam", label: "Toàn Trung tâm",       icon: "🏢", bg: "#eef5ff", color: "#1e4b82" },
+    { key: "ban_giam_doc",   label: "Ban Giám đốc",         icon: "🏛️", bg: "#fef2f2", color: "#991b1b" },
+    { key: "to_chuyen_mon",  label: "Tổ Chuyên môn",        icon: "📋", bg: "#ecfdf5", color: "#065f46" },
+    { key: "ban_tuyen_sinh", label: "Ban Tuyển sinh",       icon: "📥", bg: "#fffbeb", color: "#92400e" },
+    { key: "giao_vien",      label: "Giáo viên giảng dạy",  icon: "👨‍🏫", bg: "#f0f9ff", color: "#0369a1" },
+    { key: "giao_vu",        label: "Giáo vụ – Văn phòng",  icon: "🗂️", bg: "#eef2ff", color: "#3730a3" },
+    { key: "ke_toan",        label: "Bộ phận Kế toán",      icon: "💼", bg: "#f0fdf4", color: "#166534" }
+  ];
+
+  function resolveNoticeTargetDepts(n) {
+    if (!n) return [NOTICE_TARGET_DEPTS[0]];
+    if (Array.isArray(n.targetDepts) && n.targetDepts.length) {
+      const mapped = n.targetDepts.map(k => NOTICE_TARGET_DEPTS.find(d => d.key === k)).filter(Boolean);
+      if (mapped.length) return mapped;
+    }
+    const hay = normTxt(`${n.title || ""} ${n.content || ""} ${n.summary || ""}`);
+    const out = [];
+    const add = (k) => { const d = NOTICE_TARGET_DEPTS.find(x => x.key === k); if (d && !out.includes(d)) out.push(d); };
+    if (hay.includes("tuyen sinh") || hay.includes("chi tieu") || hay.includes("trung tuyen")) { add("ban_tuyen_sinh"); add("giao_vien"); }
+    if (hay.includes("giao an") || hay.includes("ppct") || hay.includes("de thi") || hay.includes("chuyen mon") || hay.includes("giang day")) { add("to_chuyen_mon"); add("giao_vien"); }
+    if (hay.includes("chung chi") || hay.includes("in bang") || hay.includes("vpp") || hay.includes("chung tu") || hay.includes("ho so")) { add("giao_vu"); }
+    if (hay.includes("du toan") || hay.includes("tien an") || hay.includes("quyet toan") || hay.includes("ke toan") || hay.includes("kinh phi")) { add("ke_toan"); }
+    if (hay.includes("ban giam doc") || hay.includes("duyet") || hay.includes("chi dao") || n.category === "chidao") { add("ban_giam_doc"); }
+    if (!out.length) {
+      if (n.category === "chuyenmon") { add("to_chuyen_mon"); add("giao_vien"); }
+      else add("toan_trung_tam");
+    }
+    return out;
+  }
+
+  function extractNoticeSummary(n, maxLen = 190) {
+    if (!n) return "";
+    const manual = String(n.summary || "").trim();
+    if (manual) return manual.length > maxLen ? manual.slice(0, maxLen - 1).trim() + "…" : manual;
+    const raw = String(n.content || "").replace(/\r/g, "").split("\n").map(x => x.trim()).filter(Boolean).join(" • ");
+    if (raw) return raw.length > maxLen ? raw.slice(0, maxLen - 1).trim() + "…" : raw;
+    if (n.fileName) return `Đính kèm văn bản "${n.fileName}" — đề nghị các bộ phận liên quan mở xem và triển khai thực hiện đúng tiến độ.`;
+    return `Thông báo từ ${n.issuerUnit || "Ban Giám đốc Trung tâm"} — các bộ phận liên quan theo dõi và thực hiện.`;
+  }
+
   const DEFAULT_PERSONAL_FOLDERS = [
     { key: "giaoan",  icon: "📘", label: "Giáo án & Bài giảng" },
     { key: "dethi",   icon: "📝", label: "Đề thi & Đáp án" },
@@ -82,6 +123,8 @@ window.GDNN_HUB = (function () {
         ex.title = String(payload.title || ex.title).trim();
         ex.category = NOTICE_CATEGORIES[payload.category] ? payload.category : ex.category;
         ex.content = String(payload.content !== undefined ? payload.content : ex.content).trim();
+        if (payload.summary !== undefined) ex.summary = String(payload.summary || "").trim();
+        if (Array.isArray(payload.targetDepts)) ex.targetDepts = payload.targetDepts.slice();
         ex.pinned = Boolean(payload.pinned);
         ex.issuerUnit = String(payload.issuerUnit || ex.issuerUnit || "Ban Giám đốc Trung tâm").trim();
         if (payload.fileName !== undefined) ex.fileName = payload.fileName;
@@ -101,6 +144,8 @@ window.GDNN_HUB = (function () {
       id: "ANC-" + Date.now() + "-" + Math.floor(Math.random() * 999),
       title: String(payload.title || "Thông báo chung cơ quan").trim(),
       category: NOTICE_CATEGORIES[payload.category] ? payload.category : "chidao",
+      summary: String(payload.summary || "").trim(),
+      targetDepts: Array.isArray(payload.targetDepts) ? payload.targetDepts.slice() : [],
       content: String(payload.content || "").trim(),
       pinned: Boolean(payload.pinned),
       issuerUnit: String(payload.issuerUnit || "Ban Giám đốc Trung tâm").trim(),
@@ -812,6 +857,9 @@ window.GDNN_HUB = (function () {
 
   return {
     NOTICE_CATEGORIES,
+    NOTICE_TARGET_DEPTS,
+    resolveNoticeTargetDepts,
+    extractNoticeSummary,
     DEFAULT_PERSONAL_FOLDERS,
     HOIGIANG_TEMPLATES,
     canPostAgencyNotice,
